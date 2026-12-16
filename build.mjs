@@ -1,3 +1,4 @@
+import {wireRows} from './assets/heaters.mjs'
 import {ntcOhms} from './assets/process.mjs'
 import fs from 'node:fs'
 import {articles,sources} from './library.mjs'
@@ -30,7 +31,7 @@ const mark=`<svg width="38" height="40" xmlns="http://www.w3.org/2000/svg" viewB
 fs.writeFileSync('dist/assets/logo.svg',mark)
 const save=(file,data)=>{fs.mkdirSync('dist/'+file.substring(0,file.lastIndexOf('/')),{recursive:true});fs.writeFileSync('dist/'+file,data)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const featured=['10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
+const featured=['nichrome-wire-resistance','dc-cartridge-heater','oil-immersion-heater','10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
 const ranked=slug=>featured.includes(slug)?featured.indexOf(slug):featured.length
 const libraryOrder=[...articles].sort((a,b)=>ranked(a.slug)-ranked(b.slug))
 // Prefer guides that cross-reference one another, then fill the row from the same topic.
@@ -40,6 +41,8 @@ function relatedTo(a){
  return libraryOrder.filter(b=>b!==a&&b.subject===a.subject).sort((b,c)=>relevance(c)-relevance(b)).slice(0,3)
 }
 const paths=[]
+const wireData=wireRows()
+save('assets/wire-20c.csv',['diameter_mm,Nikrothal80_ohm_m,Nikrothal80_ohm_ft,Nikrothal60_ohm_m,Nikrothal60_ohm_ft,KanthalA1_ohm_m,KanthalA1_ohm_ft',...wireData.map(row=>row.join(','))].join('\n'))
 const ntcRow=c=>[c,(c*9+160)/5,...[3950,3977].map(b=>ntcOhms(c,10000,b).toFixed(3))]
 save('assets/ntc-10k.csv',['temperature_C,temperature_F,estimated_ohm_B3950K,estimated_ohm_B3977K',...Array.from({length:141},(_,i)=>ntcRow(i-40).join(','))].join('\n'))
 const chartRow=c=>[c,(c*1.8+32).toFixed(1),...([100,1000].map(r0=>resistance(c,r0).toFixed(6)))]
@@ -125,6 +128,8 @@ for (const lang of [0,1]) {
    if(!line) continue
    const text=line.slice(2)
    if(line==='!platinum-chart')parts.push(platinumChart())
+   else if(line==='!wire-chart')parts.push(`<div class="tableHead"><strong>${t('20 °C · Ω/m','20 °C · Ω/m')}</strong><a class="outline" href="/assets/wire-20c.csv" download>${icon('download',17)}${t('Ω/m & Ω/ft CSV','Ω/m 与 Ω/ft 数据表')}</a></div>`+
+     table([['mm','NiCr 80','NiCr 60','A-1'],...wireData.filter((_,i)=>[0,5,10,15,20,30,40,50,70,90,110,140,190].includes(i)).map(([d,a,,b,,c])=>[d,...[a,b,c].map(v=>(+v).toFixed(3))])]))
    else if(line==='!ntc-chart')parts.push(`<div class="tableHead"><strong>${t('10 kΩ estimates','10 kΩ 估算值')}</strong><a class="outline" href="/assets/ntc-10k.csv" download>${icon('download',17)}${t('1 °C CSV','1 °C 数据表')}</a></div>`+
      table([['°C','°F','3950 K (Ω)','3977 K (Ω)'],...[-40,-20,0,10,20,25,30,40,50,60,75,85,100].map(c=>ntcRow(c).map((v,i)=>i<2?v:(+v).toFixed(1)))]))
    else if(line.startsWith('# ')){
@@ -162,7 +167,7 @@ for (const lang of [0,1]) {
  const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J and T thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')
 
  const temps=[-270,-210,-200,-150,-100,-50,0,25,50,75,100,125,150,175,200,250,300,350,400,450,500,550,600,650,700,750,760,800,850,900,950,1000,1050,1100,1150,1200,1250,1300,1350,1372]
- page('reference-tables',tableTitle,tableDesc,inner('reference-tables',tableTitle,tableDesc)+`<a class="resourceLink" href="${url('articles/pt100-resistance-chart')}#table">${icon('table')}${t('Pt100 & Pt1000 resistance table and CSV','Pt100 与 Pt1000 电阻表及 CSV 下载')}</a><a class="resourceLink" href="${url('articles/10k-thermistor-chart')}#table">${icon('table')}${t('10 kΩ NTC chart and CSV','10 kΩ 热敏电阻表及 CSV 下载')}</a>${tool('lookup')}
+ page('reference-tables',tableTitle,tableDesc,inner('reference-tables',tableTitle,tableDesc)+`<a class="resourceLink" href="${url('articles/pt100-resistance-chart')}#table">${icon('table')}${t('Pt100 & Pt1000 resistance table and CSV','Pt100 与 Pt1000 电阻表及 CSV 下载')}</a><a class="resourceLink" href="${url('articles/10k-thermistor-chart')}#table">${icon('table')}${t('10 kΩ NTC chart and CSV','10 kΩ 热敏电阻表及 CSV 下载')}</a><a class="resourceLink" href="${url('articles/nichrome-wire-resistance')}#table">${icon('table')}${t('NiCr & FeCrAl wire resistance chart and CSV','镍铬与铁铬铝电阻丝对照表及 CSV 下载')}</a>${tool('lookup')}
  <div class="tableHead"><h2>${t('Selected ITS-90 values','ITS-90 分度表节选')}</h2><a class="outline" href="/assets/its90.csv" download>${icon('download',17)}${t('1 °C CSV','1 °C 数据表')}</a></div>
  <p>${t('A dash marks a value outside the reference function. Check the operating limits of the assembled sensor separately.','横线表示超出参考函数范围。成品传感器的工作温度范围需要单独核对。')}</p>
  ${table([[t('Temp.','温度')+' °C','K (mV)','J (mV)','T (mV)'],...temps.map(v=>[v,...['K','J','T'].map(k=>Number.isNaN(emf(k,v))?'—':emf(k,v).toFixed(3))])])}

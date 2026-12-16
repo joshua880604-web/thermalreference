@@ -162,4 +162,37 @@ assert.ok(run('well-fit',{unit:'mm',bore:6,probe:6}).error)
 assert.deepEqual(run('output-cycle',{cycle:10,percent:80}),{value:'On 8.000 s',detail:'Off 2.000 s'})
 assert.ok(run('output-cycle',{cycle:10,percent:101}).error)
 assert.ok(run('output-cycle',{cycle:0,percent:35}).error)
+// Verify every 20 °C wire row independently of the publishing helper.
+const wireTable=read('assets/wire-20c.csv').trim().split('\n').slice(1)
+assert.equal(wireTable.length,191)
+const grades=[['Nikrothal 80',1.09],['Nikrothal 60',1.11],['Kanthal A-1',1.45]]
+for (const [i,line] of wireTable.entries()){
+  const [diameter,...values]=line.split(',').map(Number)
+  assert.equal(diameter,(10+i)/100)
+  assert.equal(values.length,6)
+  for(const [j,[grade,rho]] of grades.entries()){
+    const perM=rho/(Math.PI*(diameter/2)**2)
+    assert.ok(Math.abs(values[j*2]-perM)<=0.0000051)
+    assert.ok(Math.abs(values[j*2+1]-perM*0.3048)<=0.0000051)
+    const result=run('wire-resistance',{grade,diameter,length:2})
+    assert.equal(result.value,(2*perM).toFixed(4)+' Ω')
+  }
+}
+assert.ok(run('wire-resistance',{grade:'Kanthal A-1',diameter:0,length:2}).error)
+assert.equal(run('cold-range',{nominal:20,minus:5,plus:10}).value,'19.000 Ω – 22.000 Ω')
+assert.ok(run('cold-range',{nominal:20,minus:100,plus:10}).error)
+for(const [voltage,watts] of [[12,'88.16'],[24,'110.59']]){
+  assert.equal(run('dc-drop',{voltage,rated:120,loop:0.2}).value,watts+' W')
+  assert.equal(run('dc-drop',{voltage,rated:120,loop:0}).value,'120.00 W')
+}
+assert.ok(run('dc-drop',{voltage:24,rated:120,loop:-0.5}).error)
+assert.equal(run('air-duty',{rise:40,flow:500}).value,'6.270 kW')
+assert.ok(run('air-duty',{rise:40,flow:0}).error)
+for(const [units,load] of [['W/in²',30],['W/cm²',30/6.4516]]){
+  const area=run('active-area',{watts:3000,load,units})
+  assert.equal(area.value,'645.16 cm²')
+  assert.ok(area.detail.startsWith('100.00 in²'))
+}
+assert.ok(run('active-area',{watts:3000,load:0,units:'W/in²'}).error)
+
 console.log('Verified',urls.length,'sitemap URLs, two bookmark pages, local resources and calculations.')

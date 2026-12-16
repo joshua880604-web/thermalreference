@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -311,4 +311,75 @@ function response(t){
  line('M48 190H105C153 190 156 60 232 60S304 112 351 100S413 90 482 90',hot,4)+dot(232,60,5,hot)+label(92,171,'60 °C',ink,16)+
  label(232,36,'86 °C',hot)+label(399,61,t('Target 80 °C','目标 80 °C'),teal,17)+label(266,229,t('Time','时间'),steel)+
  label(70,36,'°C',steel,16)]
+}
+
+// Resistance heating. Each comparison uses a common scale within its own panel.
+function alloyHeat(t){
+ return bars(t('10 Ω at 20 °C · Estimate at 800 °C','20 °C 时为 10 Ω · 升至 800 °C 的估算值'),[
+  ['NiCr 80',10.4,'10.40',teal],['NiCr 60',11,'11.00',hot]],'Ω')
+}
+function strandArea(t){
+ return [248,label(260,29,t('Bare wire cross sections','裸丝横截面'),ink,20)+
+  [1,2].map((k,i)=>group(134+252*i,112,dot(0,0,k*32,i?teal:cool)+line('M-'+32*k+' 0H'+32*k,'#fff',2)+
+   label(0,-8,i?'2d':'d','#fff')+label(0,96,i?'1.00 mm':'0.50 mm')+
+   label(0,122,i?'1.388 Ω/m':'5.551 Ω/m',steel,17))).join('')]
+}
+function alloySwap(t){
+ return bars(t('0.50 mm wire · 20 °C','0.50 mm 圆丝 · 20 °C'),[
+  ['NiCr 80',5.551,'5.551',cool],['A-1',7.385,'7.385',hot]],'Ω/m')
+}
+function heatPath(t){
+ return [215,label(260,35,'1 kW × 600 s = 600 kJ',ink,22)+
+  rect(30,61,322,48,teal,0)+rect(352,61,92,48,cool,0)+rect(444,61,46,48,hot,0)+
+  [[t('Work','工件'),420,teal],[t('Fixture','夹具'),120,cool],[t('Balance','余量'),60,hot]].map(([name,val,c],i)=>
+  group(96+i*164,150,dot(-54,-6,6,c)+label(5,0,name)+label(0,33,val+' kJ',c,20))).join('')]
+}
+function coldBand(t){
+ return [204,label(260,30,t('Cold resistance · 20 Ω −5% / +10%','冷态电阻 · 20 Ω −5% / +10%'))+
+  rect(40,99,440,18,light)+rect(128,99,264,18,teal,1)+line('M339.2 83V122',hot,3)+dot(339.2,108,6,hot)+
+  label(339.2,72,'21.4 Ω',hot,20)+Array.from({length:6},(_,i)=>group(40+88*i,122,line('M0 0V9')+label(0,37,(18+i)+' Ω',steel,16))).join('')]
+}
+function tubeBend(t){
+ const u='M135 208V104A75 75 0 0 1 285 104V208'
+ return [260,line(u,steel,30)+line(u,light,2,dashed)+line('M135 131V166M285 131V166M135 149H285')+
+ label(210,138,'40 mm',ink,17)+line('M210 104L263 51H332',hot,2)+dot(210,104,4,hot)+
+ label(343,57,'Rc = 20 mm',hot,18,'start')+line('M270 104H335',teal,2)+label(343,110,'Ri = 16 mm',teal,18,'start')+
+ line('M120 223V239M300 223V239M120 231H300')+label(316,237,t('48 mm outside','外宽 48 mm'),ink,17,'start')]
+}
+function flowArrow(x,y,c){
+ return group(x,y,line('M0 0H60M48 -9L60 0L48 9',c,3))
+}
+function finAir(t){
+ return [243,label(260,30,t('500 SCFM · Ambient air','500 SCFM · 环境空气'))+
+  rect(24,53,472,135,'#e5f0f5')+[84,121,158].map(y=>flowArrow(60,y,cool)+flowArrow(400,y,hot)).join('')+
+  [213,303].map(x=>group(x,44,rect(-11,0,22,153,steel)+Array.from({length:9},(_,i)=>rect(-34,9+16*i,68,7,hot,2)).join(''))).join('')+
+  label(90,221,'70 °F',cool,20)+label(260,221,'+40 °F')+label(430,221,'110 °F',hot,20)]
+}
+function cartridgeBody(t){
+ return [225,rect(100,36,381,136,light)+rect(100,69,361,70,steel)+rect(134,82,303,44,hot)+
+  line('M34 92H100M34 116H100',ink,6)+label(286,111,'84.1 mm','#fff',20)+
+  line('M100 158V194M461 158V194M100 184H461')+label(280,213,t('Body 100 mm','管身 100 mm'))+
+  label(286,61,t('Heated section','发热段'),ink,16)]
+}
+function sensePoint(t){
+ return [243,rect(41,52,434,119,light)+rect(41,79,390,66,steel)+rect(41,90,379,44,'#fff',4)+
+  line('M216 112V181H148M377 112V212H281M425 112V28H359',ink)+dot(216,112,7,hot)+dot(377,112,7,teal)+dot(425,112,7,cool)+
+  label(345,34,t('TK1 · Disc','TK1 · 端面'),cool,18,'end')+label(137,187,t('TK3 · Core','TK3 · 芯部'),hot,18,'end')+
+  label(270,218,t('TK2 · Behind disc','TK2 · 端面后方'),teal,18,'end')]
+}
+function dcLoss(t){
+ return [210,label(260,34,t('Heater output · Rated 120 W','元件实际功率 · 额定 120 W'),ink,20)+
+  [88.16,110.59].map((p,i)=>group(28,84+65*i,label(0,6,i?'24 V':'12 V',ink,19,'start')+
+   rect(67,-12,272,24,light)+rect(67,-12,272*p/120,24,i?teal:hot)+label(462,7,p+' W',ink,19,'end'))).join('')]
+}
+function oilFilm(t){
+ return [228,rect(30,53,452,118,'#f7e9c9')+rect(30,53,96,118,steel,0)+rect(126,53,72,118,'#ffc583',0)+
+  [81,113,145].map(y=>flowArrow(99,y,hot)+flowArrow(216,y,hot)).join('')+
+  label(78,37,t('Sheath','护套'))+label(162,37,t('Film','油膜'))+label(358,37,t('Bulk oil','主体油液'))+
+  line('M394 69Q305 69 320 120Q330 161 421 142L406 135M421 142L411 156',teal,3)+
+  label(260,208,t('Heat moves from metal to fluid','热量从金属传向流体'),steel)]
+}
+function areaBars(t){
+ return bars(t('Active area for 3,000 W','3,000 W 对应的发热面积'),[
+  ['60 W/in²',50,'50',hot],['30 W/in²',100,'100',cool],['15 W/in²',200,'200',teal]],'in²')
 }

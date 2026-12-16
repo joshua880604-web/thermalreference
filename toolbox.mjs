@@ -1,3 +1,4 @@
+import {alloys} from './assets/heaters.mjs'
 import {calculate} from './assets/engineering.mjs'
 export function toolbox(t,url){
  const type=['type',t('Thermocouple type','分度号'),'K',['K','J','T']]
@@ -7,6 +8,21 @@ export function toolbox(t,url){
  const sensor=['sensor',t('Sensor','传感器'),'Pt100',['Pt100','Pt1000']]
  const actual=['temp',t('Temperature','温度'),0,'°C']
  const tools={
+  'wire-resistance':[t('Resistance wire calculator','电阻丝阻值计算器'),'nichrome-wire-resistance',
+   t('Round, bare wire at 20 °C. Enter the full wire length, including all turns. The diameter is that of the metal strand.','按 20 °C 裸圆丝估算。输入包含所有绕圈的展开丝长，直径取单根金属丝的直径。'),
+   [['grade',t('Alloy','合金牌号'),'Nikrothal 80',Object.keys(alloys)],['diameter',t('Wire diameter','丝径'),0.5,'mm'],['length',t('Wire length','展开丝长'),2,'m']]],
+  'cold-range':[t('Cold resistance tolerance','冷态电阻公差范围'),'how-to-test-a-heating-element',
+   t('Enter the cold specification at the test temperature. Use positive magnitudes for both deviations. These example limits are illustrative.','填写测试温度下的冷态标称值，上下偏差均输入幅度的正值。默认公差仅为算例。'),
+   [['nominal',t('Nominal cold R','标称冷态阻值'),20,'Ω'],['minus',t('Below nominal','下偏差幅度'),5,'%'],['plus',t('Above nominal','上偏差幅度'),10,'%']]],
+  'dc-drop':[t('DC cartridge heater power','直流单头加热管实际功率'),'dc-cartridge-heater',
+   t('Constant resistance, steady DC supply at rated voltage. Add both leads and contacts to the loop resistance. Exclude the element itself.','假设电阻恒定，稳态直流电源电压等于额定电压。附加电阻包括往返导线及接点，不含加热元件。'),
+   [['voltage',t('Rated voltage','额定电压'),24,'V'],['rated',t('Rated power','额定功率'),120,'W'],['loop',t('Extra loop resistance','回路附加电阻'),0.2,'Ω']]],
+  'air-duty':[t('Air heater power from SCFM','标准风量与加热功率'),'finned-tubular-heater',
+   t('Tempco THF approximation for ambient air near 70 °F and 14.7 psia. Use the temperature rise in °F. No allowance for losses.','采用 Tempco THF 对约 70 °F、绝压 14.7 psi 环境空气的近似式。输入华氏温差，不含散热余量。'),
+   [['flow',t('Standard airflow','标准风量'),500,'SCFM'],['rise',t('Air temperature rise','空气温升'),40,'°F']]],
+  'active-area':[t('Heated area from watt density','由功率密度反算发热面积'),'low-watt-density-heating-element',
+   t('Use a target from the application review. This converts surface units and sizes the active area only.','按工况评审确定的目标值输入。只换算表面负荷单位并反算发热面积。'),
+   [['watts',t('Total power','总功率'),3000,'W'],['units',t('Load unit','面负荷单位'),'W/in²',['W/in²','W/cm²']],['load',t('Target watt density','目标功率密度'),30,'']]],
   'ntc-beta':[t('NTC resistance and temperature','NTC 电阻与温度换算'),'10k-thermistor-chart',
    t('Constant B estimate for a sensor specified at 25 °C. The tool spans −55 to 150 °C. Check the narrower limits of your part and its B interval.','按 25 °C 标称阻值和固定 B 值估算。工具范围 −55 至 150 °C，实际使用请核对器件温限和 B 值适用区间。'),
    [['scale',t('Input unit','输入单位'),'°C',['°C','°F','Ω']],['x',t('Input value','输入值'),50,''],['r25',t('Resistance at 25 °C','25 °C 标称电阻'),10000,'Ω'],['beta',t('B constant','B 值'),3950,'K']]],

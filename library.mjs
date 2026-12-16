@@ -1,6 +1,14 @@
 import {sensorArticles} from './sensors.mjs'
 import {processArticles} from './process-guides.mjs'
+import {heaterArticles} from './heater-guides.mjs'
 export const sources={
+ A1:['Kanthal','Kanthal® A-1 · FeCrAl wire, electrical and thermal properties','https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/kanthal-a-1/'],
+ N80:['Kanthal','Nikrothal® 80 · NiCr wire, resistivity and temperature factors','https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-80/'],
+ N60:['Kanthal','Nikrothal® 60 · Resistance wire, physical properties','https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-60/'],
+ CAR:['Tempco','Cartridge heaters · Construction types and applications','https://www.tempco.com/Cartridge-Heaters.htm'],
+ FIN:['Tempco','Finned tubular heaters · Spiral fins and materials','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Tubular-Heaters/Finned-Tubular-Heaters.htm'],
+ FW:['Tempco','THF finned tubular heaters · Air heating calculations and limits','https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/FinnedTubularWattDnsty.pdf'],
+ LOCK:['OSHA','29 CFR 1910.333 · Deenergization, lockout and verification','https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333'],
  NTM:['Murata', 'NTC thermistors · R–T characteristics, B constant and dissipation', 'https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic'],
  PT:['Murata', 'PTC thermistors · Resistance–temperature characteristics', 'https://www.murata.com/en-us/products/thermistor/ptc/overview/basic/resistance-temperature'],
  NTC:['Vishay', 'NTCLE100E3 · 10 kΩ variant, B25/85 and intermediate resistance table', 'https://www.vishay.com/docs/29049/ntcle100.pdf'],
@@ -108,7 +116,7 @@ That is the end of the reference curve. Check the {type-k-thermocouple|rated ran
  title:['How to calculate tubular heater watt density','加热管表面功率密度怎么算？'],
  intro:['Divide element power by the outside area of the heated sheath. For a round, uniformly heated tube, a 1,000 W element with a 10 mm diameter and 500 mm of active length averages 6.37 W/cm².','将功率除以实际发热部分的护套外表面积。以均匀发热的圆管为例，功率 1,000 W、外径 10 mm、有效发热长度 500 mm 时，平均表面功率密度为 6.37 W/cm²。'],
  body:[`# Measure the active surface
-Use the outside diameter D and the heated length L along the tube centerline. For a U-shaped element, include the active portion of both legs and the bend. Exclude the unheated terminal sections shown on the manufacturer’s drawing. [1]
+Use the outside diameter D and the heated length L along the tube centerline. For a {tubular-heater|U-shaped element}, include the active portion of both legs and the bend. Exclude the unheated terminal sections shown on the manufacturer’s drawing. [1]
 = q = 100 P / (π D L)
 Here P is in watts, D and L are in millimeters and q is in W/cm². The factor 100 converts square millimeters to square centimeters. With both dimensions in inches, use P / (π D L) directly for W/in². [2]
 # How much can a length error change the answer?
@@ -118,9 +126,9 @@ Assume a 600 mm sheath with 50 mm unheated at each end. At 1,000 W and 10 mm dia
 |600 mm overall|188.50 cm²|5.31 W/cm²
 Using the overall length understates the average by about 16.7%. For a bank of elements, pair total power with total heated area, or use the power and area of one element together.
 # Interpreting the result
-The calculation gives a surface average. A deposit can trap heat locally, and a drop in airflow can raise sheath temperature at the same power. Ask the supplier for the allowable loading for the medium, flow and sheath alloy before specifying a heater. [1]`,
+The calculation gives a surface average. For a target load, you can also {low-watt-density-heating-element|calculate the required area}. A deposit can trap heat locally, and a drop in airflow can raise sheath temperature at the same power. Ask the supplier for the allowable loading for the medium, flow and sheath alloy before specifying a heater. [1]`,
 `# 测量有效表面积
-D 取护套外径，L 取沿管子中心线量得的发热长度。U 形管要计入两条直段和弯曲部分中实际发热的部分，并按厂家图纸扣除两端不发热的冷段。[1]
+D 取护套外径，L 取沿管子中心线量得的发热长度。{tubular-heater|U 形管}要计入两条直段和弯曲部分中实际发热的部分，并按厂家图纸扣除两端不发热的冷段。[1]
 = q = 100 P / (π D L)
 P 的单位为 W，D 和 L 的单位为 mm，计算得到的 q 单位为 W/cm²。系数 100 用于换算平方毫米与平方厘米。若两个尺寸均用英寸，直接用 P / (π D L) 即得 W/in²。[2]
 # 长度取错会有多大影响？
@@ -130,7 +138,7 @@ P 的单位为 W，D 和 L 的单位为 mm，计算得到的 q 单位为 W/cm²�
 |护套总长 600 mm|188.50 cm²|5.31 W/cm²
 使用总长会把结果低估约 16.7%。多支管并用时，整组功率要对应整组发热面积，单支功率则要对应单支面积。
 # 如何解释结果
-公式给出表面平均值。结垢会阻碍局部散热，风量下降也会使相同功率下的护套温度升高。选型前应向供应商确认对应介质、流量和护套合金的允许负荷。[1]`]
+公式给出表面平均值。若已知目标面负荷，也可{low-watt-density-heating-element|反算发热面积}。结垢会阻碍局部散热，风量下降也会使相同功率下的护套温度升高。选型前应向供应商确认对应介质、流量和护套合金的允许负荷。[1]`]
 },
 {
  slug:'thermocouple-junction-types',img:2,subject:0,kind:0,refs:['TI'],tool:'reference-tables',tags:'junctions probe installation response time isolation noise grounded or ungrounded thermocouple exposed insulated ground loop 接地 绝缘 露端 地环路',
@@ -440,6 +448,7 @@ For a liquid-service element, the lowest level during draining, pumping or agita
 |Flange|A mating flange accepts an element bundle|Pressure and temperature ratings, gasket and withdrawal length
 |Over the side|An open tank has top access|Support, clearances and lowest liquid level
 A flange alone does not establish a pressure rating. Check the complete assembly against the tank design. Top-entry designs may also need extra clearance for a lid or agitator. [2][3][4]
+For {oil-immersion-heater|oil tanks}, check cold-start viscosity before choosing a bundle.
 # sizing|How much power does a water tank need?
 Suppose a batch contains 50 kg of water at 20 °C. To reach 60 °C in 30 minutes, take the specific heat as 4.18 kJ/(kg·K) and ignore tank mass and losses for the first estimate. [6]
 = 50 × 4.18 × 40 ÷ 1,800 = 4.64 kW
@@ -461,6 +470,7 @@ Immersion describes how the heater contacts the fluid. Tubular describes its con
 |法兰式|设备有匹配的管束安装法兰|温压等级、垫片和抽出长度
 |槽边挂入式|敞口槽顶部可以进入|支撑、间距与最低液位
 仅凭法兰形式无法确定耐压等级，需按储罐设计核对总成。顶部装入时还应为盖板或搅拌器留出空间。[2][3][4]
+若用于{oil-immersion-heater|油槽}，选管束前应核对冷启动黏度。
 # sizing|一个水箱需要多大功率？
 假设水箱中有 50 kg 水，初温 20 °C，目标是 30 分钟内升至 60 °C。取水的比热容为 4.18 kJ/(kg·K)，初算暂不考虑容器吸热和散热。[6]
 = 50 × 4.18 × 40 ÷ 1,800 = 4.64 kW
@@ -540,6 +550,7 @@ The dimensional table for Tempco's metric Hi-Density series lists 9.93 ± 0.05 m
 |Diametral clearance|0.02 mm|0.14 mm
 The tightest combination is 10.00 − 9.98 = 0.02 mm. The loosest is 10.02 − 9.88 = 0.14 mm. Use the latter when checking the maximum fit on the manufacturer's chart. Even if the rod were perfectly centered, each radial gap would be only half the diametral clearance. [2]
 # load|Check the clearance against the heat load
+Trace the {cartridge-heater|active zone on the heater drawing} before measuring the bore.
 Consider an illustrative 200 W, 100 mm heater. For the standard Type N termination in Tempco's example, the cold lengths are 9.5 and 6.4 mm. That leaves 84.1 mm of active length. With a representative diameter of 9.93 mm, the mean surface loading is 7.62 W/cm². [2]
 = 200 ÷ (π × 0.993 × 8.41) ≈ 7.62 W/cm²
 On Figure 1 of the metric guide, locate 0.14 mm on the fit axis. Read across to the applicable block temperature curve, then down to the watt density axis. At the same fit, the 600 °C curve permits less loading than the 400 °C curve. The chart assumes oxidized mild steel with the temperature sensor 12.5 mm from the heater. An aluminum tool requires its own check. [2]
@@ -560,6 +571,7 @@ Tempco 公制 Hi-Density 系列尺寸表中，标称 10 mm 的实际棒径为 9.
 |直径间隙|0.02 mm|0.14 mm
 最紧配合为 10.00 − 9.98 = 0.02 mm。最松配合为 10.02 − 9.88 = 0.14 mm。核对厂商曲线上的最大配合间隙时取后者。即使棒体完全居中，每侧径向间隙也只有直径间隙的一半。[2]
 # load|结合热负荷检查配合间隙
+测量安装孔之前，先在{cartridge-heater|单头加热管图纸}上确定发热段位置。
 假设加热棒功率为 200 W，总长为 100 mm。按 Tempco 算例中的标准 N 型引出结构，两端冷段分别为 9.5 和 6.4 mm，有效发热长度为 84.1 mm。取代表性外径 9.93 mm，平均表面功率密度为 7.62 W/cm²。[2]
 = 200 ÷ (π × 0.993 × 8.41) ≈ 7.62 W/cm²
 在公制选型指南图 1 的间隙轴上找到 0.14 mm，水平移动到对应的金属块温度曲线，再向下读取功率密度。同一间隙下，600 °C 曲线允许的负荷小于 400 °C 曲线。该图的条件是表面氧化的低碳钢块，测温点距加热棒 12.5 mm。铝模具需要单独校核。[2]
@@ -843,7 +855,7 @@ Use a reference whenever you need to quantify temperature error. See {thermocoup
  title:['Heating element resistance calculator','电加热管电阻与额定电流计算器'],
  intro:['For one resistive heating element, divide rated voltage squared by rated power. A 240 V, 3,000 W element has an effective resistance of 19.2 Ω at its rated operating point and draws 12.5 A. At 208 V the same resistance would dissipate about 2,253 W.','对单支电阻式加热元件，额定电压的平方除以额定功率，即为额定工况下的等效电阻。240 V、3,000 W 元件对应 19.2 Ω 和 12.5 A。假设电阻不变，208 V 时功率约为 2,253 W。'],
  body:[`# calculator|How many ohms should the element have?
-Use the voltage across the individual element and its own wattage. For sinusoidal AC use RMS voltage. This calculation assumes a plain resistive load at full power. It does not model a controller’s duty cycle. [1]
+Use the voltage across the individual {heating-element|heating element} and its own wattage. For sinusoidal AC use RMS voltage. This calculation assumes a plain resistive load at full power. It does not model a controller’s duty cycle. [1]
 ! element-resistance
 # formula|From rated watts to resistance
 Combining V = IR and P = VI gives the resistance R in ohms and current I in amperes. The two nameplate values must describe the same circuit. [1]
@@ -857,16 +869,17 @@ The first and third rows draw the same current at their own rated voltages, yet 
 # voltage|Why does a 240 V element make less heat at 208 V?
 With resistance held constant, power changes with the square of voltage. At 208 V the power fraction is (208 ÷ 240)² = 0.7511. A 13.3% voltage reduction cuts power by about 24.9%. These are calculated comparisons, not operating recommendations. [2]
 @ power|Three calculated outputs for a constant 19.2 Ω load. The ratio also changes the {tubular-heater-watt-density|surface watt density} if the heated area stays fixed. [2]
+For low-voltage loads the {dc-cartridge-heater|lead voltage drop} can also reduce power.
 For a fixed energy target and negligible losses, the heat-up time increases by a factor of 3,000 ÷ 2,253.3 ≈ 1.33. A 30 minute batch would take roughly 40 minutes. Recheck {immersion-heater-sizing|tank losses and holding power} if the lower power approaches the heat loss rate.
 # faq|Common questions
 ? Should my cold resistance match this number exactly?
-The result describes the rated operating point. Compare a cold measurement with the manufacturer’s stated cold resistance and tolerance at the specified temperature. Never measure resistance on an energized circuit.
+The result describes the rated operating point. Compare a {how-to-test-a-heating-element|cold measurement} with the manufacturer’s stated cold resistance and tolerance at the specified temperature. Never measure resistance on an energized circuit.
 ? Can I use the total power of a three-phase heater?
 An individual branch requires its own voltage and power. Obtain the connection diagram and branch ratings before calculating. [1]
 ? What about a self-regulating heater?
 The constant-resistance prediction is unsuitable when resistance changes substantially with temperature. Use the manufacturer’s performance curves.`,
 `# calculator|一支加热管的电阻应该是多少？
-使用单支元件两端的电压与该支功率。正弦交流采用电压有效值。计算假设纯电阻负载全功率运行，未模拟控制器占空比。[1]
+使用单支{heating-element|加热元件}两端的电压与该支功率。正弦交流采用电压有效值。计算假设纯电阻负载全功率运行，未模拟控制器占空比。[1]
 ! element-resistance
 # formula|怎样从铭牌功率算出电阻？
 联立 V = IR 和 P = VI，得到电阻 R 和电流 I，单位分别为欧姆和安培。两项铭牌参数必须对应同一回路。[1]
@@ -880,15 +893,17 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 # voltage|240 V 元件在 208 V 下为什么发热减少？
 电阻固定时，功率随电压的平方变化。208 V 下的功率比例为 (208 ÷ 240)² = 0.7511。电压下降 13.3%，功率约减少 24.9%。这些数值仅做计算对比，实际使用条件请按产品额定值确认。[2]
 @ power|19.2 Ω 恒定电阻在三种电压下的计算功率。发热面积不变时，{tubular-heater-watt-density|表面功率密度}也按相同比例变化。[2]
+低压负载还要考虑{dc-cartridge-heater|线路压降}造成的功率下降。
 若目标能量固定且散热可忽略，加热时间将变为原来的 3,000 ÷ 2,253.3 ≈ 1.33 倍。原先 30 分钟的加热过程约需 40 分钟。若降低后的功率接近散热功率，应重新核算{immersion-heater-sizing|水箱散热和维持功率}。
 # faq|常见问题
 ? 冷态实测阻值应该与计算值完全相同吗？
-计算对应额定工作点。冷态测量应与厂家在指定温度下给出的冷态阻值及公差比较。严禁带电测电阻。
+计算对应额定工作点。{how-to-test-a-heating-element|冷态测量}应与厂家在指定温度下给出的冷态阻值及公差比较。严禁带电测电阻。
 ? 三相加热器可以直接用总功率吗？
 计算单个支路要使用该支路电压及功率，先确认接线图与各支路额定参数。[1]
 ? 自调温元件能用这个公式预测功率吗？
 若电阻随温度大幅变化，恒阻模型不能可靠预测功率，应使用制造商提供的性能曲线。`]
 },
 ...sensorArticles,
-...processArticles
+...processArticles,
+...heaterArticles
 ]
