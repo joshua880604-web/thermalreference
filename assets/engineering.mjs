@@ -1,6 +1,6 @@
 import {heaterTool} from './heaters.mjs'
 import {processTool} from './process.mjs'
-import {emf,ranges,density,heat} from './math.mjs'
+import {emf,fromEmf,ranges,density,heat} from './math.mjs'
 
 import {platinumTool} from './platinum.mjs'
 
@@ -43,9 +43,26 @@ export function evaluate(id,v,t){
  }
  if(!Object.hasOwn(ranges,type))return fail('Choose a supported type.','请选择支持的分度号。')
  const [low,high]=ranges[type]
+ if(id==='tc-sensitivity'){
+  const {start,end}=v
+  const diff=emf(type,end)-emf(type,start)
+  if(!Number.isFinite(diff))return fail('Use two temperatures from '+low+' to '+high+' °C.','两个温度都须在 '+low+' 至 '+high+' °C 之间。')
+  if(Math.abs(end-start)<0.001)return fail('Separate the endpoints by at least 0.001 °C.','两个端点温差至少为 0.001 °C。')
+  return show((1000*diff/(end-start)).toFixed(3)+' µV/°C','ΔE '+diff.toFixed(6)+' mV · ΔT '+(end-start).toFixed(3)+' °C')
+ }
  const vr=emf(type,ref??temp)
  if(!Number.isFinite(vr)||(tip!=null&&!Number.isFinite(emf(type,tip))))
   return fail('Type '+type+' requires '+low+' to '+high+' °C.',type+' 型温度范围为 '+low+' 至 '+high+' °C。')
+ if(id==='tc-mismatch'){
+  const {input}=v
+  const terminal=emf(input,ref)
+  if(!Number.isFinite(terminal))return fail('The selected input cannot represent this terminal temperature.','端子温度超出所选仪表分度范围。')
+  const raw=emf(type,tip)-vr
+  const indicated=fromEmf(input,raw+terminal)
+  if(!Number.isFinite(indicated))return fail('The compensated signal is outside the selected input curve.','补偿后的信号超出仪表所选分度范围。')
+  const fmt=n=>(Math.abs(n)<0.005?0:n).toFixed(2)
+  return show(fmt(indicated)+' °C',t('Error ','示值偏差 ')+fmt(indicated-tip)+' °C · '+t('Raw ','端子 ')+raw.toFixed(4)+' mV')
+ }
  if(id==='lookup')return show(vr.toFixed(3)+' mV',t('Reference junction','参考端')+' 0 °C')
  if(id==='thermocouple-output'){
   const vm=emf(type,tip)
@@ -53,10 +70,9 @@ export function evaluate(id,v,t){
  }
  if(id!=='cold-junction')throw new Error('Unknown calculation '+id)
  const goal=vr+mv
- let lo=low,hi=high
- if(goal<emf(type,lo)||goal>emf(type,hi))return fail('Compensated voltage is outside the reference range.','补偿后的电压超出分度范围。')
- for(let i=0;i<55;i++){const mid=(lo+hi)/2;if(emf(type,mid)<goal)lo=mid;else hi=mid}
- return show(((lo+hi)/2).toFixed(2)+' °C',t('Compensated','补偿后')+' '+goal.toFixed(3)+' mV')
+ const degrees=fromEmf(type,goal)
+ if(!Number.isFinite(degrees))return fail('Compensated voltage is outside the reference range.','补偿后的电压超出分度范围。')
+ return show((Math.abs(degrees)<0.005?0:degrees).toFixed(2)+' °C',t('Compensated','补偿后')+' '+goal.toFixed(3)+' mV')
 }
 export function calculate(id,v,t){
  const result=evaluate(id,v,t)

@@ -4,6 +4,7 @@ import {heaterArticles} from './heater-guides.mjs'
 import {thermistorArticles} from './thermistor-guides.mjs'
 import {rtdGuides} from './rtd-guides.mjs'
 import {controlGuides} from './control-guides.mjs'
+import {thermocoupleGuides} from './thermocouple-guides.mjs'
 export const sources={
  SK:['Skutt','KilnMaster · ConeFire and Ramp/Hold controls','https://skutt.com/ceramic-kilns/features-benefits/the-controller/'],
  SKM:['Skutt','KilnMaster operating manuals by manufacturing date','https://skutt.com/skutt-resources/manuals/kilnmaster-manuals/'],
@@ -56,8 +57,8 @@ export const sources={
  CC:['OMEGA','ANSI and IEC Color Codes for Thermocouples, Wire and Connectors, p. H-1','https://assets.omega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/tc_colorcodes.pdf'],
  DIAG:['TC Ltd','Troubleshooting Thermocouples and RTDs · Polarity, cable checks and fault symptoms','https://www.tc.co.uk/thermocouple-and-rtd-guide/troubleshooting-thermocouples-rtds.html'],
  CR:['Chromalox','Technical Overview · Electrical Fundamentals and Ohm’s Law, p. I-36','https://content.chromalox.com/-/media/chromalox/documents/design-guides/chromalox20technical20overview.ashx'],
- N:['NIST','Temperature Scale Database, SRD 60 · ITS-90','https://its90.nist.gov/'],
- M:['NIST','Monograph 175 · Tables 1.1.1, 6.3.1, 7.3.1 & 9.3.1','https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph175.pdf'],
+ N:['NIST','SRD 60 · ITS-90 thermocouple tables and coefficients','https://its90.nist.gov/ThermoDownloads'],
+ M:['NIST','Monograph 175 · Tables 1.1.1 and 3.3.1 through 9.3.1','https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph175.pdf'],
  TI:['Texas Instruments','Joseph Wu · A Basic Guide to Thermocouple Measurements, §1.1–1.3','https://www.ti.com/lit/an/sbaa274a/sbaa274a.pdf'],
  IEC:['IEC','60584-1:2013 · EMF specifications and tolerances','https://webstore.iec.ch/en/publication/2521'],
  IEC3:['IEC','60584-3:2021 · Extension and compensating cables','https://webstore.iec.ch/en/publication/63754'],
@@ -89,6 +90,7 @@ Start with the temperatures the sensor will actually encounter, including start-
 |J|Iron / copper-nickel|−210 to 1,200 °C
 |T|Copper / copper-nickel|−270 to 400 °C
 For a 500 °C fixture, remove T from this list. Check the atmosphere before choosing between K and J. The iron leg of J is susceptible to oxidation. At −40 °C, all three have defined reference values. For an existing Type T logger, start with a rated T assembly. [1][3]
+For a subzero example see the {type-t-thermocouple|Type T wire and voltage guide}. Compare {type-e-thermocouple|Type E sensitivity} and {type-n-thermocouple|Type N compatibility} when reviewing other base-metal options.
 # signal|Compare K, J and T in millivolts
 @ compare|Ideal output at 100 °C with a 0 °C reference. The bars start at zero and share a millivolt scale. [1]
 |Tip °C|K (mV)|J (mV)|T (mV)
@@ -116,6 +118,7 @@ That is the end of the reference curve. Check the {type-k-thermocouple|rated ran
 |J|铁 / 铜镍|−210 至 1,200 °C
 |T|铜 / 铜镍|−270 至 400 °C
 对于 500 °C 的夹具，可以先排除 T 型。K 与 J 之间还需核对使用气氛，J 型铁正极易氧化。在 −40 °C 时，三种分度号均有参考值。已有 T 型记录仪时，可先考察符合工况的 T 型探头。[1][3]
+零下读数可参考{type-t-thermocouple|T 型导线与电压指南}。其他廉金属热电偶可比较{type-e-thermocouple|E 型灵敏度}和{type-n-thermocouple|N 型兼容性}。
 # signal|三种热电偶的毫伏值相差多少？
 @ compare|测量端为 100 °C、参考端为 0 °C 时的理想输出。横条从零开始，采用同一毫伏刻度。[1]
 |测量端 °C|K (mV)|J (mV)|T (mV)
@@ -529,7 +532,7 @@ Assume an ideal tip at 100 °C, both splices at 50 °C and both instrument termi
 |Instrument adds at 25 °C|1.000 mV|1.000 mV
 |Corrected result|4.096 mV|3.073 mV
 The copper run leaves a deficit of about 1.023 mV. The instrument compensates for 25 °C while the transitions are at 50 °C. If the box and terminals happen to be at the same temperature during a bench check, the error can disappear and then return in service. [3][4]
-For a K circuit, compare {type-k-thermocouple-wire|wire gauges and insulation ratings} before choosing the cable.
+Trace the {type-k-thermocouple-wiring|Type K wiring diagram} from the tip to the input. For a K circuit, compare {type-k-thermocouple-wire|wire gauges and insulation ratings} before choosing the cable.
 # faq|Common questions
 ? How do I check a connection before commissioning?
 Trace the positive and negative legs through every connector. Match the cable markings and pin alloys to the probe, confirm the input type and locate the {cold-junction-compensation|reference sensor}. Confirm readings at a known temperature with the junction box at a representative operating temperature. [1][2]
@@ -552,7 +555,7 @@ IEC 60584-3 规定了适用范围内延长型和补偿型电缆的标识及制�
 |仪表按 25 °C 加回|1.000 mV|1.000 mV
 |补偿结果|4.096 mV|3.073 mV
 铜线方案的结果少了约 1.023 mV。实际转接点为 50 °C，仪表却按 25 °C 补偿。若台架检查时接线盒和仪表恰好同温，误差可能暂时消失，投入运行后又出现。[3][4]
-K 型回路选线前请比较{type-k-thermocouple-wire|线径和绝缘耐温值}。
+先沿{type-k-thermocouple-wiring|K 型接线图}从测量端追踪到仪表输入。K 型回路选线前请比较{type-k-thermocouple-wire|线径和绝缘耐温值}。
 # faq|常见问题
 ? 投用前如何核对热电偶接线？
 逐段追踪正负两极，核对电缆标记和接插件合金是否与探头匹配，确认输入分度号并找到{cold-junction-compensation|参考端传感器}。让接线盒处于接近实际工况的温度，再用已知温度点核对读数。[1][2]
@@ -844,7 +847,7 @@ For a 100 °C tip, subtract the 25 °C reference value from the 0 °C-based tabl
 |Sign opposite to prediction|Reversed polarity|Trace the marked positive leg
 |Voltage changes at the cable|Intermittent contact or unintended junction|Inspect connectors and compare sections
 |Raw mV agrees but display differs|Wrong curve or compensation|Review the input type and terminal sensor
-These are starting points. A stable voltage at one temperature cannot establish full-range accuracy. [1][2]
+Compare {thermocouple-failure-symptoms|fault patterns} at two temperatures before replacing a probe. A stable voltage at one temperature cannot establish full-range accuracy. [1][2]
 # faq|Common questions
 ? Should a room-temperature probe give zero?
 Approximately, if the probe and the meter connections are at the same temperature. [3]
@@ -866,7 +869,7 @@ Use a reference whenever you need to quantify temperature error. See {thermocoup
 |符号与预期相反|极性接反|沿线核实正极
 |线缆处读数变化|接触不良或形成意外接点|检查接头并分段比较
 |毫伏值吻合但温度有偏差|曲线或补偿设置异常|检查分度号及端子测温
-表中列出初步排查方向。单个温度点电压稳定，无法证明全温区精度。[1][2]
+更换探头前，可在两个温度点对照{thermocouple-failure-symptoms|热电偶故障表现}。单个温度点电压稳定，无法证明全温区精度。[1][2]
 # faq|常见问题
 ? 探头在室温下应该显示零吗？
 若探头与仪表接线处温度相同，原始电压应接近零。[3]
@@ -934,5 +937,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...heaterArticles,
 ...thermistorArticles,
 ...rtdGuides,
-...controlGuides
+...controlGuides,
+...thermocoupleGuides
 ]

@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -530,4 +530,45 @@ function barrelZone(t){
  line('M120 47V79',ink,5)+line('M295 47V141',ink,9)+dot(120,79,6,'white')+dot(295,141,6,cool)+
  label(120,33,t('A · Band','A · 加热圈'),hot,20)+label(329,33,t('B · Barrel probe','B · 料筒探头'),cool,20)+
  label(134,135,t('Barrel metal','料筒金属'),steel,19)+label(260,200,t('Melt','熔体'),ink,19)]
+}
+
+// Reference curves and field wiring. Labels identify the legs independently of color.
+function coldPair(t){
+ return [232,rect(18,22,150,180,'#daeff9',12)+rect(344,22,158,180,light,12)+
+ label(93,54,t('Cold tip','低温端'),cool,20)+label(423,54,t('Terminals','端子排'),ink,20)+
+ line('M88 108L124 84H388',hot,4)+line('M88 108L124 132H388',cool,4)+
+ dot(88,108,7)+dot(388,84,6)+dot(388,132,6)+label(424,91,'+',hot,23)+label(424,139,'−',cool,23)+
+ label(252,71,'Cu',hot)+label(252,157,'Cu–Ni',cool)+
+ label(93,179,'−20 °C',cool,21)+label(423,179,'25 °C',ink,21)+label(256,213,'−1.749 mV',teal,23)]
+}
+function emfSlope(t){
+ return bars(t('Average slope, 0 to 100 °C','0 至 100 °C 平均斜率'),['E','J','T','K'].map((k,i)=>{
+  const v=10*emf(k,100)
+  return [k,v,v.toFixed(2),[hot,teal,steel,cool][i]]
+ }),'µV/°C')
+}
+function nickelPair(t){
+ return bars(t('Signal at 800 °C, reference 0 °C','测量端 800 °C，参考端 0 °C'),['N','K'].map((k,i)=>[k,emf(k,800),emf(k,800).toFixed(3),i?cool:teal]),'mV')
+}
+function platinumPair(t){
+ return bars(t('R minus S, reference 0 °C','R 型减 S 型，参考端 0 °C'),[100,800,1200,1600].map((v,i)=>{
+  const diff=(emf('R',v)-emf('S',v))*1000
+  return [v+' °C',diff,diff.toFixed(1),[steel,cool,teal,hot][i]]
+ }),'µV')
+}
+function kPath(t){
+ return [237,rect(147,65,88,118,light,8)+rect(408,56,98,136,ink,9)+
+ label(78,38,t('Type K','K 型'))+label(191,38,t('Plug','插接件'))+label(322,38,t('KX cable','KX 延长线'))+label(457,38,t('Input','仪表'))+
+ line('M31 125L67 94H424',hot,4)+line('M31 125L67 155H424',cool,4)+dot(31,125,7)+
+ [94,155].map((y,i)=>rect(168,y-6,45,12,i?cool:hot,2)+dot(424,y,5,'white')+
+ label(464,y+6,i?'TC−':'TC+','white',18)+label(191,y+(i?24:-12),i?'−':'+',ink,18)).join('')+
+ label(95,82,'K+',hot,17)+label(96,177,'K−',cool,17)+label(314,82,'KX+',hot,17)+label(314,177,'KX−',cool,17)+
+ label(457,222,t('CJC','冷端补偿'),steel,17)]
+}
+function wrongInput(t){
+ return [253,label(145,32,t('Tip and K input','测量端与 K 型输入'),cool,19)+label(375,32,t('J input','J 型输入'),hot,19)+
+ [[25,25],[100,83.46],[300,230.74]].map(([v,j],i)=>group(0,49+66*i,
+ rect(57,0,176,52,'#dceef5')+rect(287,0,176,52,'#fbe7d8')+
+ label(145,33,v.toFixed(2)+' °C',cool,21)+label(375,33,j.toFixed(2)+' °C',hot,21)+
+ label(260,34,i?'≠':'=',ink,22))).join('')]
 }

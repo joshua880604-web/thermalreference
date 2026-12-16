@@ -7,11 +7,11 @@ export function topicsFor(t){
    intro:t('Choose a sensor type, identify the signal at the terminals and check the temperature reported by the instrument.','从分度号和接线开始，区分端子毫伏信号与仪表显示的温度，再核对校准结果。'),
    example:t('Why does a Type K probe read 3.096 mV in a 100 °C bath?','K 型热电偶放入 100 °C 的恒温槽，为什么只有 3.096 mV？'),
    answer:t('At 25 °C the reference junction contributes about 1.000 mV. Subtract that value from the 4.096 mV table entry to predict the raw signal. Add it back only if the instrument has not compensated the reading.','参考端为 25 °C 时，对应热电势约为 1.000 mV。用分度表的 4.096 mV 减去此值，就得到端子电压。仅在仪表没有补偿时才加回参考端热电势。'),
-   source:'cold-junction-compensation',tools:['thermocouple-output','cold-junction','temperature-error'],
+   source:'cold-junction-compensation',tools:['thermocouple-output','cold-junction','tc-mismatch','tc-sensitivity','temperature-error'],
    groups:[
-    [t('Choose the sensor','选择传感器'),'type-k-j-t-thermocouples type-k-thermocouple type-j-thermocouple thermocouple-vs-rtd thermocouple-junction-types'],
-    [t('Follow the signal path','核对信号通路'),'thermocouple-wire-color-code type-k-thermocouple-wire thermocouple-extension-wire thermocouple-connectors'],
-    [t('Interpret a measurement','读数与校准'),'thermocouple-millivolts cold-junction-compensation how-to-test-a-thermocouple thermocouple-calibration']]
+    [t('Choose the sensor','选择传感器'),'type-k-j-t-thermocouples type-k-thermocouple type-j-thermocouple type-t-thermocouple type-e-thermocouple type-n-thermocouple type-r-vs-type-s-thermocouple thermocouple-vs-rtd thermocouple-junction-types'],
+    [t('Follow the signal path','核对信号通路'),'type-k-thermocouple-wiring thermocouple-wire-color-code type-k-thermocouple-wire thermocouple-extension-wire thermocouple-connectors'],
+    [t('Interpret a measurement','读数与校准'),'thermocouple-millivolts cold-junction-compensation how-to-test-a-thermocouple thermocouple-failure-symptoms thermocouple-calibration']]
   },{
    slug:'electric-heaters',name:t('Electric Heaters','电加热器'),cover:'immersion-heater-sizing',
    title:t('Electric heater sizing and selection','电加热器功率计算与选型'),

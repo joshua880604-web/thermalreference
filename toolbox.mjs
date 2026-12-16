@@ -1,7 +1,8 @@
+import {tcTypes} from './assets/math.mjs'
 import {alloys} from './assets/heaters.mjs'
 import {calculate} from './assets/engineering.mjs'
 export function toolbox(t,url){
- const type=['type',t('Thermocouple type','分度号'),'K',['K','J','T']]
+ const type=['type',t('Thermocouple type','分度号'),'K',tcTypes]
  const power=['w',t('Element power','单支功率'),1000,'W']
  const diameter=['d',t('Sheath diameter','护套外径'),10,'mm']
  const reference=['ref',t('Reference junction','参考端温度'),25,'°C']
@@ -59,6 +60,12 @@ export function toolbox(t,url){
   'rtd-heating':[t('RTD self-heating estimate','RTD 自热温升估算'),'rtd-self-heating',
     t('Steady current, first-order estimate. Replace the example dissipation constant with the value for your probe and medium.','按恒定电流作一阶估算。请将示例耗散系数换成对应探头和介质的数值。'),
     [sensor,actual,['current',t('Excitation','激励电流'),0.5,'mA'],['dissipation',t('Dissipation','耗散系数'),2.5,'mW/°C']]],
+  'tc-mismatch':[t('Thermocouple type mismatch calculator','热电偶分度号错选计算器'),'thermocouple-failure-symptoms',
+   t('Predict the indicated temperature with the wrong input type. Assumes correct polarity, isothermal terminals and cold junction compensation using the selected input curve.','估算仪表选错分度号时的示值。假定极性正确、端子等温，仪表按所选分度号进行冷端补偿。'),
+   [['type',t('Probe type','实际探头'),'K',tcTypes],['input',t('Instrument setting','仪表分度号'),'J',['J',...tcTypes.filter(k=>k!=='J')]],['tip',t('Actual tip temperature','实际测量端温度'),100,'°C'],reference]],
+  'tc-sensitivity':[t('Thermocouple sensitivity calculator','热电偶灵敏度计算器'),'type-e-thermocouple',
+   t('Average voltage change per degree between two temperatures at a fixed reference. For a local estimate use a narrow interval around the operating point.','固定参考端温度，计算两个温度之间每度的平均电压变化。估算工作点附近的灵敏度时可缩小区间。'),
+   [type,['start',t('Start temperature','起始温度'),0,'°C'],['end',t('End temperature','终点温度'),100,'°C']]],
   'lookup':[t('Temperature to millivolts','温度换算为毫伏'),null,'',[type,['temp',t('Measuring junction','测量端温度'),100,'°C']]],
   'thermocouple-output':[t('Thermocouple voltage calculator','热电偶输出电压计算器'),'how-to-test-a-thermocouple',
    t('Predict the raw millivolts between two isothermal copper terminals. Use the actual terminal temperature.','预测两个等温铜端子之间的原始毫伏读数。请输入实际端子温度。'),

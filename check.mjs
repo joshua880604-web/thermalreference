@@ -6,7 +6,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { articles } from './library.mjs'
 import { calculate } from './assets/engineering.mjs'
-import { density, heat, emf } from './assets/math.mjs'
+import { createHash } from 'node:crypto'
+import { density, heat, emf, fromEmf, ranges, tcTypes } from './assets/math.mjs'
 
 const origin = new URL(process.env.SITE_ORIGIN || 'https://thermalreference.com').origin
 const read = p => fs.readFileSync('dist/' + p,'utf8')
@@ -188,6 +189,41 @@ assert.equal(run('cold-junction',{type:'K',ref:0,mv:emf('J',100)}).value,'128.54
 assert.equal(density(200,9.93,84.1).toFixed(2),'7.62')
 assert.equal(heat(50,4.18,40,30).toFixed(2),'4.64')
 assert.equal((emf('K',100)-emf('K',50)+emf('K',25)).toFixed(3),'3.073')
+// SHA-256 of comma-joined three-decimal mV at 1 °C steps, ascending in temperature.
+// https://its90.nist.gov/downloadFiles/type_<letter>.tab.txt, duplicates at decade boundaries removed.
+const nistColumns={
+ K:'54408e73d1442abb1d4c31b192ef0bc511c1baf2be857e24ceea3548a597d34b',
+ J:'dfa09cb6d5cfc4f3a0b9eb6f2bd92a86a85bcd59c21c9c5a89ecd92aba602787',
+ T:'bda728cbd99a8f5bf5932f20ca987b33e47a5fee78db912a69f64ae37df53d03',
+ E:'a6abda18c643ad7d9e4a0c14004648f65118e0c277f8df79211190090cbc2d19',
+ N:'323cd5aa2d96a4ff09572fc5ce99766b21ffaba73340624d79677bc93594925c',
+ R:'c5fc3506d35914b53f8a31c85c34b2e18e2e12b9f9d09396bed41f51e7826350',
+ S:'20abd37d718987af38157fe260b6327d595e0f34788808f9a4d435c36f33ba8d'
+}
+const [tcHeader,...tcRows]=read('assets/its90-7.csv').trim().split('\n').map(row=>row.split(','))
+assert.deepEqual(tcTypes,Object.keys(nistColumns))
+assert.deepEqual(tcHeader,['temperature_C',...tcTypes.map(k=>k+'_mV')])
+assert.equal(tcRows.length,2039)
+for(const [idx,k] of tcTypes.entries()){
+ const [min,max]=ranges[k]
+ const volts=tcRows.map((row,i)=>{
+  assert.equal(+row[0],i-270)
+  const v=row[idx+1],c=i-270
+  if(c<min||c>max)assert.equal(v,'')
+  else assert.ok(Math.abs(fromEmf(k,emf(k,c))-c)<1e-5,k+' '+c)
+  return v
+ }).filter(Boolean)
+ assert.equal(createHash('sha256').update(volts.join(',')).digest('hex'),nistColumns[k],k)
+}
+const mismatch={type:'K',input:'J',tip:100,ref:25}
+assert.equal(run('tc-mismatch',mismatch).value,'83.46 °C')
+assert.equal(run('tc-mismatch',{...mismatch,tip:25}).value,'25.00 °C')
+assert.equal(run('tc-mismatch',{...mismatch,tip:300}).value,'230.74 °C')
+assert.equal(run('tc-mismatch',{...mismatch,type:'S',input:'R',tip:1200}).value,'1107.25 °C')
+assert.equal(run('tc-mismatch',{...mismatch,type:'N',input:'K',tip:800}).value,'692.06 °C')
+assert.ok(run('tc-mismatch',{...mismatch,input:'T',tip:1000}).error)
+for(const [start,end] of [[0,100],[100,0]])assert.equal(run('tc-sensitivity',{type:'E',start,end}).value,'63.189 µV/°C')
+assert.ok(run('tc-sensitivity',{type:'E',start:20,end:20}).error)
 assert.equal(read('assets/its90.csv').trim().split('\n').length,1644)
 for(const [letter,volts] of [['K','4.096'],['J','5.269'],['T','4.279']]) {
   assert.equal(emf(letter,100).toFixed(3),volts)

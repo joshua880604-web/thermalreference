@@ -7,7 +7,7 @@ import {articles,sources} from './library.mjs'
 import {resistance} from './assets/platinum.mjs'
 import {figure,thumbnail} from './diagrams.mjs'
 import {toolbox} from './toolbox.mjs'
-import {emf} from './assets/math.mjs'
+import {emf,tcTypes} from './assets/math.mjs'
 const origin = new URL(process.env.SITE_ORIGIN || 'https://thermalreference.com').origin
 if (!origin.startsWith('https://')) throw new Error('SITE_ORIGIN must use HTTPS')
 // Only the generated dist directory is deployed. Rebuild it from source on each run.
@@ -33,7 +33,7 @@ const mark=`<svg width="38" height="40" xmlns="http://www.w3.org/2000/svg" viewB
 fs.writeFileSync('dist/assets/logo.svg',mark)
 const save=(file,data)=>{fs.mkdirSync('dist/'+file.substring(0,file.lastIndexOf('/')),{recursive:true});fs.writeFileSync('dist/'+file,data)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const featured=['electric-kiln-temperature-controller','mold-temperature-controller','digital-temperature-controller','pid-oven-temperature-controller','band-heater-temperature-controller','dual-pt100','pt100-output-signal','rtd-thermowell','fast-response-thermistor','thermistor-assembly','thermistor-symbol','nichrome-wire-resistance','dc-cartridge-heater','oil-immersion-heater','10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
+const featured=['type-t-thermocouple','type-r-vs-type-s-thermocouple','type-k-thermocouple-wiring','type-e-thermocouple','type-n-thermocouple','thermocouple-failure-symptoms','electric-kiln-temperature-controller','mold-temperature-controller','digital-temperature-controller','pid-oven-temperature-controller','band-heater-temperature-controller','dual-pt100','pt100-output-signal','rtd-thermowell','fast-response-thermistor','thermistor-assembly','thermistor-symbol','nichrome-wire-resistance','dc-cartridge-heater','oil-immersion-heater','10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
 const ranked=slug=>featured.includes(slug)?featured.indexOf(slug):featured.length
 const libraryOrder=[...articles].sort((a,b)=>ranked(a.slug)-ranked(b.slug))
 // Prefer guides that cross-reference one another, then fill the row from the same topic.
@@ -181,13 +181,15 @@ for (const lang of [0,1]) {
   ${markup(a)}<a class="resourceLink" href="${url(a.tool.replace('calculators#','calculators/'))}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs,true)}</article>
   <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(relatedTo(a))}</div></aside>`,a)
  }
- const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J and T thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')
+ const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J, T, E, N, R and S thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T、E、N、R、S 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')
 
- const temps=[-270,-210,-200,-150,-100,-50,0,25,50,75,100,125,150,175,200,250,300,350,400,450,500,550,600,650,700,750,760,800,850,900,950,1000,1050,1100,1150,1200,1250,1300,1350,1372]
+ const temps=[-270,-210,-200,-150,-100,-50,0,25,50,75,100,125,150,175,200,250,300,350,400,450,500,550,600,650,700,750,760,800,850,900,950,1000,1050,1100,1150,1200,1250,1300,1350,1372,1400,1500,1600,1700,1768,1768.1]
  page('reference-tables',tableTitle,tableDesc,inner('reference-tables',tableTitle,tableDesc)+`<a class="resourceLink" href="${url('articles/pt100-resistance-chart')}#table">${icon('table')}${t('Pt100 & Pt1000 resistance table and CSV','Pt100 与 Pt1000 电阻表及 CSV 下载')}</a><a class="resourceLink" href="${url('articles/10k-thermistor-chart')}#table">${icon('table')}${t('10 kΩ NTC chart and CSV','10 kΩ 热敏电阻表及 CSV 下载')}</a><a class="resourceLink" href="${url('articles/nichrome-wire-resistance')}#table">${icon('table')}${t('NiCr & FeCrAl wire resistance chart and CSV','镍铬与铁铬铝电阻丝对照表及 CSV 下载')}</a>${tool('lookup')}
- <div class="tableHead"><h2>${t('Selected ITS-90 values','ITS-90 分度表节选')}</h2><a class="outline" href="/assets/its90.csv" download>${icon('download',17)}${t('1 °C CSV','1 °C 数据表')}</a></div>
+ <div class="tableHead"><h2>${t('Selected ITS-90 values','ITS-90 分度表节选')}</h2><a class="outline" href="/assets/its90-7.csv" download>${icon('download',17)}${t('1 °C CSV','1 °C 数据表')}</a></div>
  <p>${t('A dash marks a value outside the reference function. Check the operating limits of the assembled sensor separately.','横线表示超出参考函数范围。成品传感器的工作温度范围需要单独核对。')}</p>
- ${table([[t('Temp.','温度')+' °C','K (mV)','J (mV)','T (mV)'],...temps.map(v=>[v,...['K','J','T'].map(k=>Number.isNaN(emf(k,v))?'—':emf(k,v).toFixed(3))])])}
+ <div class="tcGrid">${table([[t('Temp.','温度')+' °C',...tcTypes.map(k=>k+' (mV)')],...temps.map(v=>[v,...tcTypes.map(k=>Number.isNaN(emf(k,v))?'—':emf(k,v).toFixed(3))])])}</div>
+ <a class="textlink" href="/assets/its90.csv" download>${t('Original K, J and T CSV','原版 K、J、T 型 CSV')}</a>
+ <div class="jump">${['tc-sensitivity','tc-mismatch','cold-junction'].map(id=>`<a href="${url('calculators/'+id)}">${toolNames['calculators#'+id]}</a>`).join('')}</div>
  <h2>${refHeader}</h2>${bib(['M','N'])}<a href="${url('articles/type-k-j-t-thermocouples')}" class="resourceLink">${icon('thermo')}${txt(articles[0].title)}</a></div>`)
  const {toolIndex,toolList}=directories({hubs,tools,tool,articles,txt,t,icon,esc,origin,page,url,image,crumbs,nav,bib})
  const calTitle=t('Engineering calculators','工程计算器'), calDesc=t('Change any input to recalculate. Each tool includes the assumptions behind its result.','修改数值即可重新计算。每项工具均列出计算所依据的假设。')
@@ -204,6 +206,8 @@ for (const lang of [0,1]) {
  <p>${t('Saved articles and the preferred layout use local browser storage. Calculations run on your device.','收藏和显示方式保存在本地浏览器中，所有计算均在设备端完成。')}</p></div>`)
 }
 save('assets/its90.csv','temperature_C,K_mV,J_mV,T_mV\n'+Array.from({length:1643},(_,i)=>[i-270,...['K','J','T'].map(k=>Number.isNaN(emf(k,i-270))?'':emf(k,i-270).toFixed(3))].join(',')).join('\n'))
+save('assets/its90-7.csv',['temperature_C',...tcTypes.map(k=>k+'_mV')].join(',')+'\n'+
+ Array.from({length:2039},(_,i)=>[i-270,...tcTypes.map(k=>Number.isNaN(emf(k,i-270))?'':emf(k,i-270).toFixed(3))].join(',')).join('\n'))
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.filter(u=>!u.endsWith('/saved/')).map(u=>`<url><loc>${u}</loc><lastmod>${date}</lastmod></url>`).join('\n')+'\n</urlset>')
 save('robots.txt',`User-agent: *
 Allow: /

@@ -45,6 +45,7 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 - 在段落和图注里用 `[1]` 引用本篇 `refs` 数组里的第一个来源，用 `{type-k-thermocouple|K 型热电偶}` 链接到当前语言的另一篇文章。
 
 - 在正文单独一行写 `! heat-up` 可嵌入对应计算器。工具定义、默认值与语言文字在 `toolbox.mjs`，计算逻辑在 `assets/engineering.mjs`。静态示例和交互结果采用同一算法。
+- 热电偶的 T、E、N、R/S 型和诊断指南在 `thermocouple-guides.mjs`。`assets/math.mjs` 统一处理 ITS-90 正反算。`its90-7.csv` 含七种分度号的整摄氏度数据，`its90.csv` 保持 K/J/T 原格式。`check.mjs` 依据 NIST SRD 60 官方表的逐列校验和检查数据。
 - 工业温控器指南在 `control-guides.mjs`。`assets/process.mjs` 中的 `rampTimes` 供程序时间、曲线和 CSV 共用。`mold-heat` 按出模温度减进模温度计算，正号代表流体吸热。
 - 双支 Pt100、探头选型、测量电路、变送器和保护套管指南在 `rtd-guides.mjs`。电压比换算器 `rtd-ratio` 和 4–20 mA 换算器 `temperature-loop` 共用 `assets/platinum.mjs` 中的分度函数。五点核对表与 CSV 由 `loopPoints` 生成，支持反向量程。
 - 铂电阻计算使用 `assets/platinum.mjs`。单独一行写 `!platinum-chart` 可插入分度表和 CSV 下载。构建时生成 `dist/assets/platinum.csv`，温度从 −200 到 850 °C，步长 1 °C。
