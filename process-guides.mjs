@@ -222,14 +222,14 @@ ADC 以分压电源为参考时测得的是比值。还要检查输入建立时�
 @ wellSection|The probe sits inside the blind bore. Fluid meets the outside of the shank. Schematic cross section. [1]
 Heat travels through the well wall and the interface to the sensing element. A loose fit or a tip that stops short can slow the reading. A well can allow a probe to be serviced while the barrier remains in place. Confirm integrity, isolation requirements and the approved maintenance procedure before any removal.
 # geometry|Choose the connection and shank separately
-Threaded and flanged describe the process connection. Straight, tapered and stepped describe the shank profile. A single item can be both threaded and stepped. These examples are from the Tempco catalog. [1]
+{threaded-vs-flanged-thermowell|Threaded and flanged} describe the process connection. Straight, tapered and stepped describe the shank profile. A single item can be both threaded and stepped. These examples are from the Tempco catalog. [1]
 |Series|Feature to compare
 |10|Stepped shank, threaded connection
 |15|Stepped shank with lagging extension
 |20|Tapered shank
 |30|Straight shank
 |50 and 55|Flanged, two bore sizes
-A request for a stainless steel well still needs a grade. Check fluid compatibility, cleaning chemicals, pressure and temperature before choosing between options such as 304 and 316.
+A request for a {stainless-steel-thermowell|stainless steel well} still needs a grade. Check fluid compatibility, cleaning chemicals, pressure and temperature before choosing between options such as 304 and 316.
 # match|Will the replacement probe work?
 For a ¼ in probe, a 0.260 in bore leaves a nominal 0.010 in diameter difference. Verify {thermowell-dimensions|bore depth and insertion length} too. When replacing a thermocouple with a {pt100-temperature-sensor|Pt100}, check that the sensing region reaches the intended zone and that the input accepts the new signal.
 Review the {thermowell-wake-frequency|mechanical assessment} for the actual flow. ASME lists sensor thermal equilibrium outside the scope of PTC 19.3 TW. [2]
@@ -244,14 +244,14 @@ A pressure rating alone cannot establish acceptable behavior in flowing fluid. C
 @ wellSection|探头位于盲孔内，流体接触套管杆部外壁。此图为剖面示意。[1]
 热量经过套管壁和接触界面到达感温元件。间隙过大或探头未到位可能使响应变慢。套管可在检修探头时保留介质隔离屏障。任何拆卸前都要确认屏障完好、隔离要求和批准的检修规程。
 # geometry|过程连接和杆部外形分开选
-螺纹和法兰描述过程连接，直杆、锥形和阶梯形描述杆部外形。同一款套管可以同时是螺纹连接和阶梯形。下表选自 Tempco 目录。[1]
+{threaded-vs-flanged-thermowell|螺纹和法兰}描述过程连接，直杆、锥形和阶梯形描述杆部外形。同一款套管可以同时是螺纹连接和阶梯形。下表选自 Tempco 目录。[1]
 |系列|对比特征
 |10|阶梯形，螺纹连接
 |15|阶梯形，带保温延长段
 |20|锥形杆
 |30|直杆
 |50 和 55|法兰连接，两种孔径
-订购不锈钢套管还需明确牌号。比较 304 和 316 等材料前，应核对介质相容性、清洗剂、压力和温度。
+订购{stainless-steel-thermowell|不锈钢套管}还需明确牌号。比较 304 和 316 等材料前，应核对介质相容性、清洗剂、压力和温度。
 # match|替换探头能否使用？
 ¼ 英寸探头装入 0.260 英寸内孔，标称直径差为 0.010 英寸。还需核对{thermowell-dimensions|孔深和插入长度}。从热电偶改用 {pt100-temperature-sensor|Pt100} 时，要确认感温区到达目标位置，仪表也支持新信号。
 结合实际流动工况复核{thermowell-wake-frequency|机械校核资料}。ASME 将传感器与介质之间的热平衡列在 PTC 19.3 TW 范围之外。[2]

@@ -6,7 +6,7 @@ export const sensorArticles=[
  title:['What is a Pt100 temperature sensor?','Pt100 铂电阻温度传感器的工作原理'],
  intro:['A Pt100 is a platinum resistance temperature detector (RTD) with a nominal resistance of 100 Ω at 0 °C. At 25 °C the common IEC 60751 curve gives 109.73 Ω. The instrument supplies a small current, measures voltage and converts resistance to temperature.','Pt100 是一种铂热电阻（RTD），在 0 °C 时的标称电阻为 100 Ω。按常用的 IEC 60751 曲线，25 °C 时约为 109.73 Ω。仪表提供小电流，测量电压，算出电阻后换算成温度。'],
  body:[`# signal|What signal reaches the instrument?
-A bare Pt100 has two ends. The sensing path may be a platinum film on a substrate or a fine winding. Extra wires give the instrument more ways to measure the same element. A transmitter, if fitted, converts that resistance into a different output. [1][3]
+A bare Pt100 has two ends. The sensing path may be a platinum film on a substrate or a fine winding. Extra wires give the instrument more ways to measure the same element. A {pt100-output-signal|transmitter} can convert that resistance into a current output. [1][3]
 @ element|Simplified film element at 0 °C. The patterned path sets the resistance. Both terminals belong to one resistor. [1]
 # example|From voltage to a bath temperature
 Suppose a four-wire channel applies 0.500 mA and measures 54.867 mV across the element. Dividing millivolts by milliamps gives ohms.
@@ -18,7 +18,7 @@ This assumes negligible self-heating. Use the {pt100-resistance-chart|resistance
 |Circuit|Single, three-wire|Must suit the input
 |Performance|Class A over the required span|Limits element deviation
 |Assembly|Stem, fitting, immersion and cable rating|Determines fit and usable range
-Check the {rtd-wiring|lead arrangement} and the {pt100-accuracy|class range} separately. A replacement with identical stem dimensions can still have a different electrical interface. For a probe installed in a {thermowell|thermowell}, check the bore and usable depth against the probe drawing.
+Check the {rtd-wiring|lead arrangement} and the {pt100-accuracy|class range} separately. A {pt100-rtd-probe|replacement probe} with identical stem dimensions can still have a different electrical interface. For a probe installed in a {thermowell|thermowell}, check the bore and usable depth against the probe drawing.
 # faq|Common questions
 ? Does a Pt100 deliver 4–20 mA?
 Only an assembly with a suitable transmitter can provide that signal. Look for a transmitter model and range before connecting a loop.
@@ -27,7 +27,7 @@ At 20 °C expect about 107.79 Ω before lead resistance. A 100 Ω reading corres
 ? Can I use the full table range?
 Only if the complete assembly is rated for it. Check element construction, seals, insulation and the specified class interval. [1]`,
 `# signal|仪表接收到什么信号？
-Pt100 感温元件有两个端点，可以采用基片上的铂薄膜，也可以采用细铂丝绕组。增加引线可以让仪表用不同的方式测量同一个元件。若探头内装有变送器，变送器还会将电阻转换为其他信号。[1][3]
+Pt100 感温元件有两个端点，可以采用基片上的铂薄膜，也可以采用细铂丝绕组。增加引线可以让仪表用不同的方式测量同一个元件。配套的{pt100-output-signal|温度变送器}可将电阻转换为电流信号。[1][3]
 @ element|0 °C 时的薄膜元件示意。铂膜走线决定电阻，两端属于同一个电阻元件。[1]
 # example|从测得的电压推算槽温
 假设四线制通道提供 0.500 mA 电流，在元件两端测得 54.867 mV。毫伏除以毫安，结果就是欧姆。
@@ -39,7 +39,7 @@ Pt100 感温元件有两个端点，可以采用基片上的铂薄膜，也可�
 |回路|单支三线制|匹配输入通道
 |性能|所需温区内达到 A 级|限定元件偏差
 |组件|杆径、接头、浸入深度与电缆耐温|核对安装和使用范围
-分别核对{rtd-wiring|引线形式}和{pt100-accuracy|精度等级适用范围}。两支探头的外形尺寸相同，电气接口仍可能不同。若装入{thermowell|保护套管}，还需对照探头图纸核对孔径和可用孔深。
+分别核对{rtd-wiring|引线形式}和{pt100-accuracy|精度等级适用范围}。两支{pt100-rtd-probe|探头}的外形尺寸相同，电气接口仍可能不同。若装入{thermowell|保护套管}，还需对照探头图纸核对孔径和可用孔深。
 # faq|常见问题
 ? Pt100 能直接输出 4–20 mA 吗？
 需要配套变送器。接入电流回路前，先确认变送器型号和量程。
@@ -96,7 +96,7 @@ A = 3.9083 × 10⁻³，B = −5.775 × 10⁻⁷。零下取 C = −4.183 × 10�
  title:['Pt100 RTD wiring diagrams for 2, 3 and 4 wires','Pt100 二线制、三线制与四线制接线图'],
  intro:['A two-wire input reads both leads along with the RTD. A three-wire input estimates lead resistance assuming matched paths. A four-wire input measures voltage on a separate pair. Start by finding which leads share an element end.','二线制输入会把两根引线电阻一起测进去。三线制依靠匹配的引线路径补偿线阻。四线制使用独立的测压线。接线前先确认哪些引线连接到元件的同一端。'],
  body:[`# map|Identify the two ends
-@ wiring|One sensing element per drawing. A and B mark its ends. Duplicated leads join at the sensor. These are functional diagrams. Terminal numbers depend on the instrument. [1][2]
+@ wiring|One sensing element per drawing. Compare the {dual-pt100|dual-element map}. A and B mark its ends. Duplicated leads join at the sensor. These are functional diagrams. Terminal numbers depend on the instrument. [1][2]
 A common three-wire cable has two red wires on end A and a white wire on end B. Check the probe drawing before relying on color. On an isolated three-wire probe the A–A pair gives the low, lead-only reading. [2]
 |Input|Sensor leads|Connection principle
 |2 wire|A, B|Current and voltage share one pair
@@ -116,7 +116,7 @@ Different conductor temperatures, sizes or terminal resistances can upset matchi
 ? Can the calculator predict a three-wire error?
 It models only uncompensated two-wire resistance. For three wires use the specific input circuit and its mismatch specifications. [1]`,
 `# map|先找出元件两端
-@ wiring|每幅图对应一只感温元件。A、B 表示元件两端，重复引线在传感器端相连。图示为功能连接，实际端子号以仪表说明书为准。[1][2]
+@ wiring|每幅图对应一只感温元件。可与{dual-pt100|双支示意图}对照。A、B 表示元件两端，重复引线在传感器端相连。图示为功能连接，实际端子号以仪表说明书为准。[1][2]
 常见三线制电缆的两根红线接 A 端，白线接 B 端。颜色仅供参考，应核对探头接线图。断开仪表后，在三根线中测量 A–A 这对，只会读到较低的引线电阻。[2]
 |输入|引线|连接原理
 |二线|A、B|激励与测压共用一对线

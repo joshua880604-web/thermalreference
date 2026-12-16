@@ -2,7 +2,13 @@ import {sensorArticles} from './sensors.mjs'
 import {processArticles} from './process-guides.mjs'
 import {heaterArticles} from './heater-guides.mjs'
 import {thermistorArticles} from './thermistor-guides.mjs'
+import {rtdGuides} from './rtd-guides.mjs'
 export const sources={
+ TR10:['WIKA', 'TR10-B · TE 60.02, elements, measuring inserts and response times in water', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6002_en_co.pdf'],
+ XTR:['Texas Instruments', 'XTR105 · 4–20 mA current transmitter with RTD excitation and linearization', 'https://www.ti.com/lit/ds/symlink/xtr105.pdf'],
+ TW30:['WIKA', 'TW30 · TW 95.30, thermowell for lap flanges and shank options', 'https://www.wika.com/media/Data-sheets/Temperature/Thermowells/ds_tw9530_en_co.pdf'],
+ SS304:['Alleima', '3R12 · 304/304L tube and pipe, corrosion resistance', 'https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r12/'],
+ SS316:['Alleima', '3R60 · 316/316L tube and pipe, composition and corrosion resistance', 'https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/alleima-3r60/'],
  CBL:['Thermometrics', 'Cable probe temperature sensor · Assembly and mounting', 'https://amphenol-sensors.com/en/thermometrics/assemblies/2964-cable-probe-temperature-sensor'],
  TDK:['TDK Electronics', 'NTC thermistors · General technical information, sections 3.2.2 and 3.2.6', 'https://www.tdk-electronics.tdk.com/download/531116/19643b7ea798d7c4670141a88cd993f9/pdf-generaltechnicalinformation.pdf'],
  CLP:['Thermometrics', 'JS8741 · Pipe clip construction and R25 variants', 'https://amphenol-sensors.com/en/thermometrics/assemblies/3359-js8741-pipe-clip'],
@@ -916,5 +922,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...sensorArticles,
 ...processArticles,
 ...heaterArticles,
-...thermistorArticles
+...thermistorArticles,
+...rtdGuides
 ]

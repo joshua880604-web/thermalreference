@@ -1,4 +1,5 @@
 import {responseCurve,stepTime} from './process.mjs'
+import {loopPoints} from './platinum.mjs'
 import {calculate} from './engineering.mjs'
 const one=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>[...el.querySelectorAll(s)]
 const zh=document.documentElement.lang.startsWith('zh'), t=(a,b)=>zh?b:a
@@ -50,6 +51,8 @@ if(one('#q')){
  const q=one('#q'), results=one('#results'), tools=one('.toolsFound')
  let filter='-1'
  const resources=[
+  ['calculators#temperature-loop',t('4–20 mA temperature calculator','4–20 mA 温度换算器'),'4-20ma 4 20 ma Pt100 RTD output signal temperature transmitter current loop scaling 温度变送器 输出电流 温度 计算器','2'],
+  ['calculators#rtd-ratio',t('RTD voltage ratio calculator','RTD 电压比换算器'),'pt100 pt1000 rtd sensor measurement voltage circuit adc reference resistor mV 比率 电路 铂电阻 参考电阻 电压 计算器','2'],
   ['calculators#thermistor-response',t('Thermistor response time calculator','热敏电阻响应时间计算器'),'fast thermal lag time constant t63 t90 t95 transient thermistor 温度阶跃 快速响应 热敏电阻 时间常数 计算器','3'],
   ['calculators#wire-resistance',t('Resistance wire calculator','电阻丝阻值计算器'),'nichrome wire kanthal a1 resistance calculator chart ohm per foot Ω 镍铬丝 铁铬铝 电阻率','1'],
   ['calculators#cold-range',t('Cold resistance tolerance','冷态电阻公差范围'),'heating element resistance test interval ohm calculator 加热管 测试 误差','1'],
@@ -120,7 +123,7 @@ if(one('#copy'))one('#copy').onclick=async()=>{
 }
 for(const box of all('.tool')){
  const out=one('output',box), fields=all('[data-field]',box), reset=one('.resetTool',box)
- const plot=box.id==='thermistor-response'?responsePlot(box):null
+ const plot=box.id==='thermistor-response'?responsePlot(box):box.id==='temperature-loop'?loopTable(box):null
  function compute(){
   const values=Object.fromEntries(fields.map(el=>[el.dataset.field,el.tagName==='SELECT'?el.value:el.valueAsNumber]))
   const {value,detail,error}=calculate(box.id,values,t)
@@ -203,5 +206,35 @@ function responsePlot(box){
     <circle cx="${px}" cy="${py}" r="5" fill="#bf461e"/>
     <text x="${px}" y="${py<106?py+26:py-14}" text-anchor="${px>358?'end':'start'}" fill="#96350d" font-size="17" font-weight="600">${fmt(fraction)}%</text>
    </svg>`
+ }
+}
+
+function loopTable(box){
+ const block=document.createElement('div')
+ block.className='loopTable'
+ block.innerHTML=`<div class="loopTitle"><strong>${t('Five-point check','五点核对表')}</strong>
+ <button type="button">${t('Download CSV','下载 CSV')}</button></div>
+ <div class="tableWrap"><table aria-label="${t('Nominal Pt100 checkpoints','Pt100 标称核对点')}">
+ <thead><tr><th scope="col">%</th><th scope="col">mA</th><th scope="col">°C</th><th scope="col">Pt100 Ω</th></tr></thead><tbody></tbody></table></div>`
+ box.append(block)
+ let data
+ one('button',block).onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}))
+  a.download='pt100-loop.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+ return (values,error)=>{
+  block.hidden=Boolean(error)
+  if(error)return
+  const rows=loopPoints(values).map(([f,i,c,r])=>[f,i,+c.toFixed(6),r.toFixed(4)])
+  data=['span_percent,current_mA,temperature_C,nominal_Pt100_ohm',...rows.map(row=>row.join(','))].join('\r\n')
+  const body=one('tbody',block)
+  body.replaceChildren()
+  for(const fields of rows){
+   const tr=body.insertRow()
+   for(const field of fields)tr.insertCell().textContent=field
+  }
  }
 }

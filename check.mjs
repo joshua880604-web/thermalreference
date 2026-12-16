@@ -1,7 +1,7 @@
 import {topicsFor} from './topics.mjs'
 import {toolbox} from './toolbox.mjs'
 import {ntcOhms,responseCurve} from './assets/process.mjs'
-import {resistance,temperature} from './assets/platinum.mjs'
+import {resistance,temperature,loopPoints} from './assets/platinum.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { articles } from './library.mjs'
@@ -134,6 +134,28 @@ for(const v of [step,{...step,initial:60,final:20},{...step,tau:0.01,fraction:99
   assert.ok(Math.abs(f-100*(1-Math.exp(-s/v.tau)))<1e-9)
  }
 }
+
+// Check linear current scaling independently of the Pt100 curve.
+const loop={low:-50,high:150,scale:'mA',x:12}
+assert.equal(run('temperature-loop',loop).value,'50.000 °C')
+for (const [low,high] of [[-50,150],[200,0],[-200,850]]){
+ const values={low,high}
+ const points=loopPoints(values)
+ assert.equal(points.length,5)
+ for(const [n,[pct,i,c,r]] of points.entries()){
+   assert.equal(pct,n*25)
+   assert.equal(i,4+4*n)
+   assert.equal(c,low+(high-low)*n/4)
+   assert.equal(r,resistance(c))
+   assert.equal(run('temperature-loop',{...values,scale:'mA',x:i}).value,c.toFixed(3)+' °C')
+   assert.equal(run('temperature-loop',{...values,scale:'°C',x:c}).value,i.toFixed(3)+' mA')
+ }
+}
+for(const bad of [{x:3.9},{x:21},{low:150},{high:851},{low:-201},{scale:'°C',x:151}])assert.ok(run('temperature-loop',{...loop,...bad}).error)
+const ratio={sensor:'Pt100',rt:69.25275,refV:1250,refR:2500}
+for(const v of [ratio,{...ratio,rt:55.4022,refV:1000},{...ratio,sensor:'Pt1000',rt:692.5275}])assert.equal(run('rtd-ratio',v).value,'100.000 °C')
+assert.equal(run('rtd-ratio',{...ratio,rt:50}).value,'0.000 °C')
+for (const bad of [{rt:0},{rt:-1},{refR:0},{refV:0},{rt:500}])assert.ok(run('rtd-ratio',{...ratio,...bad}).error)
 
 const cartridge={w:200,d:9.93,l:100,endA:9.5,endB:6.4}
 const tank={mass:20,cp:4.18,rise:40,min:30,metal:5,metalCp:0.5,loss:0.3,hold:1.6}

@@ -8,6 +8,12 @@ export function toolbox(t,url){
  const sensor=['sensor',t('Sensor','传感器'),'Pt100',['Pt100','Pt1000']]
  const actual=['temp',t('Temperature','温度'),0,'°C']
  const tools={
+  'temperature-loop':[t('4–20 mA temperature calculator','4–20 mA 温度换算器'),'pt100-output-signal',
+   t('Enter the temperatures assigned to 4 and 20 mA. Select mA or °C for conversion. Assumes a temperature-linear Pt100 transmitter over its configured span.','填入 4 和 20 mA 各自对应的温度，选择 mA 或 °C 输入。适用于按温度线性输出的 Pt100 变送器量程内换算。'),
+   [['low',t('At 4 mA','4 mA 对应温度'),-50,'°C'],['high',t('At 20 mA','20 mA 对应温度'),150,'°C'],['scale',t('Input unit','输入单位'),'mA',['mA','°C']],['x',t('Input value','输入值'),12,'']]],
+  'rtd-ratio':[t('RTD voltage ratio calculator','RTD 电压比换算器'),'rtd-sensor-circuit',
+   t('Enter positive differential voltages in mV before gain. Both resistors must carry the same current. Uses the nominal IEC 60751 curve.','输入增益放大前的正差分电压，单位为 mV。两只电阻须流过相同电流，换算采用 IEC 60751 标称曲线。'),
+   [sensor,['rt',t('RTD voltage','RTD 压降'),69.25275,'mV'],['refV',t('Reference voltage','参考压降'),1250,'mV'],['refR',t('Reference resistor','参考电阻'),2500,'Ω']]],
   'thermistor-response':[t('Thermistor response time calculator','热敏电阻响应时间计算器'),'fast-response-thermistor',
    t('Use the time constant for the installed sensor. The first-order model assumes an instant temperature step and no separate time delay.','请输入安装后的时间常数。一阶模型假设环境温度瞬间改变，且没有额外延迟。'),
    [['tau',t('Time constant τ','时间常数 τ'),2,'s'],['fraction',t('Step reached','完成比例'),90,'%'],['initial',t('Initial temperature','初始温度'),20,'°C'],['final',t('Final temperature','最终温度'),60,'°C']]],

@@ -21,6 +21,26 @@ export function platinumTool(id,v,t){
  const range={error:t('Use a temperature from −200 to 850 °C.','请输入 −200 至 850 °C 的温度。')}
  const ohm=r=>r.toFixed(6).replace(/0{1,4}$/,'')+' Ω'
  const degrees=x=>(Math.abs(x)<0.0005?0:x).toFixed(3)+' °C'
+ if(id==='rtd-ratio'){
+  const {rt,refV,refR}=v
+  if(!(rt>0&&refV>0&&refR>0))return {error:t('Voltages and reference resistance must be positive.','压降与参考电阻必须为正数。')}
+  const resistanceRTD=(rt/refV)*refR
+  const temp=temperature(resistanceRTD,r0)
+  if(!Number.isFinite(temp))return {error:t('Resistance falls outside the selected sensor curve. Check the mV values and gain.','电阻超出所选元件的分度范围，请核对毫伏值与增益。')}
+  const mA=refV/refR
+  return {value:degrees(temp),detail:ohm(resistanceRTD)+' · '+t('Excitation ','激励电流 ')+(mA<0.00001?'<0.00001':mA.toFixed(5))+' mA'}
+ }
+ if(id==='temperature-loop'){
+  const {low,high,scale,x}=v
+  if(!Number.isFinite(resistance(low))||!Number.isFinite(resistance(high)))return range
+  if(low===high)return {error:t('The two temperature endpoints must differ.','两个温度端点必须不同。')}
+  const fromMA=scale==='mA'
+  const fraction=fromMA?(x-4)/16:(x-low)/(high-low)
+  if(fraction<0||fraction>1||!Number.isFinite(fraction))return {error:t('Use 4 to 20 mA or a temperature between the configured endpoints.','请输入 4 至 20 mA 或设定量程内的温度。')}
+  const temp=fromMA?loopTemperature(low,high,fraction):x
+  const amps=(fromMA?x:4+16*fraction).toFixed(3)+' mA'
+  return {value:fromMA?degrees(temp):amps,detail:(fromMA?amps:degrees(temp))+' · '+(100*fraction).toFixed(2)+'% · Pt100 '+ohm(resistance(temp))}
+ }
  if(id==='rtd-converter'){
   const {scale,x}=v
   const c=scale==='Ω'?temperature(x,r0):scale==='°F'?(x-32)/1.8:x
@@ -49,4 +69,14 @@ export function platinumTool(id,v,t){
   return {value:rise<0.0001?'<0.0001 °C':'+'+rise.toFixed(4)+' °C',detail:ohm(r)+' · '+(mw<0.00001?'<0.00001':mw.toFixed(5))+' mW'}
  }
  throw new Error('Unknown RTD tool')
+}
+
+function loopTemperature(low,high,f){
+ return f===1?high:low+f*(high-low)
+}
+export function loopPoints({low,high}){
+ return [0,0.25,0.5,0.75,1].map(f=>{
+  const temp=loopTemperature(low,high,f)
+  return [f*100,4+16*f,temp,resistance(temp)]
+ })
 }

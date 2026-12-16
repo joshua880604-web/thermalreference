@@ -2,6 +2,10 @@
 // Calculate both results with the same model used in the browser.
 export function examples(t){
  return {
+  'temperature-loop':['T = L + (I − 4) × (H − L) / 16\nI = 4 + 16 × (T − L) / (H − L)',{x:16},
+   t('L is the 4 mA endpoint and H the 20 mA endpoint. For −50 to 150 °C, a 4 mA increase spans 50 °C. The resistance is the nominal Pt100 value on the sensor side.','L 和 H 分别为 4 与 20 mA 端点温度。在 −50 至 150 °C 量程中，电流每增 4 mA 对应升温 50 °C。电阻为传感器侧的 Pt100 标称值。')],
+  'rtd-ratio':['R = Rref × Vrtd / Vref\nI (mA) = Vref (mV) / Rref (Ω)',{rt:50},
+   t('The reference drop stays at 1250 mV across 2500 Ω, giving 0.5 mA. Changing the Pt100 drop from 69.25275 to 50 mV moves the result from 100 to 0 °C.','参考电阻 2500 Ω 上的压降保持 1250 mV，电流为 0.5 mA。把 Pt100 的压降由 69.25275 降到 50 mV，示值由 100 降到 0 °C。')],
   'thermistor-response':['t = −τ × ln(1 − f)\nT(t) = T₀ + (T₁ − T₀) × (1 − exp(−t/τ))',{fraction:95},
     t('Use f = 0.90 for 90%. With a 20 to 60 °C step and τ = 2 s, the two degrees from 56 to 58 °C take another 1.39 s. Reverse the two temperatures to model cooling.','90% 对应 f = 0.90。从 20 升至 60 °C，τ 为 2 s 时，从 56 升到 58 °C 还要 1.39 s。互换初末温度可模拟降温。')],
   'wire-resistance':['R = 4ρL / (πd²)',{diameter:1},

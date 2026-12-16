@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -439,4 +439,56 @@ function thermSigns(t){
   line('M-71 155H-46L46 73H70',cool,3)+label(-48,82,sign<0?'−t':'+t',cool,22)+
   label(0,195,sign<0?t('Warmer → lower R','升温 → 阻值下降'):t('Warmer → higher R','升温 → 阻值上升'),sign<0?teal:hot,18)
  )).join('')+line('M260 41V182',light)]
+}
+
+// RTD signal paths and thermowell drawings
+function dualPair(t){
+ const element=(x,y,tag)=>group(x,y,line('M-73 0H-38M38 0H73',steel,3)+rect(-38,-17,76,34,pale,4)+line('M-38 -17H38V17H-38Z',ink,2.5)+label(0,6,tag,ink,16)+dot(-73,0)+dot(73,0))
+ return [234,label(131,33,t('One element','单支元件'),ink,20)+label(389,33,t('Two elements','双支元件'),ink,20)+line('M260 25V214',light,2)+
+ element(131,115,'Pt100')+line('M58 115V73H28M204 115V73H234',hot,3)+line('M58 115V157H28M204 115V157H234',cool,3)+label(36,121,'A')+label(225,121,'B')+
+ element(389,73,'Pt100')+element(389,157,'Pt100')+
+ line('M316 73H287M462 73H491',hot,3)+line('M316 157H287M462 157H491',cool,3)+
+ label(131,208,t('1 × 4-wire','1 × 四线制'),cool)+label(389,208,t('2 × 2-wire','2 × 二线制'),cool)]
+}
+function probeChoice(t){
+ return bars(t('Insert t90 in water','测量芯在水中的 t90'),[['Ø 3 mm',6.6,'6.6',cool],['Ø 6 mm',8.6,'8.6',teal]],'s')
+}
+function ratioCircuit(t){
+ return [270,
+  line('M145 23V52M145 103V157M145 206V244',ink,3)+
+  line('M137 34L145 45L153 34',hot,3)+label(117,36,'I',hot,20)+
+  rect(129,52,32,51,cool,3)+rect(129,157,32,49,teal,3)+label(80,84,'RTD',cool,19)+label(80,188,'Rref',teal,19)+
+  rect(322,25,159,206,light,14)+rect(332,35,139,186,pale,9)+label(404,134,'ADC',ink,23)+
+  [48,109,150,213].map((y,i)=>dot(145,y,4)+line(`M145 ${y}H340`,i<2?cool:teal,2.5)+label(358,y+5,i%2?'−':'+',ink,19)).join('')+
+  label(237,84,'Vrtd',cool)+label(237,188,'Vref',teal)+line('M126 244H164M132 251H158M139 258H151',ink,2)]
+}
+function loopScale(t){
+ const scales=[['mA',4,8,12,16,20],['°C','−50',0,50,100,150]]
+ return [238,rect(245,22,70,152,'#fae9d9',8)+scales.map(([unit,...xs],i)=>{
+  const y=i?120:52
+  return label(32,y+6,unit,steel,18)+line(`M80 ${y}H480`,steel,2)+xs.map((v,j)=>{
+   const x=80+100*j
+   return dot(x,y,j===2?7:4,j===2?hot:cool)+label(x,y+30,v,j===2?hot:ink,18)
+  }).join('')
+ }).join('')+label(260,207,'12 mA   ↔   50 °C   →   119.40 Ω',ink,21)]
+}
+function wellDelay(t){
+ return bars(t('Time to 90% in water','水中达到 90% 的时间'),[[t('Insert','测量芯'),8.6,'8.6',cool],['TW10',80,'80',teal],['TW25-B',68,'68',teal],['TW55-6',114,'114',teal]],'s')
+}
+function steelScope(t){
+ return [243,rect(20,74,480,114,'#d9eef5',10)+rect(89,93,372,76,steel,31)+
+ rect(69,93,79,76,steel,0)+rect(98,64,33,134,ink,4)+rect(22,111,414,40,pale,16)+
+ rect(10,119,423,24,'#e9ae78',12)+rect(390,123,32,16,hot,4)+
+ line('M114 60V41H45M214 117V41H272M390 89V41H450')+
+ label(90,29,t('Connection','过程接口'))+label(246,29,t('Insert sheath','测量芯护套'))+label(409,29,t('Well','保护套管'))+
+ label(310,222,t('Process fluid','工艺介质'),cool)+line('M310 207V181',cool)]
+}
+function wellJoints(t){
+ return [247,[0,1].map(i=>group(i?387:133,0,
+ label(0,32,i?t('Flanged','法兰式'):t('Threaded','螺纹式'),ink,20)+
+ rect(-28,56,56,80,steel,3)+rect(-22,98,44,125,steel,13)+
+ (i?rect(-96,100,192,23,cool,3)+rect(-76,100,16,23,pale,0)+rect(60,100,16,23,pale,0):
+ rect(-45,87,90,17,ink,2)+[0,1,2,3,4].map(j=>line(`M-34 ${111+8*j}h68`,cool,5)).join(''))+
+ rect(-9,51,18,159,pale,3)+line('M-106 155H-44M44 155H106',steel,2,dashed)
+ )).join('')+line('M260 32V212',light,2)]
 }

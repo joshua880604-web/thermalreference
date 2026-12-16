@@ -27,12 +27,14 @@ export function topicsFor(t){
   },{
    slug:'platinum-rtds',name:t('Platinum RTDs','铂电阻'),cover:'rtd-wiring',
    title:t('Pt100 and Pt1000 resistance sensors','Pt100 与 Pt1000 铂电阻'),
-   intro:t('Read a platinum resistance table, compare wiring options and estimate the errors introduced by leads or excitation current.','查铂电阻分度表，比较接线方式，估算引线与激励电流引入的测量误差。'),
+   intro:t('Choose a probe, identify single or dual elements and convert resistance, voltage ratios or loop current into temperature.','选择探头，辨别单支与双支接线，将电阻、电压比或电流信号换算成温度。'),
    example:t('Why does a two-wire Pt100 read above zero in an ice bath?','两线制 Pt100 在冰水浴中为什么会显示正温？'),
    answer:t('A nominal 100 Ω element with 0.5 Ω in each lead presents 101 Ω to the meter. Without compensation the indicated temperature is about 2.56 °C. Check the leads before adjusting the instrument.','标称 100 Ω 的元件加上两根各 0.5 Ω 的引线，仪表看到的是 101 Ω。未补偿时显示约 2.56 °C。调整仪表前先核对引线。'),
-   source:'rtd-wiring',tools:['rtd-converter','lead-error','rtd-heating'],
+   source:'rtd-wiring',tools:['rtd-converter','lead-error','rtd-heating','rtd-ratio','temperature-loop'],
    groups:[
     [t('Identify the element','识别元件'),'pt100-temperature-sensor pt100-vs-pt1000 pt100-resistance-chart'],
+    [t('Choose the probe','选择探头'),'pt100-rtd-probe dual-pt100'],
+    [t('Read the signal','读取与换算信号'),'rtd-sensor-circuit pt100-output-signal'],
     [t('Check the measurement','核对测量结果'),'rtd-wiring pt100-accuracy rtd-self-heating how-to-test-a-pt100']]
   },{
    slug:'thermistors',name:t('Thermistors','热敏电阻'),cover:'10k-thermistor-chart',
@@ -52,7 +54,9 @@ export function topicsFor(t){
    example:t('Does a ¼ in probe have 0.010 in clearance on each side of a 0.260 in bore?','¼ 英寸探头装入 0.260 英寸内孔，单侧间隙是 0.010 英寸吗？'),
    answer:t('The difference in diameters is 0.010 in. A centered probe leaves 0.005 in per side. Check tolerance extremes separately. A positive gap alone cannot establish pressure or vibration suitability.','0.010 英寸是直径差。探头居中时，单侧间隙为 0.005 英寸。需要另行核对极限公差，间隙为正也无法证明满足压力和振动要求。'),
    source:'thermowell-dimensions',tools:['well-fit'],
-   groups:[[t('From drawing to design review','从图纸到设计校核'),'thermowell thermowell-dimensions thermowell-wake-frequency']]
+   groups:[
+    [t('Read the drawing','核对图纸'),'thermowell threaded-vs-flanged-thermowell thermowell-dimensions'],
+    [t('Review material and performance','核对材料与性能'),'stainless-steel-thermowell rtd-thermowell thermowell-wake-frequency']]
   },{
    slug:'pid-control',name:t('PID control','PID 温控'),cover:'pid-temperature-controller',
    title:t('PID temperature control and tuning','PID 温度控制与整定'),

@@ -435,3 +435,12 @@ sup a:target{background:#ffedcc;outline:3px solid #ffedcc}
 .stepPlot button{padding:8px 13px;margin-top:8px;font-size:.92rem;color:#125879;background:#f0f6fa;border:1px solid #c3d5e0;border-radius:8px}
 .stepPlot button:hover{background:#e0ecf5}
 @media print{.stepPlot button{display:none}}
+
+.loopTable{margin-top:20px}
+.loopTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.96rem}
+.loopTitle button{padding:7px 11px;color:#125879;font-weight:550;font-size:.89rem;border:1px solid #c3d5e0;border-radius:7px;background:white}
+.loopTitle button:hover{background:#e7f2f7}
+.loopTable .tableWrap{margin:9px 0 0;background:white}
+.loopTable :is(td,th){padding:8px 11px;text-align:right}
+@media(max-width:520px){.tool .loopTable :is(td,th){font-size:.78rem;padding:7px 4px}.loopTitle{font-size:.9rem}}
+@media print{.loopTitle button{display:none}}

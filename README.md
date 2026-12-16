@@ -45,6 +45,7 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 - 在段落和图注里用 `[1]` 引用本篇 `refs` 数组里的第一个来源，用 `{type-k-thermocouple|K 型热电偶}` 链接到当前语言的另一篇文章。
 
 - 在正文单独一行写 `! heat-up` 可嵌入对应计算器。工具定义、默认值与语言文字在 `toolbox.mjs`，计算逻辑在 `assets/engineering.mjs`。静态示例和交互结果采用同一算法。
+- 双支 Pt100、探头选型、测量电路、变送器和保护套管指南在 `rtd-guides.mjs`。电压比换算器 `rtd-ratio` 和 4–20 mA 换算器 `temperature-loop` 共用 `assets/platinum.mjs` 中的分度函数。五点核对表与 CSV 由 `loopPoints` 生成，支持反向量程。
 - 铂电阻计算使用 `assets/platinum.mjs`。单独一行写 `!platinum-chart` 可插入分度表和 CSV 下载。构建时生成 `dist/assets/platinum.csv`，温度从 −200 到 850 °C，步长 1 °C。
 - 热敏电阻组件、封装、电路符号、安装与阶跃响应指南在 `thermistor-guides.mjs`。工具 `thermistor-response` 用一阶模型绘制升降温曲线。下载的 CSV 提供时间（秒）、温度（°C）与完成比例（%），包含指定的目标点。
 - 热敏电阻、保护套管与温控器指南在 `process-guides.mjs`，对应工具在 `assets/process.mjs`。构建时生成 `dist/assets/ntc-10k.csv`，列出 −40 至 100 °C 的两条固定 B 值估算曲线，步长 1 °C。具体元件请查厂家阻温表。
