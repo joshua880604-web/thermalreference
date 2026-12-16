@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -491,4 +491,43 @@ function wellJoints(t){
  rect(-45,87,90,17,ink,2)+[0,1,2,3,4].map(j=>line(`M-34 ${111+8*j}h68`,cool,5)).join(''))+
  rect(-9,51,18,159,pale,3)+line('M-106 155H-44M44 155H106',steel,2,dashed)
  )).join('')+line('M260 32V212',light,2)]
+}
+
+// Controller inputs, elapsed time and sensing positions.
+function kilnPlan(t){
+ const band=(y,name,words,color)=>group(0,y,
+  rect(14,0,492,100,'#e8f1f6',10)+label(32,28,name,color,21,'start')+
+  words.map((s,i)=>rect(26+158*i,41,150,45,'white')+label(101+158*i,70,s,ink,17)).join(''))
+ return [248,band(16,'ConeFire',[t('Preheat','预热'),t('Cone + speed','锥号与速度'),t('Peak hold','峰值保温')],cool)+
+ band(131,'Ramp / Hold',[t('Rate','速率'),t('Target','目标温度'),t('Hold','保温')],teal)]
+}
+function ovenClock(t){
+ const marks=[[t('Setpoint','设定值'),80,cool],[t('Chamber','箱温'),85,teal],[t('Last probe','最后测点'),97,hot]]
+ return [240,label(310,28,t('Elapsed minutes','经过时间（分钟）'),steel,18)+
+ marks.map(([name,n,c],i)=>{
+  const x=157+(n-80)*6.4
+  return group(0,68+65*i,label(15,6,name,ink,18,'start')+line('M134 0H496',light,2)+
+  rect(x,-17,192,34,c,5)+label(x+96,6,'30 min','white',17)+label(x-8,6,n,ink,17,'end')+label(x+200,6,n+30,ink,17,'start'))
+ }).join('')]
+}
+function moldCircuit(t){
+ return [236,rect(16,45,105,143,ink,10)+rect(396,45,108,143,steel,10)+
+ label(68,122,t('TCU','模温机'),'white',21)+label(448,122,t('Mold','模具'),'white',21)+
+ line('M121 75H396M243 64L260 75L243 86',cool,6)+line('M396 160H121M270 149L253 160L270 171',hot,6)+
+ label(258,48,t('Supply','进模')+' 40 °C',cool,20)+label(258,125,'12 L/min',ink,21)+label(258,201,t('Return','出模')+' 43 °C',hot,20)]
+}
+function panelSpec(t){
+ return [225,rect(154,42,202,142,ink,12)+rect(168,55,174,116,'#10212d',5)+
+ label(190,99,'PV','#ffae74',19)+label(279,100,'198.4','#ffae74',33)+
+ label(190,148,'SP','#77dec3',19)+label(279,149,'200.0','#77dec3',33)+
+ label(77,83,'Pt100',cool,20)+label(438,83,t('SSR drive','SSR 驱动'),teal,19)+
+ line('M23 113H141M129 104L141 113L129 122',cool,4)+line('M368 113H492M480 104L492 113L480 122',teal,4)+
+ label(77,154,t('Input','输入'))+label(436,154,t('Output','输出'))]
+}
+function barrelZone(t){
+ return [245,rect(22,94,476,125,light,2)+rect(22,166,476,53,'#f7dcc1',2)+
+ rect(45,65,228,29,hot,3)+rect(318,65,157,29,hot,3)+
+ line('M120 47V79',ink,5)+line('M295 47V141',ink,9)+dot(120,79,6,'white')+dot(295,141,6,cool)+
+ label(120,33,t('A · Band','A · 加热圈'),hot,20)+label(329,33,t('B · Barrel probe','B · 料筒探头'),cool,20)+
+ label(134,135,t('Barrel metal','料筒金属'),steel,19)+label(260,200,t('Melt','熔体'),ink,19)]
 }

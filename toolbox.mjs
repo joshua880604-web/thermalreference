@@ -8,6 +8,12 @@ export function toolbox(t,url){
  const sensor=['sensor',t('Sensor','传感器'),'Pt100',['Pt100','Pt1000']]
  const actual=['temp',t('Temperature','温度'),0,'°C']
  const tools={
+  'ramp-soak':[t('Ramp and soak time calculator','升降温与保温时间计算器'),'pid-oven-temperature-controller',
+   t('One linear ramp and one hold. Use the same unit for both temperatures and the rate per hour. Switching units reinterprets the numbers. Actual heating or cooling can take longer.','计算一段线性变温及其后的保温时间。起点、终点和每小时速率共用同一温标，切换单位保留原数值。实际升降温可能更久。'),
+   [['unit',t('Temperature unit','温度单位'),'°C',['°C','°F']],['rate',t('Rate per hour','每小时变温幅度'),120,''],['start',t('Start temperature','起始温度'),20,''],['target',t('Target temperature','目标温度'),180,''],['dwell',t('Hold time','保温时长'),30,'min']]],
+  'mold-heat':[t('Mold heat transfer calculator','模温机回路换热量计算器'),'mold-temperature-controller',
+   t('Use steady flow and paired readings across one mold circuit. Positive power means the fluid absorbs heat. Defaults approximate water. Use properties at mean fluid temperature for a single liquid phase.','输入同一模具回路的稳定流量和同一时刻的供回液温度。正值表示流体吸热，默认物性为水的近似值。限单相液体，按平均液温填写物性。'),
+   [['flow',t('Volume flow','体积流量'),12,'L/min'],['supply',t('Supply to mold','进模温度'),40,'°C'],['back',t('Return from mold','出模温度'),43,'°C'],['rho',t('Density','密度'),1,'kg/L'],['cp',t('Specific heat','比热容'),4.18,'kJ/(kg·K)']]],
   'temperature-loop':[t('4–20 mA temperature calculator','4–20 mA 温度换算器'),'pt100-output-signal',
    t('Enter the temperatures assigned to 4 and 20 mA. Select mA or °C for conversion. Assumes a temperature-linear Pt100 transmitter over its configured span.','填入 4 和 20 mA 各自对应的温度，选择 mA 或 °C 输入。适用于按温度线性输出的 Pt100 变送器量程内换算。'),
    [['low',t('At 4 mA','4 mA 对应温度'),-50,'°C'],['high',t('At 20 mA','20 mA 对应温度'),150,'°C'],['scale',t('Input unit','输入单位'),'mA',['mA','°C']],['x',t('Input value','输入值'),12,'']]],

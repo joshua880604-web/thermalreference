@@ -3,7 +3,17 @@ import {processArticles} from './process-guides.mjs'
 import {heaterArticles} from './heater-guides.mjs'
 import {thermistorArticles} from './thermistor-guides.mjs'
 import {rtdGuides} from './rtd-guides.mjs'
+import {controlGuides} from './control-guides.mjs'
 export const sources={
+ SK:['Skutt','KilnMaster · ConeFire and Ramp/Hold controls','https://skutt.com/ceramic-kilns/features-benefits/the-controller/'],
+ SKM:['Skutt','KilnMaster operating manuals by manufacturing date','https://skutt.com/skutt-resources/manuals/kilnmaster-manuals/'],
+ REG:['Regloplas','Temperature control units · Circuit design, fluid and process temperature FAQ','https://www.regloplas.com/en/services/know-how/faq'],
+ CONAIR:['Conair','Thermolator · Water temperature control units and cooling options','https://www.conairgroup.com/product-category/temperature-control-units/'],
+ OMEC:['OMRON','E5EC and E5EC-B · Inputs, indication accuracy and control outputs','https://www.ia.omron.com/products/family/3102/specification.html'],
+ DBAND:['Tempco','Duraband · Built-in thermocouples, couplings and probe clearances','https://www.tempco.com/Duraband-Heaters.htm'],
+ DINS:['Tempco','Installation recommendations for Duraband band heaters','https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsInstall.pdf'],
+ C321:['Carbolite','3216P1 and 3216P5 · Paired ramp and dwell segments','https://www.carbolite.com/products/control-options/3216-programmable-controllers/'],
+ C350:['Carbolite','3508P1 · Ramp, step and dwell segments','https://www.carbolite.com/products/control-options/3508-programmable-controllers/'],
  TR10:['WIKA', 'TR10-B · TE 60.02, elements, measuring inserts and response times in water', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6002_en_co.pdf'],
  XTR:['Texas Instruments', 'XTR105 · 4–20 mA current transmitter with RTD excitation and linearization', 'https://www.ti.com/lit/ds/symlink/xtr105.pdf'],
  TW30:['WIKA', 'TW30 · TW 95.30, thermowell for lap flanges and shank options', 'https://www.wika.com/media/Data-sheets/Temperature/Thermowells/ds_tw9530_en_co.pdf'],
@@ -923,5 +933,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...processArticles,
 ...heaterArticles,
 ...thermistorArticles,
-...rtdGuides
+...rtdGuides,
+...controlGuides
 ]

@@ -2,6 +2,10 @@
 // Calculate both results with the same model used in the browser.
 export function examples(t){
  return {
+  'ramp-soak':['t (min) = 60 × |T₂ − T₁| / r + h',{rate:240},
+   t('Rate r is in degrees per hour and hold h is in minutes. Raising the rate from 120 to 240 °C/h cuts the 80-minute ramp in half. Both examples still include a 30-minute hold.','r 为每小时变温幅度，h 为保温分钟数。速率从 120 提到 240 °C/h，原来 80 分钟的升温段缩短一半，两次均保温 30 分钟。')],
+  'mold-heat':['P (kW) = (V̇ / 60) × ρ × cₚ × (Treturn − Tsupply)',{back:37},
+   t('At 12 L/min and 1 kg/L, 0.2 kg passes each second. With the supply fixed at 40 °C, changing the return from 43 to 37 °C reverses the direction of heat transfer.','流量为 12 L/min、密度为 1 kg/L 时，每秒流过 0.2 kg。进模温度保持 40 °C，出模温度从 43 改成 37 °C，传热方向反转。')],
   'temperature-loop':['T = L + (I − 4) × (H − L) / 16\nI = 4 + 16 × (T − L) / (H − L)',{x:16},
    t('L is the 4 mA endpoint and H the 20 mA endpoint. For −50 to 150 °C, a 4 mA increase spans 50 °C. The resistance is the nominal Pt100 value on the sensor side.','L 和 H 分别为 4 与 20 mA 端点温度。在 −50 至 150 °C 量程中，电流每增 4 mA 对应升温 50 °C。电阻为传感器侧的 Pt100 标称值。')],
   'rtd-ratio':['R = Rref × Vrtd / Vref\nI (mA) = Vref (mV) / Rref (Ω)',{rt:50},

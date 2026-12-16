@@ -72,6 +72,9 @@ for (const url of [...expected, origin+'/saved/', origin+'/zh/saved/']) {
   }
   if(url.includes('/articles/')) {
     assert.equal(data['@type'],'Article')
+    if(url.endsWith('/digital-temperature-controller/')){
+      assert.equal((page.match(/<td>[^<]*<a class="storyLink"/g)||[]).length,2)
+    }
     assert.doesNotMatch(page,/\{[a-z0-9-]+(?:\||<)/,'Unparsed story link on '+url)
     for (const [,target] of page.matchAll(/<section class="tool" id="([^"]+)"/g)) {
       const start='<section class="tool" id="'+target+'"'
@@ -116,6 +119,16 @@ for (const prefix of ['','zh/']) {
   }
 }
 const run=(id,values)=>calculate(id,values,en=>en)
+const program={unit:'°C',start:20,target:180,rate:120,dwell:30}
+for(const [change,minutes] of [[{},110],[{rate:240},70],[{dwell:0},80],[{start:180},30],[{unit:'°F',start:68,target:356,rate:216},110],[{start:800,target:650,rate:75,dwell:20},140]]){
+ assert.equal(run('ramp-soak',{...program,...change}).value,minutes.toFixed(2)+' min')
+}
+for(const bad of [{rate:0},{rate:-1},{dwell:-3},{start:180,dwell:0},{start:-274},{unit:'°F',target:-460},{target:NaN}])assert.ok(run('ramp-soak',{...program,...bad}).error)
+const waterLoop={flow:12,rho:1,cp:4.18,supply:40,back:43}
+for(const [change,power] of [[{},2.508],[{back:37},-2.508],[{back:40},0],[{flow:6},1.254],[{rho:0.8,cp:2},0.96]]){
+ assert.equal(run('mold-heat',{...waterLoop,...change}).value,power.toFixed(3)+' kW')
+}
+for(const bad of [{flow:0},{rho:0},{cp:-1},{supply:-275},{back:NaN}])assert.ok(run('mold-heat',{...waterLoop,...bad}).error)
 // A step is measured as a fraction of the difference, including on cooling.
 const step={initial:20,final:60,tau:2,fraction:90}
 assert.deepEqual(run('thermistor-response',step),{value:'4.605 s',detail:'At 56.00 °C · t90 4.605 s · t95 5.991 s'})

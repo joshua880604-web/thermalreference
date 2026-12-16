@@ -388,6 +388,7 @@ The error SP − PV is +4 °C. If the panel also shows 35% output, that number d
 For a proportional-only example, assume 50% output at zero error and a gain of 5 percentage points per °C. A +4 °C error gives 70% demand. A real PID may give a different result because of integral history, derivative action and limits. [1]
 # diagnose|Why is the load still cold?
 If output remains at 100% while the temperature levels off, check actual heat delivery, losses and the {immersion-heater-sizing|heating requirement}. More gain cannot produce more than the available heater power. If PV disagrees with an independent reference, check the sensor type, units and offset first. [3]
+Check the {digital-temperature-controller|input and output specifications} when replacing a panel. For a timed process, verify {pid-oven-temperature-controller|when the soak timer starts}.
 Compare {pid-vs-on-off|PID and on/off control} before reviewing {pid-autotune|autotuning and overshoot}.
 # faq|Common questions
 ? Can output remain on at the set point?
@@ -407,6 +408,7 @@ A wider proportional band generally means less gain. Check the controller's defi
 假设仅采用比例控制，零偏差对应 50% 输出，增益为每摄氏度 5 个百分点。偏差 +4 °C 时输出为 70%。实际 PID 还受积分历史、微分作用和输出限幅影响，结果可能不同。[1]
 # diagnose|为什么负载还没升到目标温度？
 输出持续为 100% 而温度已趋于稳定时，先核对实际加热功率、散热和{immersion-heater-sizing|加热需求}。增加增益不能突破加热器功率上限。若 PV 与独立参考温度不符，先核对传感器类型、单位和偏移设置。[3]
+替换仪表时先查{digital-temperature-controller|输入和输出规格}。对于定时工艺，还需核实{pid-oven-temperature-controller|保温计时起点}。
 可以先比较{pid-vs-on-off|PID 与开关控制}，再看{pid-autotune|自整定和超调}。
 # faq|常见问题
 ? 达到设定值后还可能继续加热吗？

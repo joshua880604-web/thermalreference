@@ -59,12 +59,14 @@ export function topicsFor(t){
     [t('Review material and performance','核对材料与性能'),'stainless-steel-thermowell rtd-thermowell thermowell-wake-frequency']]
   },{
    slug:'pid-control',name:t('PID control','PID 温控'),cover:'pid-temperature-controller',
-   title:t('PID temperature control and tuning','PID 温度控制与整定'),
-   intro:t('Read the controller display, compare switching modes and check a response curve against the process limits.','理解温控器显示值，比较输出模式，再对照工艺限制判断响应曲线。'),
+   title:t('Temperature controllers, PID tuning and process timing','温控器选型、PID 整定与工艺时间'),
+   intro:t('Match the input and output to the equipment, plan a kiln or oven cycle and check heat flow through a mold.','按设备核对温控器输入输出，估算电窑和烘箱程序时长，或核算模具回路换热功率。'),
    example:t('What does 35% output mean over a ten-second period?','十秒周期内，35% 输出意味着什么？'),
    answer:t('An ideal time-proportional channel is on for 3.5 seconds and off for 6.5 seconds. For an analog output, read the configured signal range instead. Neither number alone gives the load temperature.','理想时间比例输出会接通 3.5 秒、断开 6.5 秒。模拟量输出应查设定的信号范围。仅凭输出百分比无法判断负载温度。'),
-   source:'pid-vs-on-off',tools:['output-cycle'],
-   groups:[[t('From setpoint to response','从设定值到响应曲线'),'pid-temperature-controller pid-vs-on-off pid-autotune']]
+   source:'pid-vs-on-off',tools:['ramp-soak','mold-heat','output-cycle'],
+   groups:[[t('From setpoint to response','从设定值到响应曲线'),'digital-temperature-controller pid-temperature-controller pid-vs-on-off pid-autotune'],
+    [t('Ovens and kilns','烘箱与电窑'),'electric-kiln-temperature-controller pid-oven-temperature-controller'],
+    [t('Molds and barrels','模具与料筒'),'mold-temperature-controller band-heater-temperature-controller']]
   }
  ]
 }

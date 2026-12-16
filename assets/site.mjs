@@ -1,4 +1,4 @@
-import {responseCurve,stepTime} from './process.mjs'
+import {responseCurve,stepTime,rampTimes} from './process.mjs'
 import {loopPoints} from './platinum.mjs'
 import {calculate} from './engineering.mjs'
 const one=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>[...el.querySelectorAll(s)]
@@ -62,6 +62,8 @@ if(one('#q')){
   ['calculators#ntc-beta',t('NTC resistance and temperature','NTC 电阻与温度换算'),'thermistor 10k chart ohm beta calculator resistance 3950 3977 热敏电阻 对照表 温度 计算器','3'],
   ['calculators#ntc-divider',t('NTC voltage divider','NTC 分压计算'),'thermistor divider ADC calculator voltage resistor 热敏电阻 分压 计算器','3'],
   ['calculators#well-fit',t('Thermowell diametral clearance','保护套管直径间隙'),'thermowell sizing bore clearance calculator probe 护套 孔径 计算器','4'],
+  ['calculators#ramp-soak',t('Ramp and soak time calculator','升降温与保温时间计算器'),'oven PID kiln ramp hold time firing schedule controller heating cooling rate 电窑 温控器 程序 升温 降温 保温时间 曲线','5'],
+  ['calculators#mold-heat',t('Mold heat transfer calculator','模温机回路换热量计算器'),'mould temperature controller mold cooling heat transfer water flow rate delta T injection molding kW 模温机 回路 供回水 冷却功率 温差','5'],
   ['calculators#output-cycle',t('Time-proportional output','时间比例输出计算'),'pid controller duty cycle output time calculator on off 控制周期 占空比 计算器','5'],
   ['calculators#rtd-converter',t('Pt100 & Pt1000 converter','Pt100 与 Pt1000 双向换算'),'platinum rtd temperature resistance chart table ohm calculator 铂电阻 温度 电阻 对照表 分度表 计算器','2'],
   ['calculators#lead-error',t('2-wire RTD lead error','二线制 RTD 引线误差'),'pt100 pt1000 wiring calculator 二线 接线 计算器','2'],
@@ -123,7 +125,7 @@ if(one('#copy'))one('#copy').onclick=async()=>{
 }
 for(const box of all('.tool')){
  const out=one('output',box), fields=all('[data-field]',box), reset=one('.resetTool',box)
- const plot=box.id==='thermistor-response'?responsePlot(box):box.id==='temperature-loop'?loopTable(box):null
+ const plot=box.id==='ramp-soak'?rampPlot(box):box.id==='thermistor-response'?responsePlot(box):box.id==='temperature-loop'?loopTable(box):null
  function compute(){
   const values=Object.fromEntries(fields.map(el=>[el.dataset.field,el.tagName==='SELECT'?el.value:el.valueAsNumber]))
   const {value,detail,error}=calculate(box.id,values,t)
@@ -236,5 +238,51 @@ function loopTable(box){
    const tr=body.insertRow()
    for(const field of fields)tr.insertCell().textContent=field
   }
+ }
+}
+
+function rampPlot(box){
+ const panel=document.createElement('div')
+ panel.className='stepPlot rampPlot'
+ panel.innerHTML=`<div></div><button type="button">${t('Download schedule CSV','下载设定值时间表 CSV')}</button>`
+ box.append(panel)
+ let csv
+ one('button',panel).onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+  a.download='ramp-soak.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+ return (v,error)=>{
+  const {start,target,unit,dwell}=v
+  for(const key of ['start','target','rate']){
+   one('[data-field="'+key+'"]',box).nextElementSibling.textContent=unit+(key==='rate'?'/h':'')
+  }
+  panel.hidden=!!error
+  if(error)return
+  const {ramp,total}=rampTimes(v)
+  const rows=[[0,start,'start']]
+  if(ramp)rows.push([ramp,target,'ramp_end'])
+  if(dwell)rows.push([total,target,'hold_end'])
+  csv=['elapsed_min,setpoint_'+unit.slice(1)+',event',...rows.map(row=>row.join(','))].join('\r\n')
+  const x=96+370*(ramp/total),y1=start>target?44:158,y2=start<target?44:158
+  const num=n=>String(Number(n.toPrecision(5)))
+  const name=t('Programmed setpoint','程序设定值')
+  one('div',panel).innerHTML=`<svg role="img" aria-label="${name}" viewBox="0 0 486 218" xmlns="http://www.w3.org/2000/svg">
+   <path d="M96 44H466M96 44V158H466M${x} 44V158" stroke="#c3d5e0" stroke-dasharray="4 4" fill="none"/>
+   <g fill="#1b3448" font-size="19">
+    <text x="96" y="22" font-weight="600">${name} (${unit})</text>
+    <text x="86" y="${y1+5}" text-anchor="end">${num(start)}</text>
+    ${ramp?`<text x="86" y="${y2+5}" text-anchor="end">${num(target)}</text>`:''}
+    <text x="96" y="186" text-anchor="middle">0</text>
+    ${x>124+num(ramp).length*6&&x<452-num(total).length*11-num(ramp).length*6?`<text x="${x}" y="186" text-anchor="middle">${num(ramp)}</text>`:''}
+    <text x="466" y="186" text-anchor="end">${num(total)}</text>
+    <text x="281" y="211" text-anchor="middle">${t('Elapsed time','经过时间')} (min)</text>
+   </g>
+   <path d="M96 ${y1}L${x} ${y2}" fill="none" stroke="#126287" stroke-width="4"/>
+   <path d="M${x} ${y2}H466" stroke="#087367" stroke-width="4"/>
+   <circle cx="${x}" cy="${y2}" r="5" fill="#bf461e"/>
+  </svg>`
  }
 }

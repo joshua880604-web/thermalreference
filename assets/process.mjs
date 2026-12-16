@@ -4,6 +4,23 @@ export function ntcOhms(c,r25=10000,beta=3950){
 }
 export function processTool(id,v,t){
  const fail=(en,zh)=>({error:t(en,zh)})
+ if(id==='ramp-soak'){
+  const {start,target,unit,rate,dwell}=v
+  if(!['°C','°F'].includes(unit)||Math.min(start,target)<(unit==='°C'?-273.15:-459.67))return fail('Check the unit and absolute zero limit.','请检查温度单位和绝对零度下限。')
+  if(!(rate>0&&dwell>=0))return fail('Use a positive rate and a nonnegative hold time.','速率须为正数，保温时间不能为负。')
+  const {ramp,total}=rampTimes(v)
+  if(!(total>0&&Number.isFinite(total)))return fail('Enter a temperature change or a hold within numerical limits.','请在数值范围内输入温差或保温时间。')
+  const min=n=>(n>0&&n<0.01?'<0.01':n.toFixed(2))+' min'
+  return {value:min(total),detail:t('Ramp ','变温 ')+min(ramp)+' · '+t('Hold ','保温 ')+min(dwell)+' · '+rate+' '+unit+'/h'}
+ }
+ if(id==='mold-heat'){
+  const {flow,supply,back,rho,cp}=v
+  if(!(flow>0&&rho>0&&cp>0))return fail('Flow, density and specific heat must be positive.','流量、密度、比热容须为正数。')
+  if(Math.min(supply,back)<-273.15)return fail('Check the temperature against absolute zero.','温度不能低于绝对零度。')
+  const delta=back-supply,kw=flow/60*rho*cp*delta
+  const number=n=>n!==0&&Math.abs(n)<0.001?n.toExponential(2):n.toFixed(3)
+  return {value:number(kw)+' kW',detail:'ΔT '+number(delta)+' K · '+(delta>0?t('Fluid gains heat','流体吸热'):delta<0?t('Fluid releases heat','流体放热'):t('No net sensible heat transfer','无净显热传递'))}
+ }
  if(id==='thermistor-response'){
   const {tau,fraction,initial,final}=v
   if(!(tau>0 && fraction>0 && fraction<100))return fail('Use a positive time constant and a percentage strictly between 0 and 100.','时间常数必须为正，比例须大于 0% 且小于 100%。')
@@ -57,4 +74,9 @@ export function responseCurve({tau,fraction,initial,final}){
   const f=-Math.expm1(-seconds/tau)
   return [seconds,initial+(final-initial)*f,100*f]
  })
+}
+
+export function rampTimes({start,target,rate,dwell}){
+ const ramp=Math.abs(target-start)/rate*60
+ return {ramp,total:ramp+dwell}
 }
