@@ -1,0 +1,152 @@
+import fs from 'node:fs'
+import {articles,sources} from './library.mjs'
+import {emf} from './assets/math.mjs'
+const origin = new URL(process.env.SITE_ORIGIN || 'https://thermalreference.com').origin
+if (!origin.startsWith('https://')) throw new Error('SITE_ORIGIN must use HTTPS')
+// Only the generated dist directory is deployed. Rebuild it from source on each run.
+fs.rmSync('dist', { recursive: true, force: true })
+fs.cpSync('assets', 'dist/assets', { recursive: true })
+const date='2026-12-16'
+const iconPaths={
+ bookmark:'<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4-6 4z"/>',
+ globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 5-5.5 14 0 19 5.5-5 5.5-14 0-19Z"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.8M3 12h.8M3 19h.8"/>',
+ thermo:'<path d="M9 13.5V5a3 3 0 0 1 6 0v8.5a4.8 4.8 0 1 1-6 0Z"/><path d="M12 10v7M18 5h2M18 9h1"/><circle cx="12" cy="17" r="1.3"/>',
+ heat:'<path d="M5 21c6-7-5-9 1-18M11.5 21c6-7-5-9 1-18M18 21c6-7-5-9 1-18"/>',
+ close:'<path d="m5 5 14 14M19 5 5 19"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.5M12 11h.5M16 11h.5M8 15h.5M12 15h.5M16 15v4M8 19h.5M12 19h.5"/>',
+ download:'<path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/>'
+}
+const icon=(k,n=20)=>`<svg class="ico i-${k}" aria-hidden="true" width="${n}" height="${n}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${iconPaths[k]}</svg>`
+const mark=`<svg width="38" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 40" fill="#f05223"><path d="M15.9 1.4c1.2 7.4-12.8 13.7-12.8 23.1 0 6.7 4.6 12.1 10.8 13.7C3.8 24 29.3 16 15.9 1.4Z"/><path d="M24.6 6.4c4.4 11.2-11.8 16.7-9.9 26.3.5 2.6 2.1 4.7 4.4 6C15.3 27.4 40.4 20 24.6 6.4Z"/><path d="M33.9 18c-.5 8.4-12.3 12.2-11.7 20.4C32.8 36.8 38.5 27.2 33.9 18Z"/></svg>`
+fs.writeFileSync('dist/assets/logo.svg',mark)
+const save=(file,data)=>{fs.mkdirSync('dist/'+file.substring(0,file.lastIndexOf('/')),{recursive:true});fs.writeFileSync('dist/'+file,data)}
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
+const paths=[]
+for (const lang of [0,1]) {
+ const t=(a,b)=>lang?b:a, txt=a=>a[lang], prefix=t('/','/zh/'), url=(slug='')=>prefix+slug.replace(/^[^#?]+/,v=>v.replace(/\/?$/,'/')), locale=t('en','zh-Hans'), alt=t('/zh/','/')
+ const topics=[t('Thermocouples','热电偶'),t('Tubular Heaters','加热管')], kinds=[t('Selection guide','选型指南'),t('Calculation','计算方法'),t('Fundamentals','基础原理')]
+ const nav={'':t('Knowledge Base','知识库'),'reference-tables':t('Reference Tables','分度表'),'calculators':t('Calculators','计算器'),'about':t('About','关于本站')}
+ const saved=t('Saved','收藏'),brand=`<a href="${url()}" class="brand"><img src="/assets/logo.svg" alt="" width="38" height="40">ThermalIndex</a>`
+ function page(path,title,desc,html,a){
+ const full=origin+url(path), active=a?'':path, localPath=url(path).slice(prefix.length)
+ const meta={'@context':'https://schema.org','@type':a?'Article':path==='about'?'AboutPage':path==='calculators'?'WebApplication':path==='reference-tables'?'WebPage':'CollectionPage',name:title,url:full,inLanguage:locale,description:desc}
+ if(a) Object.assign(meta,{headline:title,image:origin+'/assets/guide-'+a.img+'.webp',datePublished:date,dateModified:date,author:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about')},citation:a.refs.map(k=>sources[k][2]),mainEntityOfPage:full,articleSection:topics[a.subject]})
+ if(!path)meta.hasPart=articles.map(x=>({'@type':'Article',headline:txt(x.title),url:origin+url('articles/'+x.slug)}))
+ const links=Object.entries(nav).map(([slug,name])=>`<a href="${url(slug)}" ${slug===active?'aria-current="page"':''}>${name}</a>`).join('')
+ save(url(path).slice(1)+'index.html',`<!DOCTYPE html>
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} | ThermalIndex</title><meta name="description" content="${esc(desc)}">${path==="saved"?'<meta name="robots" content="noindex">':""}
+<link rel="canonical" href="${full}"><link rel="alternate" hreflang="en" href="${origin}/${localPath}"><link rel="alternate" hreflang="zh-Hans" href="${origin}/zh/${localPath}"><link rel="alternate" hreflang="x-default" href="${origin}/${localPath}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:type" content="${a?'article':'website'}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${full}"><meta property="og:image" content="${meta.image||origin+'/assets/hero.webp'}">
+<link rel="icon" href="/assets/logo.svg"><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">${JSON.stringify(meta)}</script><script type="module" src="/assets/site.mjs"></script></head>
+<body><a class="skip" href="#main">${t('Skip to content','跳到正文')}</a>
+<header class="header"><div class="wrap bar">${brand}<nav id="nav" aria-label="${t('Main','主导航')}">${links}</nav>
+<div class="utility"><a class="saved" href="${url('saved')}" ${path==='saved'?'aria-current="page"':''} aria-label="${saved}">${icon('bookmark',19)}<span>${saved}</span><b hidden id="count"></b></a>
+<div class="languages"><button id="lang" aria-expanded="false" aria-label="${t('Language','语言')}" aria-controls="langMenu">${icon('globe',19)}${t('EN','中文')}${icon('down',15)}</button>
+<div id="langMenu" hidden><a lang="en" href="/${localPath}">English ${t(icon('check',16),'')}</a><a lang="zh-Hans" href="/zh/${localPath}">简体中文 ${t('',icon('check',16))}</a></div></div>
+<button id="menu" aria-label="${t('Navigation','导航')}" aria-expanded="false" aria-controls="nav">${icon('menu',23)}</button></div>
+</div></header><main id="main">${html}</main>
+<footer><div class="wrap foot">${brand}<a href="${url('about')}#sources">${t('Sources & methodology','参考资料与编写方法')}</a><a href="${url('about')}#usage">${t('Use of this site','使用说明')}</a><span>© 2026 ThermalIndex</span></div></footer>
+<div role="status" class="toast" hidden></div></body></html>`)
+ paths.push(full)
+ }
+ function bib(keys){return `<ol class="refs">${keys.map(k=>`<li id="source-${k}"><a href="${sources[k][2]}" target="_blank" rel="noopener"><b>${sources[k][0]}</b> · ${sources[k][1]}</a></li>`).join('')}</ol>`}
+ const markBtn=(a)=>`<button type="button" class="save" aria-pressed="false" data-save="${a.slug}" aria-label="${t('Save','收藏')} ${txt(a.title)}" title="${t('Save article','收藏文章')}">${icon('bookmark',18)}</button>`
+ const tag=(a)=>`<div class="meta"><span class="topic t${a.subject}">${icon(a.subject?'heat':'thermo',16)}${topics[a.subject]}</span><span class="dot"></span>${kinds[a.kind]}</div>`
+ const cards=(items)=>items.map((a,i)=>`<article class="card" data-id="${a.slug}" data-topic="${a.subject}" data-terms="${esc(a.tags+' '+a.title.join(' '))}">
+ <div class="picture"><img width="762" height="506" src="/assets/guide-${a.img}.webp" alt="" ${i>2?'loading="lazy"':''}></div>${markBtn(a)}
+ <div class="caption">${tag(a)}<h3><a href="${url('articles/'+a.slug)}">${txt(a.title)}</a></h3><p>${txt(a.intro)}</p></div></article>`).join('')
+ const hero=`<section class="hero"><div class="wrap heroInner"><div class="heroText">
+ <div class="eyebrow">${t('Engineering Knowledge Base','工业热工知识库')}</div>
+ <h1>${t('Thermocouples <em>&amp;</em><br> Tubular Heaters','热电偶 <em>与</em> 加热管')}</h1>
+ <p>${t('Practical guides, reference data, and calculators for industrial temperature sensing and electric heating.','为工业测温与电加热提供选型指南、参考数据和实用计算工具。')}</p>
+ <form class="search" role="search" action="#library">${icon('search',22)}<input id="q" type="search" autocomplete="off" name="q" aria-label="${t('Search the knowledge base','搜索知识库')}" placeholder="${t('Search articles, formulas, and more…','搜索文章、公式或参考数据…')}"><button class="primary">${t('Search','搜索')}</button></form>
+ <div class="popular">${t('Popular','热门搜索')}<span>${[t('Type K','K 型'),t('Watt density','表面功率密度'),t('Cold junction','冷端补偿')].map(q=>`<a data-query="${q}" href="?q=${encodeURIComponent(q)}#library">${q}</a>`).join('')}</span></div>
+ </div>
+ <div class="product"><img width="1536" height="1024" src="/assets/hero.webp" fetchpriority="high" alt="${t('Steel thermocouple probe above a U-shaped tubular heating element','不锈钢热电偶探头与 U 形加热管')}">
+ <svg viewBox="0 0 600 400" aria-hidden="true"><path d="M232 101 179 48H61M371 248l62 63h116"/><g><circle cx="232" cy="101" r="5"/><circle cx="371" cy="248" r="5"/></g></svg>
+ <span class="label one">${t('Thermocouple','热电偶')}</span><span class="label two">${t('Tubular heater','管状加热器')}</span></div>
+ </div></section>`
+ const switches=`<div class="views"><button aria-pressed="true" data-view="grid" title="${t('Grid view','网格显示')}" aria-label="${t('Grid view','网格显示')}">${icon('grid',19)}</button><button aria-pressed="false" data-view="list" title="${t('List view','列表显示')}" aria-label="${t('List view','列表显示')}">${icon('list',21)}</button></div>`
+ const articleTitle=t('Explore articles','浏览文章')
+ function library(s=false){return `<section id="library" class="wrap library" data-mode="${s?'saved':'all'}"><div class="toolbar">
+ ${s?`<h1>${t('Saved articles','收藏的文章')}</h1>`:`<h2 id="explore">${articleTitle}</h2><div class="filters">${[t('All articles','全部文章'),...topics].map((name,i)=>`<button class="filter" data-filter="${i-1}" aria-pressed="${!i}">${name}</button>`).join('')}</div>`}
+ ${switches}</div>${s?`<p>${t('Bookmarks are stored in this browser.','收藏保存在当前浏览器中。')}</p>`:''}
+ <div id="results" hidden><span aria-live="polite"></span><button id="clear">${icon('close',16)}${t('Clear search','清除搜索')}</button></div>
+ <div class="toolsFound" hidden></div>
+ <div class="cards" id="cards">${cards(articles)}</div>
+ <div class="empty" hidden>${icon(s?'bookmark':'search',36)}<h3>${s?t('No saved articles yet','暂无收藏'):t('No matches found','未找到匹配内容')}</h3><p>${s?t('Use the bookmark on any article to save it here.','点击文章上的书签图标即可收藏。'):t('Try a shorter term or choose another topic.','试试更短的关键词或其他分类。')}</p><a class="outline" href="${url()}#library">${articleTitle}</a></div>
+ </section>`}
+ page('',t('Thermocouples & Tubular Heaters','热电偶与加热管'),t('Explore thermocouple and tubular heater engineering guides with sources, ITS-90 reference tables and practical calculators.','查阅有据可查的热电偶和电加热管技术指南、ITS-90 分度表与计算器。'),hero+library())
+ page('saved',saved,t('Your bookmarked ThermalIndex articles.','你收藏的 ThermalIndex 文章。'),library(true))
+
+ const crumbs=last=>`<div class="crumb"><a href="${url()}">${nav['']}</a><span>/</span>${last}</div>`
+ const inner=(path,title,intro)=>`<div class="wrap content">${crumbs(nav[path])}<h1>${title}</h1><p class="lead">${intro}</p>`
+ const table=(cells)=>`<div class="tableWrap"><table><thead><tr>${cells[0].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${cells.slice(1).map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+ const toolNames={'reference-tables':t('Thermocouple reference tables','热电偶分度表'),'calculators#watt-density':t('Watt density calculator','表面功率密度计算器'),'calculators#heat-up':t('Liquid heat-up calculator','液体升温功率计算器'),'calculators#cold-junction':t('Cold junction calculator','冷端补偿计算器')}
+ function markup(a){
+  let parts=[], tab=[]
+  for(const line of [...txt(a.body).split('\n'),'']){
+   if(line.startsWith('|')){tab.push(line.split('|').slice(1));continue}
+   if(tab.length){parts.push(table(tab));tab=[]}
+   if(!line) continue
+   if(line.startsWith('#')) parts.push(`<h2>${line.slice(2)}</h2>`)
+   else if(line.startsWith('=')) parts.push(`<div class="formula">${line.slice(2)}</div>`)
+   else parts.push('<p>'+line.replace(/\[(\d)\]/g,(_,k)=>`<sup><a href="#source-${a.refs[k-1]}">[${k}]</a></sup>`)+'</p>')
+  }
+  return parts.join('\n')
+ }
+ const refHeader=t('Sources','参考资料')
+ for (const a of articles){
+  const headline=txt(a.title)
+  page('articles/'+a.slug,headline,txt(a.intro),`<article class="wrap story">
+  ${crumbs(`<a href="${url()}?topic=${a.subject}#library">${topics[a.subject]}</a>`)}
+  <div class="articleHead">${tag(a)}<h1>${headline}</h1><div class="byline"><div><a href="${url('about')}">ThermalIndex</a> · ${t('Updated Dec 16, 2026','更新于 2026 年 12 月 16 日')}</div>
+  <div class="actions">${markBtn(a)}<button id="copy">${icon('copy',17)}${t('Copy citation','复制引文')}</button></div></div></div>
+  <p class="answer">${txt(a.intro)}</p><img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="" width="762" height="506">
+  ${markup(a)}<a class="resourceLink" href="${url(a.tool)}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs)}</article>
+  <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(articles.filter(x=>x.subject===a.subject&&x!==a))}</div></aside>`,a)
+ }
+ const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J and T thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')
+ const field=(label,key,value,unit,min=0)=>`<label>${label}<span class="field"><input type="number" inputmode="decimal" data-field="${key}" step="any" required min="${min}" value="${value}"><span>${unit}</span></span></label>`
+ const selectType=`<label>${t('Thermocouple type','分度号')}<span class="field"><select data-field="type"><option>K</option><option>J</option><option>T</option></select>${icon('down',18)}</span></label>`
+ const meter=`<output aria-live="polite"></output>`
+ const temps=[-270,-210,-200,-150,-100,-50,0,25,50,75,100,125,150,175,200,250,300,350,400,450,500,550,600,650,700,750,760,800,850,900,950,1000,1050,1100,1150,1200,1250,1300,1350,1372]
+ page('reference-tables',tableTitle,tableDesc,inner('reference-tables',tableTitle,tableDesc)+`<div class="tool" id="lookup"><h2>${t('Temperature to millivolts','温度换算为毫伏')}</h2><div class="fields">${selectType}${field(t('Measuring junction','测量端温度'),'temp',100,'°C',-270)}</div>${meter}</div>
+ <div class="tableHead"><h2>${t('Selected ITS-90 values','ITS-90 分度表节选')}</h2><a class="outline" href="/assets/its90.csv" download>${icon('download',17)}${t('1 °C CSV','1 °C 数据表')}</a></div>
+ <p>${t('A dash marks a value outside the reference function. Check the operating limits of the assembled sensor separately.','横线表示超出参考函数范围。成品传感器的工作温度范围需要单独核对。')}</p>
+ ${table([[t('Temp.','温度')+' °C','K (mV)','J (mV)','T (mV)'],...temps.map(v=>[v,...['K','J','T'].map(k=>Number.isNaN(emf(k,v))?'—':emf(k,v).toFixed(3))])])}
+ <h2>${refHeader}</h2>${bib(['M','N'])}<a href="${url('articles/type-k-j-t-thermocouples')}" class="resourceLink">${icon('thermo')}${txt(articles[0].title)}</a></div>`)
+ const calTitle=t('Engineering calculators','工程计算器'), calDesc=t('Change any input to recalculate. Each tool includes the assumptions behind its result.','修改数值即可重新计算。每项工具均列出计算所依据的假设。')
+ const tools=[
+ ['watt-density',field(t('Element power','单支功率'),'w',1000,'W')+field(t('Sheath diameter','护套外径'),'d',10,'mm')+field(t('Heated length','发热长度'),'l',500,'mm'),t('Use the total active centerline length of one round tube. Exclude cold sections. This is an average surface loading, not an allowable limit.','取一支圆管的有效发热中心线总长，扣除冷段。计算结果为表面平均负荷，允许值需另行确认。'),1],
+ ['cold-junction',selectType+field(t('Measured voltage','实测电压'),'mv',3.096,'mV',-100)+field(t('Reference junction','冷端温度'),'ref',25,'°C',-270),t('Use raw differential voltage with both terminals at the same temperature. The calculator adds the reference EMF and inverts the NIST curve numerically.','请输入未经补偿的电压差，两个端子应处于相同温度。计算器加上参考端热电势，再通过数值法反解 NIST 曲线。'),4],
+ ['heat-up',field(t('Liquid mass','液体质量'),'mass',20,'kg')+field(t('Specific heat','比热容'),'cp',4.18,'kJ/(kg·K)')+field(t('Temperature rise','温升'),'rise',40,'°C')+field(t('Heat-up time','升温时间'),'min',30,'min'),t('Ideal sensible heat with constant specific heat. Add the tank, evaporation and heat losses separately.','假设比热容恒定，仅计算液体显热。容器、蒸发与散热损失需要另外计入。'),7]
+ ]
+ page('calculators',calTitle,calDesc,inner('calculators',calTitle,calDesc)+`<div class="jump">${tools.map(([id])=>`<a href="#${id}">${toolNames['calculators#'+id]}</a>`).join('')}</div>
+ ${tools.map(([id,fields,help,i])=>`<section class="tool" id="${id}"><h2>${toolNames['calculators#'+id]}</h2><p>${help}</p><div class="fields">${fields}</div>${meter}<a class="textlink" href="${url('articles/'+articles[i].slug)}">${t('Formula & worked example','公式和算例')}</a></section>`).join('')}
+ <h2>${refHeader}</h2>${bib(['M','E','Q'])}</div>`)
+ const about=t('About ThermalIndex','关于 ThermalIndex'),desc=t('ThermalIndex is a bilingual engineering library for people selecting temperature sensors and electric tubular heaters.','ThermalIndex 是一个中英双语工程知识库，为温度传感器及管状电加热元件的选型与使用提供参考。')
+ page('about',about,desc,inner('about',about,desc)+`<h2 id="sources">${t('Sources & methodology','参考资料与编写方法')}</h2>
+ <p>${t('Reference voltages are calculated from the equations in NIST Monograph 175. Sensor explanations draw on instrumentation literature. Heater calculations use published manufacturer equations with the units and active dimensions shown. Worked examples use illustrative inputs.','分度表电压由 NIST 第 175 号专著的参考方程计算得到。测量原理参考仪表技术资料。加热器算例采用厂商公布的公式，注明单位和有效尺寸，输入参数用于演示。')}</p>
+ <p>${t('Each article links its evidence to a numbered source. English and Chinese pages share the same examples and references. Article dates indicate when the text was last revised.','每篇文章通过编号链接标明依据，中英文版本采用相同的算例与出处。文章日期标明正文最近修订的时间。')}</p>
+ ${bib(Object.keys(sources))}
+ <h2 id="usage">${t('Use of this site','使用说明')}</h2>
+ <p>${t('This edition uses AI-assisted writing, translation and illustrative images. Images are conceptual. Verify ratings, wiring, installation and safety requirements against your equipment documentation and a qualified engineer’s review. No independent engineering review or product certification is claimed.','本版文字和翻译由 AI 辅助完成，配图为 AI 生成的示意图。额定值、接线、安装和安全要求须结合设备资料并由合格工程师复核。本站内容尚未经独立工程审核，不构成产品认证。')}</p>
+ <p>${t('Saved articles and the preferred layout use local browser storage. Calculations run on your device.','收藏和显示方式保存在本地浏览器中，所有计算均在设备端完成。')}</p></div>`)
+}
+save('assets/its90.csv','temperature_C,K_mV,J_mV,T_mV\n'+Array.from({length:1643},(_,i)=>[i-270,...['K','J','T'].map(k=>Number.isNaN(emf(k,i-270))?'':emf(k,i-270).toFixed(3))].join(',')).join('\n'))
+save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.filter(u=>!u.endsWith('/saved/')).map(u=>`<url><loc>${u}</loc><lastmod>${date}</lastmod></url>`).join('\n')+'\n</urlset>')
+save('robots.txt',`User-agent: *
+Allow: /
+
+Sitemap: ${origin}/sitemap.xml
+`)
+save('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | ThermalIndex</title><link rel="stylesheet" href="/assets/site.css"><div class="wrap content"><h1>Page not found</h1><p><a class="textlink" href="/">ThermalIndex · Knowledge Base</a></p><p><a class="textlink" href="/zh/">ThermalIndex · 中文知识库</a></p></div></html>')
+console.log('Built',paths.length,'pages')

@@ -1,0 +1,10 @@
+{
+  "name": "thermalreference",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && node check.mjs",
+    "test": "npm run build"
+  },
+  "engines": { "node": ">=20" }
+}
