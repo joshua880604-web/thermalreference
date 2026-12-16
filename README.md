@@ -30,4 +30,12 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 
 使用 Node.js 22，在仓库根目录执行 `npm run build`。构建会重新创建 `dist/` 并检查站点地图、内部链接、双语页面、引用和计算器的基准值。修改 `library.mjs` 中的文章和资料来源，修改 `build.mjs` 中的页面模板。样式、客户端脚本、参考函数、字体与图片均在 `assets/`。可用环境变量 `SITE_ORIGIN` 覆盖默认 HTTPS 正式网址。
 
+### 双语文章
+
+在 `library.mjs` 中新增条目时，保留已有文章的顺序和 `slug`，以免影响工具页的关联链接或读者收藏。首页首批文章的展示顺序可在 `build.mjs` 的 `featured` 中单独指定。
+
+- 以 `# chart|小节标题` 定义目录链接。两种语言使用相同的小节 ID，方便切换语言后继续阅读。
+- 以 `? 问题` 添加小标题，答案写在下一行。以 `@ range|图注` 插入 `diagrams.mjs` 定义的双语示意图。
+- 在段落和图注里用 `[1]` 引用本篇 `refs` 数组里的第一个来源，用 `{type-k-thermocouple|K 型热电偶}` 链接到当前语言的另一篇文章。
+
 Inter 字体许可见 [inter-license.txt](assets/inter-license.txt)。

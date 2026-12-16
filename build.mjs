@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import {articles,sources} from './library.mjs'
+import {figure} from './diagrams.mjs'
 import {emf} from './assets/math.mjs'
 const origin = new URL(process.env.SITE_ORIGIN || 'https://thermalreference.com').origin
 if (!origin.startsWith('https://')) throw new Error('SITE_ORIGIN must use HTTPS')
@@ -26,10 +27,19 @@ const mark=`<svg width="38" height="40" xmlns="http://www.w3.org/2000/svg" viewB
 fs.writeFileSync('dist/assets/logo.svg',mark)
 const save=(file,data)=>{fs.mkdirSync('dist/'+file.substring(0,file.lastIndexOf('/')),{recursive:true});fs.writeFileSync('dist/'+file,data)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
+const featured=['thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
+const ranked=slug=>featured.includes(slug)?featured.indexOf(slug):featured.length
+const libraryOrder=[...articles].sort((a,b)=>ranked(a.slug)-ranked(b.slug))
+// Prefer guides that cross-reference one another, then fill the row from the same topic.
+function relatedTo(a){
+ const mentions=(a,b)=>a.body[0].includes('{'+b.slug+'|')
+ const relevance=b=>2*Number(mentions(a,b))+Number(mentions(b,a))
+ return libraryOrder.filter(b=>b!==a&&b.subject===a.subject).sort((b,c)=>relevance(c)-relevance(b)).slice(0,3)
+}
 const paths=[]
 for (const lang of [0,1]) {
  const t=(a,b)=>lang?b:a, txt=a=>a[lang], prefix=t('/','/zh/'), url=(slug='')=>prefix+slug.replace(/^[^#?]+/,v=>v.replace(/\/?$/,'/')), locale=t('en','zh-Hans'), alt=t('/zh/','/')
- const topics=[t('Thermocouples','热电偶'),t('Tubular Heaters','加热管')], kinds=[t('Selection guide','选型指南'),t('Calculation','计算方法'),t('Fundamentals','基础原理')]
+ const topics=[t('Thermocouples','热电偶'),t('Electric Heaters','电加热器')], kinds=[t('Selection guide','选型指南'),t('Calculation','计算方法'),t('Fundamentals','基础原理')]
  const nav={'':t('Knowledge Base','知识库'),'reference-tables':t('Reference Tables','分度表'),'calculators':t('Calculators','计算器'),'about':t('About','关于本站')}
  const saved=t('Saved','收藏'),brand=`<a href="${url()}" class="brand"><img src="/assets/logo.svg" alt="" width="38" height="40">ThermalIndex</a>`
  function page(path,title,desc,html,a){
@@ -59,7 +69,7 @@ for (const lang of [0,1]) {
  function bib(keys){return `<ol class="refs">${keys.map(k=>`<li id="source-${k}"><a href="${sources[k][2]}" target="_blank" rel="noopener"><b>${sources[k][0]}</b> · ${sources[k][1]}</a></li>`).join('')}</ol>`}
  const markBtn=(a)=>`<button type="button" class="save" aria-pressed="false" data-save="${a.slug}" aria-label="${t('Save','收藏')} ${txt(a.title)}" title="${t('Save article','收藏文章')}">${icon('bookmark',18)}</button>`
  const tag=(a)=>`<div class="meta"><span class="topic t${a.subject}">${icon(a.subject?'heat':'thermo',16)}${topics[a.subject]}</span><span class="dot"></span>${kinds[a.kind]}</div>`
- const cards=(items)=>items.map((a,i)=>`<article class="card" data-id="${a.slug}" data-topic="${a.subject}" data-terms="${esc(a.tags+' '+a.title.join(' '))}">
+ const cards=(items)=>items.map((a,i)=>`<article class="card" data-id="${a.slug}" data-topic="${a.subject}" data-terms="${esc(a.tags+' '+a.title.join(' ')+' '+a.body.flatMap(b=>b.split('\n').filter(l=>l.startsWith('? '))).join(' '))}">
  <div class="picture"><img width="762" height="506" src="/assets/guide-${a.img}.webp" alt="" ${i>2?'loading="lazy"':''}></div>${markBtn(a)}
  <div class="caption">${tag(a)}<h3><a href="${url('articles/'+a.slug)}">${txt(a.title)}</a></h3><p>${txt(a.intro)}</p></div></article>`).join('')
  const hero=`<section class="hero"><div class="wrap heroInner"><div class="heroText">
@@ -80,7 +90,7 @@ for (const lang of [0,1]) {
  ${switches}</div>${s?`<p>${t('Bookmarks are stored in this browser.','收藏保存在当前浏览器中。')}</p>`:''}
  <div id="results" hidden><span aria-live="polite"></span><button id="clear">${icon('close',16)}${t('Clear search','清除搜索')}</button></div>
  <div class="toolsFound" hidden></div>
- <div class="cards" id="cards">${cards(articles)}</div>
+ <div class="cards" id="cards">${cards(libraryOrder)}</div>
  <div class="empty" hidden>${icon(s?'bookmark':'search',36)}<h3>${s?t('No saved articles yet','暂无收藏'):t('No matches found','未找到匹配内容')}</h3><p>${s?t('Use the bookmark on any article to save it here.','点击文章上的书签图标即可收藏。'):t('Try a shorter term or choose another topic.','试试更短的关键词或其他分类。')}</p><a class="outline" href="${url()}#library">${articleTitle}</a></div>
  </section>`}
  page('',t('Thermocouples & Tubular Heaters','热电偶与加热管'),t('Explore thermocouple and tubular heater engineering guides with sources, ITS-90 reference tables and practical calculators.','查阅有据可查的热电偶和电加热管技术指南、ITS-90 分度表与计算器。'),hero+library())
@@ -90,28 +100,45 @@ for (const lang of [0,1]) {
  const inner=(path,title,intro)=>`<div class="wrap content">${crumbs(nav[path])}<h1>${title}</h1><p class="lead">${intro}</p>`
  const table=(cells)=>`<div class="tableWrap"><table><thead><tr>${cells[0].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${cells.slice(1).map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  const toolNames={'reference-tables':t('Thermocouple reference tables','热电偶分度表'),'calculators#watt-density':t('Watt density calculator','表面功率密度计算器'),'calculators#heat-up':t('Liquid heat-up calculator','液体升温功率计算器'),'calculators#cold-junction':t('Cold junction calculator','冷端补偿计算器')}
+ // Article text uses numbered citations, {article-slug|label}, named sections,
+ // diagrams and questions. Everything remains readable with JavaScript disabled.
  function markup(a){
-  let parts=[], tab=[]
+  const inline=s=>esc(s)
+   .replace(/\{([a-z0-9-]+)\|([^}]+)\}/g,(_,slug,label)=>`<a class="storyLink" href="${url('articles/'+slug)}">${label}</a>`)
+   .replace(/\[(\d+)\]/g,(_,k)=>{
+     if(!a.refs[k-1]) throw new Error('Invalid source in '+a.slug)
+     return `<sup><a href="#source-${a.refs[k-1]}">[${k}]</a></sup>`
+   })
+  let parts=[], tab=[], q=0
   for(const line of [...txt(a.body).split('\n'),'']){
-   if(line.startsWith('|')){tab.push(line.split('|').slice(1));continue}
+   if(line.startsWith('|')){tab.push(line.split('|').slice(1).map(esc));continue}
    if(tab.length){parts.push(table(tab));tab=[]}
    if(!line) continue
-   if(line.startsWith('#')) parts.push(`<h2>${line.slice(2)}</h2>`)
-   else if(line.startsWith('=')) parts.push(`<div class="formula">${line.slice(2)}</div>`)
-   else parts.push('<p>'+line.replace(/\[(\d)\]/g,(_,k)=>`<sup><a href="#source-${a.refs[k-1]}">[${k}]</a></sup>`)+'</p>')
+   const text=line.slice(2)
+   if(line.startsWith('# ')){
+    const [id,label]=text.split('|')
+    parts.push(label ? `<h2 id="${id}">${esc(label)}</h2>` : `<h2>${esc(text)}</h2>`)
+   }else if(line.startsWith('@ ')){
+    const [key,caption]=text.split('|')
+    parts.push(figure(key,t,inline(caption)))
+   }else if(line.startsWith('? ')) parts.push(`<h3 id="question-${++q}">${esc(text)}</h3>`)
+   else if(line.startsWith('= ')) parts.push(`<div class="formula">${esc(text)}</div>`)
+   else parts.push('<p>'+inline(line)+'</p>')
   }
   return parts.join('\n')
  }
  const refHeader=t('Sources','参考资料')
  for (const a of articles){
   const headline=txt(a.title)
+  const sections=txt(a.body).split('\n').filter(s=>s.startsWith('# ')&&s.includes('|')).map(s=>s.slice(2).split('|'))
+  const index=sections.length?`<nav class="storyNav" aria-label="${t('On this page','本页目录')}">${sections.map(([id,label])=>`<a href="#${id}">${id==='faq'?t('FAQ','常见问题'):esc(label)}</a>`).join('')}</nav>`:''
   page('articles/'+a.slug,headline,txt(a.intro),`<article class="wrap story">
   ${crumbs(`<a href="${url()}?topic=${a.subject}#library">${topics[a.subject]}</a>`)}
   <div class="articleHead">${tag(a)}<h1>${headline}</h1><div class="byline"><div><a href="${url('about')}">ThermalIndex</a> · ${t('Updated Dec 16, 2026','更新于 2026 年 12 月 16 日')}</div>
   <div class="actions">${markBtn(a)}<button id="copy">${icon('copy',17)}${t('Copy citation','复制引文')}</button></div></div></div>
-  <p class="answer">${txt(a.intro)}</p><img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="" width="762" height="506">
+  <p class="answer">${txt(a.intro)}</p><img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="${a.alt?esc(txt(a.alt)):''}" width="762" height="506">${index}
   ${markup(a)}<a class="resourceLink" href="${url(a.tool)}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs)}</article>
-  <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(articles.filter(x=>x.subject===a.subject&&x!==a))}</div></aside>`,a)
+  <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(relatedTo(a))}</div></aside>`,a)
  }
  const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J and T thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')
  const field=(label,key,value,unit,min=0)=>`<label>${label}<span class="field"><input type="number" inputmode="decimal" data-field="${key}" step="any" required min="${min}" value="${value}"><span>${unit}</span></span></label>`
