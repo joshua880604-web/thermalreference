@@ -1,3 +1,5 @@
+import {topicsFor} from './topics.mjs'
+import {directories} from './directories.mjs'
 import {wireRows} from './assets/heaters.mjs'
 import {ntcOhms} from './assets/process.mjs'
 import fs from 'node:fs'
@@ -51,13 +53,19 @@ for (const lang of [0,1]) {
  const t=(a,b)=>lang?b:a, txt=a=>a[lang], prefix=t('/','/zh/'), url=(slug='')=>prefix+slug.replace(/^[^#?]+/,v=>v.replace(/\/?$/,'/')), locale=t('en','zh-Hans'), alt=t('/zh/','/')
  const image=a=>a.visual?'/assets/'+a.visual+(lang?'-zh':'')+'.svg':'/assets/guide-'+a.img+'.webp'
  for (const a of articles)if(a.visual)save(image(a).slice(1),thumbnail(a.visual,t))
- const topics=[t('Thermocouples','热电偶'),t('Electric Heaters','电加热器'),t('Platinum RTDs','铂电阻'),t('Thermistors','热敏电阻'),t('Thermowells','保护套管'),t('PID control','PID 温控')], kinds=[t('Selection guide','选型指南'),t('Calculation','计算方法'),t('Fundamentals','基础原理')]
- const nav={'':t('Knowledge Base','知识库'),'reference-tables':t('Reference Tables','分度表'),'calculators':t('Calculators','计算器'),'about':t('About','关于本站')}
+ const hubs=topicsFor(t), topics=hubs.map(h=>h.name), hubPath=i=>'topics/'+hubs[i].slug, kinds=[t('Selection guide','选型指南'),t('Calculation','计算方法'),t('Fundamentals','基础原理')]
+ const nav={'':t('Knowledge Base','知识库'),topics:t('Topics','专题'),'reference-tables':t('Reference Tables','分度表'),'calculators':t('Calculators','计算器'),'about':t('About','关于本站')}
  const saved=t('Saved','收藏'),brand=`<a href="${url()}" class="brand"><img src="/assets/logo.svg" alt="" width="38" height="40">ThermalIndex</a>`
- function page(path,title,desc,html,a){
- const full=origin+url(path), active=a?'':path, localPath=url(path).slice(prefix.length)
- const meta={'@context':'https://schema.org','@type':a?'Article':path==='about'?'AboutPage':path==='calculators'?'WebApplication':path==='reference-tables'?'WebPage':'CollectionPage',name:title,url:full,inLanguage:locale,description:desc}
- if(a) Object.assign(meta,{headline:title,image:origin+image(a),datePublished:date,dateModified:date,author:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about')},citation:a.refs.map(k=>sources[k][2]),mainEntityOfPage:full,articleSection:topics[a.subject]})
+ function page(path,title,desc,html,a,extra={}){
+ const hub=a?hubs[a.subject]:null
+ const parent=path.split('/')[0]
+ const hierarchy=a?['','topics',hubPath(a.subject),path]:path.includes('/')?['',parent,path]:['',path]
+ const crumbsData=hierarchy.map((part,i)=>({'@type':'ListItem',position:i+1,name:part===path?title:nav[part]||hub?.name,item:origin+url(part)}))
+ const trail=!path||path==='saved'?'':`<script id="trail" type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbsData})}</script>`
+ const full=origin+url(path), active=a?'topics':parent, localPath=url(path).slice(prefix.length)
+ const meta={'@context':'https://schema.org','@type':a?'Article':path==='about'?'AboutPage':path==='reference-tables'?'WebPage':'CollectionPage',name:title,url:full,inLanguage:locale,description:desc}
+ Object.assign(meta,{'@id':a?full+'#article':full,isPartOf:{'@type':'WebSite',name:'ThermalIndex',url:origin+url('')},...extra})
+ if(a) Object.assign(meta,{publisher:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about'),logo:origin+'/assets/logo.svg'},about:{'@type':'Thing',name:hub.name,url:origin+url(hubPath(a.subject))},abstract:desc,headline:title,image:origin+image(a),datePublished:date,dateModified:date,author:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about')},citation:a.refs.map(k=>({'@type':'CreativeWork',name:sources[k][1],url:sources[k][2],publisher:{'@type':'Organization',name:sources[k][0]}})),mainEntityOfPage:full,articleSection:topics[a.subject]})
  if(!path)meta.hasPart=articles.map(x=>({'@type':'Article',headline:txt(x.title),url:origin+url('articles/'+x.slug)}))
  const links=Object.entries(nav).map(([slug,name])=>`<a href="${url(slug)}" ${slug===active?'aria-current="page"':''}>${name}</a>`).join('')
  save(url(path).slice(1)+'index.html',`<!DOCTYPE html>
@@ -66,7 +74,7 @@ for (const lang of [0,1]) {
 <link rel="canonical" href="${full}"><link rel="alternate" hreflang="en" href="${origin}/${localPath}"><link rel="alternate" hreflang="zh-Hans" href="${origin}/zh/${localPath}"><link rel="alternate" hreflang="x-default" href="${origin}/${localPath}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:type" content="${a?'article':'website'}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${full}"><meta property="og:image" content="${meta.image||origin+'/assets/hero.webp'}">
 <link rel="icon" href="/assets/logo.svg"><link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">${JSON.stringify(meta)}</script><script type="module" src="/assets/site.mjs"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">${JSON.stringify(meta)}</script>${trail}<script type="module" src="/assets/site.mjs"></script></head>
 <body><a class="skip" href="#main">${t('Skip to content','跳到正文')}</a>
 <header class="header"><div class="wrap bar">${brand}<nav id="nav" aria-label="${t('Main','主导航')}">${links}</nav>
 <div class="utility"><a class="saved" href="${url('saved')}" ${path==='saved'?'aria-current="page"':''} aria-label="${saved}">${icon('bookmark',19)}<span>${saved}</span><b hidden id="count"></b></a>
@@ -78,7 +86,7 @@ for (const lang of [0,1]) {
 <div role="status" class="toast" hidden></div></body></html>`)
  paths.push(full)
  }
- function bib(keys){return `<ol class="refs">${keys.map(k=>`<li id="source-${k}"><a href="${sources[k][2]}" target="_blank" rel="noopener"><b>${sources[k][0]}</b> · ${sources[k][1]}</a></li>`).join('')}</ol>`}
+ function bib(keys,linked=false){return `<ol class="refs">${keys.map(k=>`<li id="source-${k}"><a href="${sources[k][2]}" target="_blank" rel="noopener"><b>${sources[k][0]}</b> · ${sources[k][1]}</a>${linked?` <a class="backRef" href="#cite-${k}" aria-label="${t('Back to first citation','返回首处引用')} ${keys.indexOf(k)+1}">↩</a>`:''}</li>`).join('')}</ol>`}
  const markBtn=(a)=>`<button type="button" class="save" aria-pressed="false" data-save="${a.slug}" aria-label="${t('Save','收藏')} ${txt(a.title)}" title="${t('Save article','收藏文章')}">${icon('bookmark',18)}</button>`
  const tag=(a)=>`<div class="meta"><span class="topic t${a.subject}">${icon(a.subject===1?'heat':'thermo',16)}${topics[a.subject]}</span><span class="dot"></span>${kinds[a.kind]}</div>`
  const cards=(items)=>items.map((a,i)=>`<article class="card" data-id="${a.slug}" data-topic="${a.subject}" data-terms="${esc(a.tags+' '+a.title.join(' ')+' '+a.body.flatMap(b=>b.split('\n').filter(l=>l.startsWith('? '))).join(' '))}">
@@ -111,15 +119,18 @@ for (const lang of [0,1]) {
  const crumbs=last=>`<div class="crumb"><a href="${url()}">${nav['']}</a><span>/</span>${last}</div>`
  const inner=(path,title,intro)=>`<div class="wrap content">${crumbs(nav[path])}<h1>${title}</h1><p class="lead">${intro}</p>`
  const table=(cells)=>`<div class="tableWrap"><table><thead><tr>${cells[0].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${cells.slice(1).map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
- const {names:toolNames,ids:toolIds,render:tool}=toolbox(t,url)
+ const {names:toolNames,ids:toolIds,render:tool,tools}=toolbox(t,url)
  // Article text uses numbered citations, {article-slug|label}, named sections,
  // diagrams and questions. Everything remains readable with JavaScript disabled.
  function markup(a){
+  const seen=new Set()
   const inline=s=>esc(s)
    .replace(/\{([a-z0-9-]+)\|([^}]+)\}/g,(_,slug,label)=>`<a class="storyLink" href="${url('articles/'+slug)}">${label}</a>`)
    .replace(/\[(\d+)\]/g,(_,k)=>{
      if(!a.refs[k-1]) throw new Error('Invalid source in '+a.slug)
-     return `<sup><a href="#source-${a.refs[k-1]}">[${k}]</a></sup>`
+     const anchor=seen.has(k)?'':` id="cite-${a.refs[k-1]}"`
+     seen.add(k)
+     return `<sup><a href="#source-${a.refs[k-1]}"${anchor}>[${k}]</a></sup>`
    })
   let parts=[], tab=[], q=0
   for(const line of [...txt(a.body).split('\n'),'']){
@@ -157,11 +168,11 @@ for (const lang of [0,1]) {
   const sections=txt(a.body).split('\n').filter(s=>s.startsWith('# ')&&s.includes('|')).map(s=>s.slice(2).split('|'))
   const index=sections.length?`<nav class="storyNav" aria-label="${t('On this page','本页目录')}">${sections.map(([id,label])=>`<a href="#${id}">${id==='faq'?t('FAQ','常见问题'):esc(label)}</a>`).join('')}</nav>`:''
   page('articles/'+a.slug,headline,txt(a.intro),`<article class="wrap story">
-  ${crumbs(`<a href="${url()}?topic=${a.subject}#library">${topics[a.subject]}</a>`)}
+  ${crumbs(`<a href="${url('topics')}">${nav.topics}</a><span>/</span><a href="${url(hubPath(a.subject))}">${topics[a.subject]}</a>`)}
   <div class="articleHead">${tag(a)}<h1>${headline}</h1><div class="byline"><div><a href="${url('about')}">ThermalIndex</a> · ${t('Updated Dec 16, 2026','更新于 2026 年 12 月 16 日')}</div>
   <div class="actions">${markBtn(a)}<button id="copy">${icon('copy',17)}${t('Copy citation','复制引文')}</button></div></div></div>
   <p class="answer">${txt(a.intro)}</p>${a.visual?'':`<img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="${a.alt?esc(txt(a.alt)):''}" width="762" height="506">`}${index}
-  ${markup(a)}<a class="resourceLink" href="${url(a.tool)}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs)}</article>
+  ${markup(a)}<a class="resourceLink" href="${url(a.tool.replace('calculators#','calculators/'))}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs,true)}</article>
   <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(relatedTo(a))}</div></aside>`,a)
  }
  const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J and T thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')
@@ -172,10 +183,11 @@ for (const lang of [0,1]) {
  <p>${t('A dash marks a value outside the reference function. Check the operating limits of the assembled sensor separately.','横线表示超出参考函数范围。成品传感器的工作温度范围需要单独核对。')}</p>
  ${table([[t('Temp.','温度')+' °C','K (mV)','J (mV)','T (mV)'],...temps.map(v=>[v,...['K','J','T'].map(k=>Number.isNaN(emf(k,v))?'—':emf(k,v).toFixed(3))])])}
  <h2>${refHeader}</h2>${bib(['M','N'])}<a href="${url('articles/type-k-j-t-thermocouples')}" class="resourceLink">${icon('thermo')}${txt(articles[0].title)}</a></div>`)
+ const {toolIndex,toolList}=directories({hubs,tools,tool,articles,txt,t,icon,esc,origin,page,url,image,crumbs,nav,bib})
  const calTitle=t('Engineering calculators','工程计算器'), calDesc=t('Change any input to recalculate. Each tool includes the assumptions behind its result.','修改数值即可重新计算。每项工具均列出计算所依据的假设。')
- page('calculators',calTitle,calDesc,inner('calculators',calTitle,calDesc)+`<div class="jump">${toolIds.map(id=>`<a href="#${id}">${toolNames['calculators#'+id]}</a>`).join('')}</div>
+ page('calculators',calTitle,calDesc,inner('calculators',calTitle,calDesc)+`<div class="jump">${toolIndex}</div>
  ${toolIds.map(id=>tool(id)).join('')}
- <h2>${refHeader}</h2>${bib(['RT','M','E','Q','FIT','CR','EU'])}</div>`)
+ <h2>${refHeader}</h2>${bib(['RT','M','E','Q','FIT','CR','EU','N80','N60','A1','FW','NTM','TT','W1','omtech'])}</div>`,null,{mainEntity:toolList})
  const about=t('About ThermalIndex','关于 ThermalIndex'),desc=t('ThermalIndex is a bilingual engineering library for people selecting temperature sensors and electric tubular heaters.','ThermalIndex 是一个中英双语工程知识库，为温度传感器及管状电加热元件的选型与使用提供参考。')
  page('about',about,desc,inner('about',about,desc)+`<h2 id="sources">${t('Sources & methodology','参考资料与编写方法')}</h2>
  <p>${t('Reference voltages are calculated from the equations in NIST Monograph 175. Sensor explanations draw on instrumentation literature. Heater calculations use published manufacturer equations with the units and active dimensions shown. Worked examples use illustrative inputs.','分度表电压由 NIST 第 175 号专著的参考方程计算得到。测量原理参考仪表技术资料。加热器算例采用厂商公布的公式，注明单位和有效尺寸，输入参数用于演示。')}</p>

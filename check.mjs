@@ -1,3 +1,5 @@
+import {topicsFor} from './topics.mjs'
+import {toolbox} from './toolbox.mjs'
 import {ntcOhms} from './assets/process.mjs'
 import {resistance,temperature} from './assets/platinum.mjs'
 import assert from 'node:assert/strict'
@@ -11,8 +13,10 @@ const read = p => fs.readFileSync('dist/' + p,'utf8')
 const sitemap = read('sitemap.xml')
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 const expected = new Set()
+const topicPaths=topicsFor(a=>a).map(h=>'topics/'+h.slug+'/')
+const calcPaths=toolbox(a=>a,a=>a).ids.map(id=>'calculators/'+id+'/')
 for (const prefix of ['/', '/zh/']) {
-  for (const path of ['', 'reference-tables/', 'calculators/', 'about/', ...articles.map(a=>'articles/'+a.slug+'/')]) {
+  for (const path of ['', 'topics/', ...topicPaths, ...calcPaths, 'reference-tables/', 'calculators/', 'about/', ...articles.map(a=>'articles/'+a.slug+'/')]) {
     expected.add(origin + prefix + path)
   }
 }
@@ -23,6 +27,42 @@ for (const url of [...expected, origin+'/saved/', origin+'/zh/saved/']) {
   const page = read(new URL(url).pathname.slice(1)+'index.html')
   const data = JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])
   assert.equal(data.url,url)
+  const trail=page.match(/<script id="trail" type="application\/ld\+json">(.+?)<\/script>/s)
+  if(!url.endsWith('/saved/') && ![origin+'/',origin+'/zh/'].includes(url)){
+    assert.ok(trail,url)
+    const crumbs=JSON.parse(trail[1]).itemListElement
+    assert.equal(crumbs.at(-1).item,url)
+    for(const [i,c] of crumbs.entries()){
+      assert.ok(c.name && expected.has(c.item),url)
+      assert.equal(c.position,i+1)
+    }
+  }
+  const alt=page.match(/hreflang="zh-Hans" href="([^"]+)"/)[1]
+  assert.equal(alt,origin+'/zh/'+new URL(url).pathname.replace(/^\/(zh\/)?/,''))
+  for(const item of data.mainEntity?.itemListElement||[]){
+    assert.ok(expected.has(item.url)&&page.includes('href="'+new URL(item.url).pathname+'"'),item.url)
+  }
+  if(data['@type']==='Article'){
+    assert.ok(data.about.name&&data.author.url&&data.publisher.url&&data.abstract)
+    for(const source of data.citation)assert.ok(source.name&&source.publisher.name&&page.includes('href="'+source.url+'"'),url)
+  }
+  if(/\/calculators\/.+\/$/.test(url)){
+    const id=url.split('/').at(-2)
+    assert.equal(data['@type'],'WebApplication')
+    const cases=[...page.matchAll(/data-example="([^"]+)"/g)]
+    assert.equal(cases.length,2)
+    const en=data.inLanguage==='en'
+    const counterpart=read((en?'':'zh/')+'calculators/index.html')
+    const result=html=>html.split('<section class="tool" id="'+id+'"')[1].split('<output')[1].split('</output>')[0]
+    assert.equal(result(page),result(counterpart))
+    const cards=page.split('class="comparison">')[1].split('</div></div>')[0]
+    for(const [,raw] of cases){
+      const v=JSON.parse(raw.replaceAll('&quot;','"').replaceAll('&amp;','&'))
+      const out=calculate(id,v,(a,b)=>en?a:b)
+      assert.ok(!out.error&&cards.includes('<strong>'+out.value+'</strong><small>'+out.detail+'</small>'),url)
+    }
+  }
+
   assert.ok(page.includes('<link rel="canonical" href="'+url+'">'),url)
   assert.ok(page.includes('hreflang="zh-Hans"') && page.includes('hreflang="en"'),url)
   const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])

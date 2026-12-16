@@ -30,6 +30,12 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 
 使用 Node.js 22，在仓库根目录执行 `npm run build`。构建会重新创建 `dist/` 并检查站点地图、内部链接、双语页面、引用和计算器的基准值。在 `library.mjs` 中维护文章与资料来源，在 `sensors.mjs` 中维护新增传感器文章，修改 `build.mjs` 中的页面模板。样式、客户端脚本、参考函数、字体与图片均在 `assets/`。可用环境变量 `SITE_ORIGIN` 覆盖默认 HTTPS 正式网址。
 
+### 专题与计算器
+
+在 `topics.mjs` 中按任务分组，每篇文章和每个独立工具都需要归入对应专题。保持专题顺序和已有路径稳定。`directories.mjs` 生成英文的 `/topics/`、`/topics/<slug>/`、`/calculators/<id>/` 和对应的 `/zh/` 页面。原有的 `/calculators/#<id>` 链接仍可在总览中定位工具。
+
+在 `examples.mjs` 中维护公式、对比参数和双语说明。每对算例共用工具默认参数，仅改变一个输入。提交前执行 `npm test` 检查双语链接、结构化数据和计算结果。
+
 ### 双语文章
 
 在 `library.mjs` 中新增条目时，保留已有文章的顺序和 `slug`，以免影响工具页的关联链接或读者收藏。首页首批文章的展示顺序可在 `build.mjs` 的 `featured` 中单独指定。

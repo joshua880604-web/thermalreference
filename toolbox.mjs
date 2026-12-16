@@ -77,12 +77,13 @@ export function toolbox(t,url){
   const defaults=Object.fromEntries(fields.map(([k,,x])=>[k,x]))
   const {value,detail,error}=calculate(id,defaults,t)
   if(error)throw new Error(id+' '+error)
-  const link=inline?url('calculators#'+id):slug?url('articles/'+slug):null
-  return `<section class="tool" id="${id}" aria-label="${name}"><div class="toolHead"><h2>${name}</h2><button type="button" class="resetTool" hidden>${t('Reset','重置')}</button></div>
+  const link=inline==='detail'||!slug?null:url('calculators/'+id)
+  return `<section class="tool" id="${id}" aria-label="${name}"><div class="toolHead"><h2>${inline==='detail'?t('Inputs and result','输入与结果'):name}</h2><button type="button" class="resetTool" hidden>${t('Reset','重置')}</button></div>
   ${help?'<p>'+help+'</p>':''}<div class="fields">${fields.map(field).join('')}</div>
   <output aria-live="polite" aria-atomic="true"><strong>${value}</strong><span>${detail}</span></output>
   <noscript>${t('Example values shown. Enable JavaScript to recalculate.','当前为默认算例，开启 JavaScript 可重新计算。')}</noscript>
-  ${link?`<a class="textlink" href="${link}">${inline?t('All calculators','全部计算器'):t('Formula & worked example','公式和算例')}</a>`:''}</section>`
+  ${link?`<a class="textlink" href="${link}">${t('Compare examples and see the formula','比较算例与查看公式')}</a>`:''}
+  ${!inline&&slug?`<a class="textlink" href="${url('articles/'+slug)}">${t('Read the guide','阅读指南')}</a>`:''}</section>`
  }
- return {names,ids,render}
+ return {names,ids,render,tools}
 }

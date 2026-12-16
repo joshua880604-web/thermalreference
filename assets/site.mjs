@@ -79,7 +79,7 @@ if(one('#q')){
   all('[data-id]').forEach(card=>{card.hidden=!match(card.textContent+' '+card.dataset.terms,card.dataset.topic);if(!card.hidden)n++})
   tools.replaceChildren()
   if(str)for(let [slug,label,terms,topic] of resources){
-   if(match(label+' '+terms,topic)){let a=document.createElement('a');a.href=base+slug.replace(/^[^#]+/,v=>v+'/');a.textContent=label;tools.append(a);n++}
+   if(match(label+' '+terms,topic)){let a=document.createElement('a');a.href=base+slug.replace('calculators#','calculators/')+'/';a.textContent=label;tools.append(a);n++}
   }
   tools.hidden=!tools.children.length
   results.hidden=!str
@@ -112,7 +112,7 @@ if(one('#q')){
 }
 if(one('#copy'))one('#copy').onclick=async()=>{
  const meta=JSON.parse(one('script[type="application/ld+json"]').textContent)
- const citation=`ThermalIndex (${meta.dateModified}). ${meta.headline} ${meta.url}`
+ const citation=`${meta.author.name} (${meta.dateModified}). ${meta.headline}. ${meta.url}`
  try{await navigator.clipboard.writeText(citation);toast(t('Citation copied','引文已复制'))}
  catch{window.prompt(t('Copy citation','复制引文'),citation)}
 }
@@ -121,11 +121,31 @@ for(const box of all('.tool')){
  function compute(){
   const values=Object.fromEntries(fields.map(el=>[el.dataset.field,el.tagName==='SELECT'?el.value:el.valueAsNumber]))
   const {value,detail,error}=calculate(box.id,values,t)
+  if(copy)copy.disabled=!!error
   out.classList.toggle('invalid',!!error)
   if(error){out.textContent=error;return}
   const main=document.createElement('strong'),note=document.createElement('span')
   main.textContent=value;note.textContent=detail
   out.replaceChildren(main,note)
+ }
+ const copy=one('[data-copy-result]',box)
+ if(copy){
+  copy.hidden=false
+  copy.onclick=async()=>{
+   if(out.classList.contains('invalid'))return
+   const pairs=fields.map(el=>el.closest('label').firstChild.textContent+' = '+el.value+' '+(el.nextElementSibling?.textContent||''))
+   const note=[one('h1').textContent,...pairs,out.innerText,one('link[rel=canonical]').href].join('\n')
+   try{await navigator.clipboard.writeText(note);toast(t('Calculation copied','已复制计算记录'))}
+   catch{window.prompt(t('Copy calculation','复制计算记录'),note)}
+  }
+ }
+ for(const btn of all('[data-example]',box)){
+  btn.hidden=false
+  btn.onclick=()=>{
+   const values=JSON.parse(btn.dataset.example)
+   for(const el of fields)el.value=values[el.dataset.field]
+   compute()
+  }
  }
  reset.hidden=false
  reset.onclick=()=>{

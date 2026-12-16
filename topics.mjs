@@ -1,0 +1,63 @@
+// The article subject index is also used by saved searches. Keep the order stable.
+export function topicsFor(t){
+ return [
+  {
+   slug:'thermocouples',name:t('Thermocouples','热电偶'),cover:'type-k-j-t-thermocouples',
+   title:t('Thermocouple types, wiring and calibration','热电偶选型、接线与校准'),
+   intro:t('Choose a sensor type, identify the signal at the terminals and check the temperature reported by the instrument.','从分度号和接线开始，区分端子毫伏信号与仪表显示的温度，再核对校准结果。'),
+   example:t('Why does a Type K probe read 3.096 mV in a 100 °C bath?','K 型热电偶放入 100 °C 的恒温槽，为什么只有 3.096 mV？'),
+   answer:t('At 25 °C the reference junction contributes about 1.000 mV. Subtract that value from the 4.096 mV table entry to predict the raw signal. Add it back only if the instrument has not compensated the reading.','参考端为 25 °C 时，对应热电势约为 1.000 mV。用分度表的 4.096 mV 减去此值，就得到端子电压。仅在仪表没有补偿时才加回参考端热电势。'),
+   source:'cold-junction-compensation',tools:['thermocouple-output','cold-junction','temperature-error'],
+   groups:[
+    [t('Choose the sensor','选择传感器'),'type-k-j-t-thermocouples type-k-thermocouple type-j-thermocouple thermocouple-vs-rtd thermocouple-junction-types'],
+    [t('Follow the signal path','核对信号通路'),'thermocouple-wire-color-code type-k-thermocouple-wire thermocouple-extension-wire thermocouple-connectors'],
+    [t('Interpret a measurement','读数与校准'),'thermocouple-millivolts cold-junction-compensation how-to-test-a-thermocouple thermocouple-calibration']]
+  },{
+   slug:'electric-heaters',name:t('Electric Heaters','电加热器'),cover:'immersion-heater-sizing',
+   title:t('Electric heater sizing and selection','电加热器功率计算与选型'),
+   intro:t('Estimate the energy required by the process, check the available voltage and compare the heat transfer area of different elements.','从工艺热量需求出发，核对供电电压，再比较不同元件的有效传热面积。'),
+   example:t('Can two 3 kW heaters run at different sheath temperatures?','两支 3 kW 加热管的护套温度会不同吗？'),
+   answer:t('Yes. A 50 in² active area carries 60 W/in². With 100 in² the load falls to 30 W/in². Compare circulation, deposits and fluid properties before choosing between the two.','会。有效面积为 50 in² 时面负荷为 60 W/in²，面积增至 100 in² 后降至 30 W/in²。选型时还要比较循环、沉积和流体性质。'),
+   source:'low-watt-density-heating-element',tools:['heat-up','watt-density','active-area','cartridge-density','dc-drop','wire-resistance','element-resistance','cold-range','air-duty'],
+   groups:[
+    [t('Wire and electrical checks','电阻丝与电气核对'),'heating-element nichrome-wire nichrome-wire-resistance kanthal-wire heating-element-resistance how-to-test-a-heating-element'],
+    [t('Tubes and forced air','管状元件与强制送风'),'tubular-heater tubular-heater-cold-ends tubular-heater-watt-density finned-tubular-heater'],
+    [t('Tanks and liquids','液槽与浸入加热'),'immersion-heater immersion-heater-sizing oil-immersion-heater heater-sheath-materials low-watt-density-heating-element'],
+    [t('Cartridge heaters','单头加热管'),'cartridge-heater cartridge-heater-mounting cartridge-heater-watt-density dc-cartridge-heater cartridge-heater-with-controller']]
+  },{
+   slug:'platinum-rtds',name:t('Platinum RTDs','铂电阻'),cover:'rtd-wiring',
+   title:t('Pt100 and Pt1000 resistance sensors','Pt100 与 Pt1000 铂电阻'),
+   intro:t('Read a platinum resistance table, compare wiring options and estimate the errors introduced by leads or excitation current.','查铂电阻分度表，比较接线方式，估算引线与激励电流引入的测量误差。'),
+   example:t('Why does a two-wire Pt100 read above zero in an ice bath?','两线制 Pt100 在冰水浴中为什么会显示正温？'),
+   answer:t('A nominal 100 Ω element with 0.5 Ω in each lead presents 101 Ω to the meter. Without compensation the indicated temperature is about 2.56 °C. Check the leads before adjusting the instrument.','标称 100 Ω 的元件加上两根各 0.5 Ω 的引线，仪表看到的是 101 Ω。未补偿时显示约 2.56 °C。调整仪表前先核对引线。'),
+   source:'rtd-wiring',tools:['rtd-converter','lead-error','rtd-heating'],
+   groups:[
+    [t('Identify the element','识别元件'),'pt100-temperature-sensor pt100-vs-pt1000 pt100-resistance-chart'],
+    [t('Check the measurement','核对测量结果'),'rtd-wiring pt100-accuracy rtd-self-heating how-to-test-a-pt100']]
+  },{
+   slug:'thermistors',name:t('Thermistors','热敏电阻'),cover:'10k-thermistor-chart',
+   title:t('NTC and PTC thermistors','NTC 与 PTC 热敏电阻'),
+   intro:t('Identify the resistance curve before interpreting a multimeter reading or converting an ADC voltage to temperature.','先确认阻温曲线，再判断万用表读数或将 ADC 电压换算为温度。'),
+   example:t('Do two 10 kΩ sensors agree at 0 °C?','两颗 10 kΩ 传感器在 0 °C 时阻值相同吗？'),
+   answer:t('Both can be 10 kΩ at 25 °C. At 0 °C the constant B models for 3950 K and 3977 K give about 33.62 and 33.90 kΩ. Use the exact part’s resistance table for acceptance tests.','两者在 25 °C 时都可以是 10 kΩ。按 B 值 3950 K 和 3977 K 估算，0 °C 时分别约为 33.62 和 33.90 kΩ。验收时请用具体型号的厂家阻温表。'),
+   source:'10k-thermistor-chart',tools:['ntc-beta','ntc-divider'],
+   groups:[[t('Understand the curve','认识阻温曲线'),'thermistor 10k-thermistor-chart'],[t('Measure the signal','测量信号'),'thermistor-voltage-divider how-to-test-a-thermistor']]
+  },{
+   slug:'thermowells',name:t('Thermowells','保护套管'),cover:'thermowell',
+   title:t('Thermowell dimensions and probe fit','保护套管尺寸与探头配合'),
+   intro:t('Check the probe against the bore drawing, then collect process data for the mechanical review.','先对照内孔图核对探头尺寸，再整理机械校核需要的工况数据。'),
+   example:t('Does a ¼ in probe have 0.010 in clearance on each side of a 0.260 in bore?','¼ 英寸探头装入 0.260 英寸内孔，单侧间隙是 0.010 英寸吗？'),
+   answer:t('The difference in diameters is 0.010 in. A centered probe leaves 0.005 in per side. Check tolerance extremes separately. A positive gap alone cannot establish pressure or vibration suitability.','0.010 英寸是直径差。探头居中时，单侧间隙为 0.005 英寸。需要另行核对极限公差，间隙为正也无法证明满足压力和振动要求。'),
+   source:'thermowell-dimensions',tools:['well-fit'],
+   groups:[[t('From drawing to design review','从图纸到设计校核'),'thermowell thermowell-dimensions thermowell-wake-frequency']]
+  },{
+   slug:'pid-control',name:t('PID control','PID 温控'),cover:'pid-temperature-controller',
+   title:t('PID temperature control and tuning','PID 温度控制与整定'),
+   intro:t('Read the controller display, compare switching modes and check a response curve against the process limits.','理解温控器显示值，比较输出模式，再对照工艺限制判断响应曲线。'),
+   example:t('What does 35% output mean over a ten-second period?','十秒周期内，35% 输出意味着什么？'),
+   answer:t('An ideal time-proportional channel is on for 3.5 seconds and off for 6.5 seconds. For an analog output, read the configured signal range instead. Neither number alone gives the load temperature.','理想时间比例输出会接通 3.5 秒、断开 6.5 秒。模拟量输出应查设定的信号范围。仅凭输出百分比无法判断负载温度。'),
+   source:'pid-vs-on-off',tools:['output-cycle'],
+   groups:[[t('From setpoint to response','从设定值到响应曲线'),'pid-temperature-controller pid-vs-on-off pid-autotune']]
+  }
+ ]
+}
