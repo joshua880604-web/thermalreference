@@ -38,4 +38,6 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 - 以 `? 问题` 添加小标题，答案写在下一行。以 `@ range|图注` 插入 `diagrams.mjs` 定义的双语示意图。
 - 在段落和图注里用 `[1]` 引用本篇 `refs` 数组里的第一个来源，用 `{type-k-thermocouple|K 型热电偶}` 链接到当前语言的另一篇文章。
 
+- 在正文单独一行写 `! heat-up` 可嵌入对应计算器。工具定义、默认值与语言文字在 `toolbox.mjs`，计算逻辑在 `assets/engineering.mjs`。静态示例和交互结果采用同一算法。
+
 Inter 字体许可见 [inter-license.txt](assets/inter-license.txt)。

@@ -1,4 +1,4 @@
-import {emf,ranges,density,heat} from './math.mjs'
+import {calculate} from './engineering.mjs'
 const one=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>[...el.querySelectorAll(s)]
 const zh=document.documentElement.lang.startsWith('zh'), t=(a,b)=>zh?b:a
 const base=t('/','/zh/')
@@ -52,7 +52,11 @@ if(one('#q')){
   ['reference-tables',t('Thermocouple reference tables','热电偶分度表'),'thermocouples type k type j type t temperature to voltage conversion millivolts NIST its-90 emf K 型 J 型 T 型 热电偶 分度表 毫伏 电压','0'],
   ['calculators#watt-density',t('Watt density calculator','表面功率密度计算器'),'heater power loading tube tubular area calculator formula 加热管 热负荷 表面功率密度 计算器 公式','1'],
   ['calculators#cold-junction',t('Cold junction calculator','冷端补偿计算器'),'thermocouples compensation cjc calculator voltage formula 热电偶 冷端补偿 温度 公式 计算器','0'],
-  ['calculators#heat-up',t('Liquid heat-up calculator','液体升温功率计算器'),'tubular heaters power liquid calculation tank formula sizing 加热管 功率 加热时间 计算器 公式 水箱','1']
+  ['calculators#heat-up',t('Immersion heater sizing calculator','浸入式加热器功率计算器'),'tubular heaters power liquid heat up calculation tank formula sizing water immersion heater calculator 加热管 液体升温功率计算器 浸入式加热器 加热时间 水箱','1'],
+  ['calculators#element-resistance',t('Heating element resistance calculator','加热管电阻计算器'),'heating element resistance calculator ohm volts power current heater 发热管电阻 电流 欧姆','1'],
+  ['calculators#cartridge-density',t('Cartridge heater watt density calculator','单头加热棒表面功率密度计算器'),'cartridge heater watt density active area formula cold ends 单头加热管 加热棒功率密度 冷段','1'],
+  ['calculators#temperature-error',t('Temperature error calculator','温度示值误差计算器'),'thermocouple calibration error correction calculator 热电偶校准 修正值 示值误差','0'],
+  ['calculators#thermocouple-output',t('Thermocouple voltage calculator','热电偶输出电压计算器'),'how to test a thermocouple voltage output millivolt type k type j type t multimeter 热电偶测试 毫伏 测量 输出电压','0']
  ]
  const norm=s=>s.toLowerCase().normalize('NFKC').replace(/(type|型)\s*[-–]?\s*/g,'$1 ').replace(/[\s,?？、\-:]/g,' ').trim()
  function render(){
@@ -101,32 +105,22 @@ if(one('#copy'))one('#copy').onclick=async()=>{
  catch{window.prompt(t('Copy citation','复制引文'),citation)}
 }
 for(const box of all('.tool')){
- const out=one('output',box)
+ const out=one('output',box), fields=all('[data-field]',box), reset=one('.resetTool',box)
  function compute(){
-  let values={},valid=true
-  for(const el of all('[data-field]',box)){
-   const k=el.dataset.field
-   values[k]=k==='type'?el.value:el.valueAsNumber
-   if(!el.validity.valid|| (el.min==='0'&&values[k]<=0))valid=false
-  }
-  const {type,temp,d,l,w,mv,ref,mass,cp,rise,min}=values
-  let line='',error=''
-  if(!valid)error=type?t('Enter a valid voltage or temperature in the supported range.','请输入有效范围内的电压或温度。'):t('Each input must be a number greater than zero.','各项输入必须为大于零的数值。')
-  else if(type){
-   const [low,high]=ranges[type]
-   let v=emf(type,ref??temp)
-   if(!Number.isFinite(v)) error=t(`Type ${type} requires ${low} to ${high} °C.`,`${type} 型温度范围为 ${low} 至 ${high} °C。`)
-   else if(temp!=null)line=`${v.toFixed(3)} mV · ${t('Reference junction','参考端')} 0 °C`
-   else {
-    let goal=v+mv,lo=low,hi=high
-    if(goal<emf(type,lo)||goal>emf(type,hi))error=t('Compensated voltage is outside the reference range.','补偿后的电压超出分度范围。')
-    else{for(let i=0;i<55;i++){const mid=(lo+hi)/2;if(emf(type,mid)<goal)lo=mid;else hi=mid}
-    line=`${((lo+hi)/2).toFixed(2)} °C · ${t('Compensated','补偿后')} ${goal.toFixed(3)} mV`}
-   }
-  }else if(w){const v=density(w,d,l);line=`${v.toFixed(2)} W/cm² · ${(v*6.4516).toFixed(2)} W/in²`}
-  else line=`${heat(mass,cp,rise,min).toFixed(3)} kW · ${(mass*cp*rise).toFixed(1)} kJ`
-  if(/Infinity|NaN/.test(line))error=t('Input outside calculation limits.','输入超出计算范围。')
-  out.classList.toggle('invalid',!!error);out.textContent=error||line
+  const values=Object.fromEntries(fields.map(el=>[el.dataset.field,el.tagName==='SELECT'?el.value:el.valueAsNumber]))
+  const {value,detail,error}=calculate(box.id,values,t)
+  out.classList.toggle('invalid',!!error)
+  if(error){out.textContent=error;return}
+  const main=document.createElement('strong'),note=document.createElement('span')
+  main.textContent=value;note.textContent=detail
+  out.replaceChildren(main,note)
  }
- box.addEventListener('input',compute);box.addEventListener('change',compute);compute()
+ reset.hidden=false
+ reset.onclick=()=>{
+  for(const el of fields)if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=el.defaultValue
+  compute()
+ }
+ box.addEventListener('input',compute)
+ box.addEventListener('change',compute)
+ compute()
 }

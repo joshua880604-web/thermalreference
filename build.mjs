@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import {articles,sources} from './library.mjs'
 import {figure} from './diagrams.mjs'
+import {toolbox} from './toolbox.mjs'
 import {emf} from './assets/math.mjs'
 const origin = new URL(process.env.SITE_ORIGIN || 'https://thermalreference.com').origin
 if (!origin.startsWith('https://')) throw new Error('SITE_ORIGIN must use HTTPS')
@@ -27,7 +28,7 @@ const mark=`<svg width="38" height="40" xmlns="http://www.w3.org/2000/svg" viewB
 fs.writeFileSync('dist/assets/logo.svg',mark)
 const save=(file,data)=>{fs.mkdirSync('dist/'+file.substring(0,file.lastIndexOf('/')),{recursive:true});fs.writeFileSync('dist/'+file,data)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const featured=['thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
+const featured=['thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
 const ranked=slug=>featured.includes(slug)?featured.indexOf(slug):featured.length
 const libraryOrder=[...articles].sort((a,b)=>ranked(a.slug)-ranked(b.slug))
 // Prefer guides that cross-reference one another, then fill the row from the same topic.
@@ -99,7 +100,7 @@ for (const lang of [0,1]) {
  const crumbs=last=>`<div class="crumb"><a href="${url()}">${nav['']}</a><span>/</span>${last}</div>`
  const inner=(path,title,intro)=>`<div class="wrap content">${crumbs(nav[path])}<h1>${title}</h1><p class="lead">${intro}</p>`
  const table=(cells)=>`<div class="tableWrap"><table><thead><tr>${cells[0].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${cells.slice(1).map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
- const toolNames={'reference-tables':t('Thermocouple reference tables','热电偶分度表'),'calculators#watt-density':t('Watt density calculator','表面功率密度计算器'),'calculators#heat-up':t('Liquid heat-up calculator','液体升温功率计算器'),'calculators#cold-junction':t('Cold junction calculator','冷端补偿计算器')}
+ const {names:toolNames,ids:toolIds,render:tool}=toolbox(t,url)
  // Article text uses numbered citations, {article-slug|label}, named sections,
  // diagrams and questions. Everything remains readable with JavaScript disabled.
  function markup(a){
@@ -118,9 +119,11 @@ for (const lang of [0,1]) {
    if(line.startsWith('# ')){
     const [id,label]=text.split('|')
     parts.push(label ? `<h2 id="${id}">${esc(label)}</h2>` : `<h2>${esc(text)}</h2>`)
-   }else if(line.startsWith('@ ')){
-    const [key,caption]=text.split('|')
-    parts.push(figure(key,t,inline(caption)))
+   }else if(line.startsWith('! ')) parts.push(tool(text,true))
+   else if(line.startsWith('@ ')){
+    const divider=text.indexOf('|')
+    if(divider<1)throw new Error('Missing figure caption in '+a.slug)
+    parts.push(figure(text.slice(0,divider),t,inline(text.slice(divider+1))))
    }else if(line.startsWith('? ')) parts.push(`<h3 id="question-${++q}">${esc(text)}</h3>`)
    else if(line.startsWith('= ')) parts.push(`<div class="formula">${esc(text)}</div>`)
    else parts.push('<p>'+inline(line)+'</p>')
@@ -141,24 +144,17 @@ for (const lang of [0,1]) {
   <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(relatedTo(a))}</div></aside>`,a)
  }
  const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J and T thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')
- const field=(label,key,value,unit,min=0)=>`<label>${label}<span class="field"><input type="number" inputmode="decimal" data-field="${key}" step="any" required min="${min}" value="${value}"><span>${unit}</span></span></label>`
- const selectType=`<label>${t('Thermocouple type','分度号')}<span class="field"><select data-field="type"><option>K</option><option>J</option><option>T</option></select>${icon('down',18)}</span></label>`
- const meter=`<output aria-live="polite"></output>`
+
  const temps=[-270,-210,-200,-150,-100,-50,0,25,50,75,100,125,150,175,200,250,300,350,400,450,500,550,600,650,700,750,760,800,850,900,950,1000,1050,1100,1150,1200,1250,1300,1350,1372]
- page('reference-tables',tableTitle,tableDesc,inner('reference-tables',tableTitle,tableDesc)+`<div class="tool" id="lookup"><h2>${t('Temperature to millivolts','温度换算为毫伏')}</h2><div class="fields">${selectType}${field(t('Measuring junction','测量端温度'),'temp',100,'°C',-270)}</div>${meter}</div>
+ page('reference-tables',tableTitle,tableDesc,inner('reference-tables',tableTitle,tableDesc)+`${tool('lookup')}
  <div class="tableHead"><h2>${t('Selected ITS-90 values','ITS-90 分度表节选')}</h2><a class="outline" href="/assets/its90.csv" download>${icon('download',17)}${t('1 °C CSV','1 °C 数据表')}</a></div>
  <p>${t('A dash marks a value outside the reference function. Check the operating limits of the assembled sensor separately.','横线表示超出参考函数范围。成品传感器的工作温度范围需要单独核对。')}</p>
  ${table([[t('Temp.','温度')+' °C','K (mV)','J (mV)','T (mV)'],...temps.map(v=>[v,...['K','J','T'].map(k=>Number.isNaN(emf(k,v))?'—':emf(k,v).toFixed(3))])])}
  <h2>${refHeader}</h2>${bib(['M','N'])}<a href="${url('articles/type-k-j-t-thermocouples')}" class="resourceLink">${icon('thermo')}${txt(articles[0].title)}</a></div>`)
  const calTitle=t('Engineering calculators','工程计算器'), calDesc=t('Change any input to recalculate. Each tool includes the assumptions behind its result.','修改数值即可重新计算。每项工具均列出计算所依据的假设。')
- const tools=[
- ['watt-density',field(t('Element power','单支功率'),'w',1000,'W')+field(t('Sheath diameter','护套外径'),'d',10,'mm')+field(t('Heated length','发热长度'),'l',500,'mm'),t('Use the total active centerline length of one round tube. Exclude cold sections. This is an average surface loading, not an allowable limit.','取一支圆管的有效发热中心线总长，扣除冷段。计算结果为表面平均负荷，允许值需另行确认。'),1],
- ['cold-junction',selectType+field(t('Measured voltage','实测电压'),'mv',3.096,'mV',-100)+field(t('Reference junction','冷端温度'),'ref',25,'°C',-270),t('Use raw differential voltage with both terminals at the same temperature. The calculator adds the reference EMF and inverts the NIST curve numerically.','请输入未经补偿的电压差，两个端子应处于相同温度。计算器加上参考端热电势，再通过数值法反解 NIST 曲线。'),4],
- ['heat-up',field(t('Liquid mass','液体质量'),'mass',20,'kg')+field(t('Specific heat','比热容'),'cp',4.18,'kJ/(kg·K)')+field(t('Temperature rise','温升'),'rise',40,'°C')+field(t('Heat-up time','升温时间'),'min',30,'min'),t('Ideal sensible heat with constant specific heat. Add the tank, evaporation and heat losses separately.','假设比热容恒定，仅计算液体显热。容器、蒸发与散热损失需要另外计入。'),7]
- ]
- page('calculators',calTitle,calDesc,inner('calculators',calTitle,calDesc)+`<div class="jump">${tools.map(([id])=>`<a href="#${id}">${toolNames['calculators#'+id]}</a>`).join('')}</div>
- ${tools.map(([id,fields,help,i])=>`<section class="tool" id="${id}"><h2>${toolNames['calculators#'+id]}</h2><p>${help}</p><div class="fields">${fields}</div>${meter}<a class="textlink" href="${url('articles/'+articles[i].slug)}">${t('Formula & worked example','公式和算例')}</a></section>`).join('')}
- <h2>${refHeader}</h2>${bib(['M','E','Q'])}</div>`)
+ page('calculators',calTitle,calDesc,inner('calculators',calTitle,calDesc)+`<div class="jump">${toolIds.map(id=>`<a href="#${id}">${toolNames['calculators#'+id]}</a>`).join('')}</div>
+ ${toolIds.map(id=>tool(id)).join('')}
+ <h2>${refHeader}</h2>${bib(['M','E','Q','FIT','CR','EU'])}</div>`)
  const about=t('About ThermalIndex','关于 ThermalIndex'),desc=t('ThermalIndex is a bilingual engineering library for people selecting temperature sensors and electric tubular heaters.','ThermalIndex 是一个中英双语工程知识库，为温度传感器及管状电加热元件的选型与使用提供参考。')
  page('about',about,desc,inner('about',about,desc)+`<h2 id="sources">${t('Sources & methodology','参考资料与编写方法')}</h2>
  <p>${t('Reference voltages are calculated from the equations in NIST Monograph 175. Sensor explanations draw on instrumentation literature. Heater calculations use published manufacturer equations with the units and active dimensions shown. Worked examples use illustrative inputs.','分度表电压由 NIST 第 175 号专著的参考方程计算得到。测量原理参考仪表技术资料。加热器算例采用厂商公布的公式，注明单位和有效尺寸，输入参数用于演示。')}</p>

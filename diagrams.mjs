@@ -1,4 +1,4 @@
-// Original, self-contained diagrams. Dimensions are schematic except for the range scale.
+// Original, self-contained illustrations. Physical layouts are schematic.
 const ink='#1b3448', steel='#526c82', light='#d9e4eb', cool='#13648b', hot='#c4481b', pale='#f6f9fb'
 const line=(d,stroke=steel,w=2,extra='')=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`
 const dot=(x,y,r=5,color=ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
@@ -83,7 +83,69 @@ function bore(t){
  label(287,164,'A + B = 0.08 mm',ink,20,'start')]
 }
 
-const diagrams={tips,loop,meter,cable,range,tank,bore}
+// The three quantitative charts use a common, zero-based bar layout.
+function bars(title,rows,unit){
+ const max=Math.max(...rows.map(([,v])=>v))
+ return [68+rows.length*55,label(26,35,title,ink,20,'start')+
+  rows.map(([name,value,formatted,color],i)=>{
+   const y=69+i*55
+   return label(26,y+6,name,ink,18,'start')+rect(135,y-10,214,20,light,5)+
+    rect(135,y-10,214*value/max,20,color,5)+label(493,y+6,formatted+' '+unit,ink,18,'end')
+  }).join('')]
+}
+function compare(t){
+ return bars(t('Output at 100 °C','100 °C 时的输出'),[['K',4.096,'4.096',cool],['J',5.269,'5.269',hot],['T',4.279,'4.279',steel]],'mV')
+}
+function power(t){
+ return bars(t('Power at constant resistance','恒定电阻下的功率'),[208,230,240].map(v=>[v+' V',v*v/19.2,(v*v/19.2).toFixed(1),v===240?hot:cool]),'W')
+}
+function duties(t){
+ return bars(t('Two separate duties','两个独立工况'),[[t('Heat-up','升温'),2.213,'2.213',hot],[t('Holding','维持'),1.6,'1.600',cool]],'kW')
+}
+function colors(t){
+ const pair=(x,name,top,bottom,plus,minus)=>
+  label(x+112,33,name)+
+  rect(x,68,60,72,steel)+
+  [top,bottom].map((color,i)=>{
+   const y=79+i*50
+   return line('M'+(x+54)+' 104 Q'+(x+86)+' '+y+' '+(x+103)+' '+y+'h26',steel,17)+
+    line('M'+(x+54)+' 104 Q'+(x+86)+' '+y+' '+(x+103)+' '+y+'h26',color,14)+
+    label(x+147,y+6,(i?'− ':'+ ')+(i?minus:plus),ink,17,'start')
+  }).join('')
+ return [180,pair(12,'ANSI · K','#ffd627','#d2342c',t('Yellow','黄'),t('Red','红'))+
+ line('M260 16V161',light)+pair(274,'IEC · K','#099469','#fff',t('Green','绿'),t('White','白'))]
+}
+function bath(t){
+ return [250,
+  rect(54,83,412,145,steel,12)+rect(68,99,384,113,light,5)+
+  rect(68,153,384,52,'#b5dbe5',4)+line('M70 153H448',cool,2,dashed)+
+  label(130,31,t('Reference','参考温度计'))+label(390,31,t('Test probe','受试探头'))+
+  [130,390].map((x,i)=>line('M'+x+' 54V182',ink,18)+line('M'+x+' 54V182','#fafcfc',12)+dot(x,178,6,i?hot:cool)).join('')+
+  label(260,184,t('Uniform zone','均匀温区'),cool)]
+}
+function signals(t){
+ const box=(x,type,value,method,c)=>rect(x,22,225,147,'#fff',10)+
+  label(x+112,54,type,c,20)+label(x+112,103,value,ink,29)+label(x+112,141,method,steel,17)
+ return [191,box(23,'Pt100','138.51 Ω',t('Resistance','电阻'),cool)+box(272,t('Type K','K 型'),'4.096 mV',t('Voltage','电压'),hot)]
+}
+function test(t){
+ return [221,label(260,32,t('Type K with terminals at 25 °C','K 型，端子温度 25 °C'))+
+  line('M64 105H455',steel,3)+
+  [[0,'−1.000',cool],[25,'0.000',steel],[100,'+3.096',hot]].map(([temp,voltage,c])=>{
+   const x=64+temp*3.91
+   return dot(x,105,8,c)+label(x,80,temp+' °C')+label(x,148,voltage,c,20)
+  }).join('')+label(260,196,t('Raw voltage (mV)','原始电压 (mV)'),steel,17)]
+}
+function length(t){
+ return [205,
+  line('M14 95H90M14 111H90',steel,4)+rect(60,81,400,44,steel,10)+rect(98,81,336.4,44,hot,1)+
+  label(266,110,'84.1 mm','#fff',21)+
+  line('M79 80V52H56M447 80V52H466',steel,2)+
+  label(56,38,'9.5 mm')+label(458,38,'6.4 mm')+
+  line('M60 138V155M460 138V155M60 148H460')+
+  label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
+}
+const diagrams={tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`

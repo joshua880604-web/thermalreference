@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { articles } from './library.mjs'
+import { calculate } from './assets/engineering.mjs'
 import { density, heat, emf } from './assets/math.mjs'
 
 const origin = new URL(process.env.SITE_ORIGIN || 'https://thermalreference.com').origin
@@ -29,11 +30,20 @@ for (const url of [...expected, origin+'/saved/', origin+'/zh/saved/']) {
   }
   if(url.includes('/articles/')) {
     assert.equal(data['@type'],'Article')
+    assert.doesNotMatch(page,/\{[a-z0-9-]+(?:\||<)/,'Unparsed story link on '+url)
+    for (const [,target] of page.matchAll(/<section class="tool" id="([^"]+)"/g)) {
+      const start='<section class="tool" id="'+target+'"'
+      const standalone=read((data.inLanguage==='en'?'':'zh/')+'calculators/index.html')
+      const example=html=>html.split(start)[1].split('<output')[1].split('</output>')[0]
+      assert.equal(example(page),example(standalone),url)
+    }
     assert.ok(data.citation.length && page.includes('class="answer"'),url)
   }
   for (const [,rel] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-    const p = new URL(rel,url).pathname
-    assert.ok(fs.existsSync('dist'+p+(p.endsWith('/')?'index.html':'')),rel+' on '+url)
+    const {pathname,hash}=new URL(rel,url)
+    const file=pathname.slice(1)+(pathname.endsWith('/')?'index.html':'')
+    assert.ok(fs.existsSync('dist/'+file),rel+' on '+url)
+    if (hash) assert.ok(read(file).includes('id="'+hash.slice(1)+'"'),rel+' on '+url)
   }
 }
 // A language switch preserves the fragment, including a question or figure.
@@ -63,6 +73,22 @@ for (const prefix of ['','zh/']) {
     assert.equal(mv,emf('K',Number(c)).toFixed(3))
   }
 }
+const run=(id,values)=>calculate(id,values,en=>en)
+const cartridge={w:200,d:9.93,l:100,endA:9.5,endB:6.4}
+const tank={mass:20,cp:4.18,rise:40,min:30,metal:5,metalCp:0.5,loss:0.3,hold:1.6}
+assert.equal(run('heat-up',tank).value,'2.213 kW')
+assert.equal(run('heat-up',{...tank,hold:2.8}).value,'2.800 kW')
+assert.ok(run('heat-up',{...tank,min:0}).error)
+assert.equal(run('cartridge-density',cartridge).value,'7.62 W/cm² · 49.18 W/in²')
+assert.ok(run('cartridge-density',{...cartridge,l:15.9}).error)
+assert.equal(run('element-resistance',{volts:240,w:3000,applied:208}).value,'19.200 Ω')
+assert.ok(run('element-resistance',{volts:0,w:3000,applied:208}).error)
+assert.deepEqual(run('temperature-error',{reading:100.8,standard:100.1}),{value:'Error +0.700 °C',detail:'Correction −0.700 °C'})
+assert.equal(run('thermocouple-output',{type:'K',tip:100,ref:25}).value,'3.096 mV')
+assert.equal(run('thermocouple-output',{type:'K',tip:0,ref:25}).value,'-1.000 mV')
+assert.ok(run('thermocouple-output',{type:'T',tip:500,ref:25}).error)
+assert.equal(run('cold-junction',{type:'J',ref:0,mv:emf('K',100)}).value,'78.32 °C')
+assert.equal(run('cold-junction',{type:'K',ref:0,mv:emf('J',100)}).value,'128.54 °C')
 assert.equal(density(200,9.93,84.1).toFixed(2),'7.62')
 assert.equal(heat(50,4.18,40,30).toFixed(2),'4.64')
 assert.equal((emf('K',100)-emf('K',50)+emf('K',25)).toFixed(3),'3.073')
