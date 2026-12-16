@@ -12,7 +12,7 @@ export function evaluate(id,v,t){
  if(Object.values(v).some(x=>typeof x!=='string'&&!Number.isFinite(x)))
   return fail('Fill in all the fields using numbers.','请在每个数值栏中填入数字。')
  if(['wire-resistance','dc-drop','cold-range','air-duty','active-area'].includes(id))return heaterTool(id,v,t)
- if(['ntc-beta','ntc-divider','well-fit','output-cycle'].includes(id))return processTool(id,v,t)
+ if(['thermistor-response','ntc-beta','ntc-divider','well-fit','output-cycle'].includes(id))return processTool(id,v,t)
  if(['rtd-converter','lead-error','rtd-heating'].includes(id))return platinumTool(id,v,t)
  const positive=keys=>keys.every(k=>v[k]>0)
  const posErr=()=>fail('Power, dimensions and voltage must be positive.','功率、尺寸和电压必须大于零。')

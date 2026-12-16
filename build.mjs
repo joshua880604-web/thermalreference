@@ -33,7 +33,7 @@ const mark=`<svg width="38" height="40" xmlns="http://www.w3.org/2000/svg" viewB
 fs.writeFileSync('dist/assets/logo.svg',mark)
 const save=(file,data)=>{fs.mkdirSync('dist/'+file.substring(0,file.lastIndexOf('/')),{recursive:true});fs.writeFileSync('dist/'+file,data)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const featured=['nichrome-wire-resistance','dc-cartridge-heater','oil-immersion-heater','10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
+const featured=['fast-response-thermistor','thermistor-assembly','thermistor-symbol','nichrome-wire-resistance','dc-cartridge-heater','oil-immersion-heater','10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
 const ranked=slug=>featured.includes(slug)?featured.indexOf(slug):featured.length
 const libraryOrder=[...articles].sort((a,b)=>ranked(a.slug)-ranked(b.slug))
 // Prefer guides that cross-reference one another, then fill the row from the same topic.
@@ -187,7 +187,7 @@ for (const lang of [0,1]) {
  const calTitle=t('Engineering calculators','工程计算器'), calDesc=t('Change any input to recalculate. Each tool includes the assumptions behind its result.','修改数值即可重新计算。每项工具均列出计算所依据的假设。')
  page('calculators',calTitle,calDesc,inner('calculators',calTitle,calDesc)+`<div class="jump">${toolIndex}</div>
  ${toolIds.map(id=>tool(id)).join('')}
- <h2>${refHeader}</h2>${bib(['RT','M','E','Q','FIT','CR','EU','N80','N60','A1','FW','NTM','TT','W1','omtech'])}</div>`,null,{mainEntity:toolList})
+ <h2>${refHeader}</h2>${bib(['TDK','RT','M','E','Q','FIT','CR','EU','N80','N60','A1','FW','NTM','TT','W1','omtech'])}</div>`,null,{mainEntity:toolList})
  const about=t('About ThermalIndex','关于 ThermalIndex'),desc=t('ThermalIndex is a bilingual engineering library for people selecting temperature sensors and electric tubular heaters.','ThermalIndex 是一个中英双语工程知识库，为温度传感器及管状电加热元件的选型与使用提供参考。')
  page('about',about,desc,inner('about',about,desc)+`<h2 id="sources">${t('Sources & methodology','参考资料与编写方法')}</h2>
  <p>${t('Reference voltages are calculated from the equations in NIST Monograph 175. Sensor explanations draw on instrumentation literature. Heater calculations use published manufacturer equations with the units and active dimensions shown. Worked examples use illustrative inputs.','分度表电压由 NIST 第 175 号专著的参考方程计算得到。测量原理参考仪表技术资料。加热器算例采用厂商公布的公式，注明单位和有效尺寸，输入参数用于演示。')}</p>

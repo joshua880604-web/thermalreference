@@ -2,6 +2,8 @@
 // Calculate both results with the same model used in the browser.
 export function examples(t){
  return {
+  'thermistor-response':['t = −τ × ln(1 − f)\nT(t) = T₀ + (T₁ − T₀) × (1 − exp(−t/τ))',{fraction:95},
+    t('Use f = 0.90 for 90%. With a 20 to 60 °C step and τ = 2 s, the two degrees from 56 to 58 °C take another 1.39 s. Reverse the two temperatures to model cooling.','90% 对应 f = 0.90。从 20 升至 60 °C，τ 为 2 s 时，从 56 升到 58 °C 还要 1.39 s。互换初末温度可模拟降温。')],
   'wire-resistance':['R = 4ρL / (πd²)',{diameter:1},
     t('The diameter doubles while length stays at 2 m. Cross section grows fourfold, so the same alloy has one quarter of the resistance. Use the strand diameter in millimetres and the resistivity at 20 °C.','长度保持 2 m，丝径加倍，截面积变为四倍。同一合金的电阻降至原来的四分之一。直径用毫米，电阻率取 20 °C 的数值。')],
   'cold-range':[t('Rmin = R₀(1 − lower%/100)\nRmax = R₀(1 + upper%/100)','下限 = R₀ × (1 − 下偏差幅度/100)\n上限 = R₀ × (1 + 上偏差幅度/100)'),{minus:10},

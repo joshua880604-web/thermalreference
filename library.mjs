@@ -1,7 +1,17 @@
 import {sensorArticles} from './sensors.mjs'
 import {processArticles} from './process-guides.mjs'
 import {heaterArticles} from './heater-guides.mjs'
+import {thermistorArticles} from './thermistor-guides.mjs'
 export const sources={
+ CBL:['Thermometrics', 'Cable probe temperature sensor · Assembly and mounting', 'https://amphenol-sensors.com/en/thermometrics/assemblies/2964-cable-probe-temperature-sensor'],
+ TDK:['TDK Electronics', 'NTC thermistors · General technical information, sections 3.2.2 and 3.2.6', 'https://www.tdk-electronics.tdk.com/download/531116/19643b7ea798d7c4670141a88cd993f9/pdf-generaltechnicalinformation.pdf'],
+ CLP:['Thermometrics', 'JS8741 · Pipe clip construction and R25 variants', 'https://amphenol-sensors.com/en/thermometrics/assemblies/3359-js8741-pipe-clip'],
+ GC:['Thermometrics', 'GC11, GC14 and GC16 · Glass-encapsulated NTC chips', 'https://amphenol-sensors.com/en/thermometrics/ntc-thermistors/glass/3311-gc-series'],
+ C100:['Thermometrics', 'Epoxy Type C100 · Thermal and electrical properties', 'https://amphenol-sensors.com/en/thermometrics/ntc-thermistors/epoxy/3329-c100'],
+ PIPE:['Thermometrics', 'JS9218 · Oil-to-oil and on-pipe response times', 'https://amphenol-sensors.com/en/thermometrics/assemblies/js9218-pipe-clip-surface-temperature-sensor'],
+ SMD:['Thermometrics', 'SMD series · Chip sizes and construction', 'https://amphenol-sensors.com/en/thermometrics/ntc-thermistors/smd/951-smd'],
+ MNT:['Murata', 'Key points for NTC thermistor mounting positions', 'https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/mounting-position'],
+ KIC:['KiCad', 'Device symbol library · Thermistor_NTC and Thermistor_PTC variants', 'https://kicad.github.io/symbols/Device.html'],
  A1:['Kanthal','Kanthal® A-1 · FeCrAl wire, electrical and thermal properties','https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/kanthal-a-1/'],
  N80:['Kanthal','Nikrothal® 80 · NiCr wire, resistivity and temperature factors','https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-80/'],
  N60:['Kanthal','Nikrothal® 60 · Resistance wire, physical properties','https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-60/'],
@@ -905,5 +915,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 },
 ...sensorArticles,
 ...processArticles,
-...heaterArticles
+...heaterArticles,
+...thermistorArticles
 ]

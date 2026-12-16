@@ -37,11 +37,14 @@ export function topicsFor(t){
   },{
    slug:'thermistors',name:t('Thermistors','热敏电阻'),cover:'10k-thermistor-chart',
    title:t('NTC and PTC thermistors','NTC 与 PTC 热敏电阻'),
-   intro:t('Identify the resistance curve before interpreting a multimeter reading or converting an ADC voltage to temperature.','先确认阻温曲线，再判断万用表读数或将 ADC 电压换算为温度。'),
+   intro:t('Identify the circuit symbol, match the resistance curve, choose a package and check how fast the mounted probe responds.','从电路符号和阻温曲线入手，选择封装与安装方式，再核对成品探头的响应速度。'),
    example:t('Do two 10 kΩ sensors agree at 0 °C?','两颗 10 kΩ 传感器在 0 °C 时阻值相同吗？'),
    answer:t('Both can be 10 kΩ at 25 °C. At 0 °C the constant B models for 3950 K and 3977 K give about 33.62 and 33.90 kΩ. Use the exact part’s resistance table for acceptance tests.','两者在 25 °C 时都可以是 10 kΩ。按 B 值 3950 K 和 3977 K 估算，0 °C 时分别约为 33.62 和 33.90 kΩ。验收时请用具体型号的厂家阻温表。'),
-   source:'10k-thermistor-chart',tools:['ntc-beta','ntc-divider'],
-   groups:[[t('Understand the curve','认识阻温曲线'),'thermistor 10k-thermistor-chart'],[t('Measure the signal','测量信号'),'thermistor-voltage-divider how-to-test-a-thermistor']]
+   source:'10k-thermistor-chart',tools:['ntc-beta','ntc-divider','thermistor-response'],
+   groups:[
+    [t('Read the circuit and curve','识别电路与阻温曲线'),'thermistor thermistor-symbol 10k-thermistor-chart thermistor-voltage-divider'],
+    [t('Choose a package and mounting','选择封装与安装方式'),'thermistor-assembly glass-encapsulated-thermistor surface-mount-thermistor pipe-sensor-thermistor'],
+    [t('Check accuracy and response','核对读数与响应速度'),'how-to-test-a-thermistor fast-response-thermistor']]
   },{
    slug:'thermowells',name:t('Thermowells','保护套管'),cover:'thermowell',
    title:t('Thermowell dimensions and probe fit','保护套管尺寸与探头配合'),

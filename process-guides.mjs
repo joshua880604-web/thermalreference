@@ -14,14 +14,14 @@ export const processArticles=[
 @ coefficients|The two sketches use independent resistance scales. A switching PTC can change very little below its transition. [1][2]
 A technician warms two similar probes from 25 to 40 °C. A 10 kΩ NTC with B = 3950 K falls to about 5.30 kΩ in the constant B model. A platinum {pt100-temperature-sensor|Pt100} rises from about 109.73 to 115.54 Ω. Both readings can be correct. The instrument has to know which sensor it is reading.
 # circuit|From resistance to a useful signal
-One common input puts the NTC between a signal node and ground. A fixed resistor connects the node to the supply. As the probe warms, the voltage falls. Swap the two components and the voltage trend reverses. Try the {thermistor-voltage-divider|voltage divider example}. [3]
+Check the {thermistor-symbol|schematic symbol} and the resistor positions. One common input puts the NTC between a signal node and ground. A fixed resistor connects the node to the supply. As the probe warms, the voltage falls. Swap the two components and the voltage trend reverses. Try the {thermistor-voltage-divider|voltage divider example}. [3]
 # replace|What to record before ordering
 |Data sheet entry|Why it matters
 |R25 and tolerance|Sets the resistance near room temperature
 |Curve ID or B interval|Sets how the reading changes away from 25 °C
 |Dissipation and test medium|Relates measuring power to self-heating
 |Package and working range|Determines contact and environmental limits
-A bead in still air and a bonded surface probe can reach the same final temperature at very different rates. Compare response times under comparable conditions. [1]
+A bead in still air and a bonded surface probe can reach the same final temperature at very different rates. Compare {fast-response-thermistor|response times} under comparable conditions. For replacement parts, use the {thermistor-assembly|probe checklist}. [1]
 # faq|Common questions
 ? Is a 10 kΩ marking enough to select a replacement?
 Check the reference temperature and curve too. Compare at least one point away from 25 °C using the {10k-thermistor-chart|10 kΩ chart}.
@@ -33,14 +33,14 @@ It measures its own temperature. Airflow, contact with a mounting surface and el
 @ coefficients|两张示意图的电阻刻度各自独立。开关型 PTC 在转变区之前可能变化很小。[1][2]
 把两支外观相似的探头从 25 °C 升至 40 °C。按固定 B 值模型，10 kΩ、B 为 3950 K 的 NTC 会降至约 5.30 kΩ。铂电阻 {pt100-temperature-sensor|Pt100} 则从约 109.73 Ω 升至 115.54 Ω。两组读数都可能正常，关键在于仪表识别了哪种传感器。
 # circuit|电阻如何变成可读信号？
-常用输入电路把 NTC 接在信号节点和地之间，用固定电阻把节点接到电源。探头升温时节点电压下降。对调两个电阻的位置，电压趋势随之反转。可以用{thermistor-voltage-divider|分压算例}验证。[3]
+先看{thermistor-symbol|电路符号}和两个电阻的位置。常用输入电路把 NTC 接在信号节点和地之间，用固定电阻把节点接到电源。探头升温时节点电压下降。对调两个电阻的位置，电压趋势随之反转。可以用{thermistor-voltage-divider|分压算例}验证。[3]
 # replace|选购替换件前记录什么？
 |数据表项目|用途
 |R25 和允差|确定室温附近的阻值
 |曲线编号或 B 值区间|判断偏离 25 °C 后的阻值变化
 |耗散系数及测试介质|估算测量功率造成的自热
 |封装和工作范围|确认接触方式和环境限制
-静止空气中的珠状元件和粘贴式表面探头，即使最终达到相同温度，所需时间也可能相差很大。比较响应时间前应统一测试条件。[1]
+静止空气中的珠状元件和粘贴式表面探头，即使最终达到相同温度，所需时间也可能相差很大。比较{fast-response-thermistor|响应时间}前应统一测试条件。选替换件时可用{thermistor-assembly|组件核对清单}。[1]
 # faq|常见问题
 ? 只凭 10 kΩ 标记能选替换件吗？
 还要核对参考温度和曲线。可用{10k-thermistor-chart|10 kΩ 电阻表}比较至少一个偏离 25 °C 的温度点。

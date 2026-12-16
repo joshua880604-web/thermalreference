@@ -1,6 +1,6 @@
 import {topicsFor} from './topics.mjs'
 import {toolbox} from './toolbox.mjs'
-import {ntcOhms} from './assets/process.mjs'
+import {ntcOhms,responseCurve} from './assets/process.mjs'
 import {resistance,temperature} from './assets/platinum.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -116,6 +116,25 @@ for (const prefix of ['','zh/']) {
   }
 }
 const run=(id,values)=>calculate(id,values,en=>en)
+// A step is measured as a fraction of the difference, including on cooling.
+const step={initial:20,final:60,tau:2,fraction:90}
+assert.deepEqual(run('thermistor-response',step),{value:'4.605 s',detail:'At 56.00 °C · t90 4.605 s · t95 5.991 s'})
+assert.equal(run('thermistor-response',{...step,fraction:95}).value,'5.991 s')
+for(const invalid of [{initial:60},{tau:0},{tau:-1},{fraction:0},{fraction:100},{fraction:101},{final:-274},{tau:NaN}]){
+ assert.ok(run('thermistor-response',{...step,...invalid}).error)
+}
+for(const v of [step,{...step,initial:60,final:20},{...step,tau:0.01,fraction:99.9}]){
+ const curve=responseCurve(v)
+ assert.deepEqual(curve[0],[0,v.initial,0])
+ assert.ok(curve.length>=101)
+ assert.ok(curve.some(([s,c,f])=>Math.abs(f-v.fraction)<1e-8&&Math.abs(c-v.initial-v.fraction/100*(v.final-v.initial))<1e-8))
+ for(const [i,[s,c,f]] of curve.entries()){
+  if(i)assert.ok(s>curve[i-1][0])
+  assert.ok(Math.abs(c-(v.final+(v.initial-v.final)*Math.exp(-s/v.tau)))<1e-9)
+  assert.ok(Math.abs(f-100*(1-Math.exp(-s/v.tau)))<1e-9)
+ }
+}
+
 const cartridge={w:200,d:9.93,l:100,endA:9.5,endB:6.4}
 const tank={mass:20,cp:4.18,rise:40,min:30,metal:5,metalCp:0.5,loss:0.3,hold:1.6}
 assert.equal(run('heat-up',tank).value,'2.213 kW')

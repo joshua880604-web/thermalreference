@@ -8,6 +8,9 @@ export function toolbox(t,url){
  const sensor=['sensor',t('Sensor','传感器'),'Pt100',['Pt100','Pt1000']]
  const actual=['temp',t('Temperature','温度'),0,'°C']
  const tools={
+  'thermistor-response':[t('Thermistor response time calculator','热敏电阻响应时间计算器'),'fast-response-thermistor',
+   t('Use the time constant for the installed sensor. The first-order model assumes an instant temperature step and no separate time delay.','请输入安装后的时间常数。一阶模型假设环境温度瞬间改变，且没有额外延迟。'),
+   [['tau',t('Time constant τ','时间常数 τ'),2,'s'],['fraction',t('Step reached','完成比例'),90,'%'],['initial',t('Initial temperature','初始温度'),20,'°C'],['final',t('Final temperature','最终温度'),60,'°C']]],
   'wire-resistance':[t('Resistance wire calculator','电阻丝阻值计算器'),'nichrome-wire-resistance',
    t('Round, bare wire at 20 °C. Enter the full wire length, including all turns. The diameter is that of the metal strand.','按 20 °C 裸圆丝估算。输入包含所有绕圈的展开丝长，直径取单根金属丝的直径。'),
    [['grade',t('Alloy','合金牌号'),'Nikrothal 80',Object.keys(alloys)],['diameter',t('Wire diameter','丝径'),0.5,'mm'],['length',t('Wire length','展开丝长'),2,'m']]],

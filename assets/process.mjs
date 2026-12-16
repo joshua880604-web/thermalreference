@@ -4,6 +4,14 @@ export function ntcOhms(c,r25=10000,beta=3950){
 }
 export function processTool(id,v,t){
  const fail=(en,zh)=>({error:t(en,zh)})
+ if(id==='thermistor-response'){
+  const {tau,fraction,initial,final}=v
+  if(!(tau>0 && fraction>0 && fraction<100))return fail('Use a positive time constant and a percentage strictly between 0 and 100.','时间常数必须为正，比例须大于 0% 且小于 100%。')
+  if(initial===final||Math.min(initial,final)<-273.15)return fail('Use different endpoints at or above absolute zero.','两端温度必须不同，且不能低于绝对零度。')
+  const time=stepTime(tau,fraction/100),target=initial+(final-initial)*(fraction/100)
+  const seconds=x=>(x<0.001?'<0.001':x.toFixed(3))+' s'
+  return {value:seconds(time),detail:t('At ','对应温度 ')+target.toFixed(2)+' °C · t90 '+seconds(stepTime(tau,0.9))+' · t95 '+seconds(stepTime(tau,0.95))}
+ }
  if(id==='ntc-beta'){
   const {x,r25,beta,scale}=v
   if(!(r25>0&&beta>0))return fail('R25 and B must be positive.','R25 和 B 必须为正数。')
@@ -37,4 +45,16 @@ export function processTool(id,v,t){
   return {value:t('On ','接通 ')+show(cycle*(percent/100)),detail:t('Off ','断开 ')+show(cycle*((100-percent)/100))}
  }
  throw new Error('Unknown tool '+id)
+}
+
+export const stepTime=(tau,f)=>-tau*Math.log1p(-f)
+export function responseCurve({tau,fraction,initial,final}){
+ const target=stepTime(tau,fraction/100)
+ const end=Math.max(5*tau,target*1.05)
+ const times=Array.from({length:101},(_,i)=>end*(i/100))
+ times.push(target)
+ return [...new Set(times)].sort((a,b)=>a-b).map(seconds=>{
+  const f=-Math.expm1(-seconds/tau)
+  return [seconds,initial+(final-initial)*f,100*f]
+ })
 }

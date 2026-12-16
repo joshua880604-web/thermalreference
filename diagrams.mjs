@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -382,4 +382,61 @@ function oilFilm(t){
 function areaBars(t){
  return bars(t('Active area for 3,000 W','3,000 W 对应的发热面积'),[
   ['60 W/in²',50,'50',hot],['30 W/in²',100,'100',cool],['15 W/in²',200,'200',teal]],'in²')
+}
+
+// Thermistor assemblies, mounting and step response
+function probeStack(t){
+ return [226,rect(29,68,271,90,steel,36)+rect(39,78,254,70,light,27)+rect(240,68,58,90,steel,0)+
+  rect(220,78,73,70,light,0)+rect(279,83,69,60,ink)+rect(327,93,154,40,steel)+
+  line('M85 105H459',hot,5)+line('M85 121H459',cool,5)+rect(64,94,49,38,ink)+rect(74,101,29,24,hot,3)+
+  line('M89 89V47M190 96V47M403 88V47')+
+  label(89,36,t('NTC chip','NTC 芯片'))+label(190,36,t('Resin','树脂'))+label(403,36,t('Cable','线缆'))+
+  line('M146 159V185M310 145V185')+label(146,208,t('Metal shell','金属外壳'))+label(310,208,t('Strain relief','护线套'))]
+}
+function beadPair(t){
+ return [225,[false,true].map(epoxy=>group(epoxy?385:135,0,
+  label(0,33,epoxy?t('Epoxy coating','环氧涂层'):t('Glass envelope','玻璃封装'),ink,20)+
+  rect(-80,56,160,118,epoxy?'#f8dfc7':'#c4e6ef',epoxy?32:57)+
+  rect(-68,66,131,96,epoxy?'#f0b480':'#eaf8fb',epoxy?26:44)+
+  line('M-111 115H111',steel,epoxy?7:2.4)+rect(-35,93,70,44,steel,5)+rect(-24,93,48,44,ink,1)+
+  label(0,207,epoxy?t('Tinned copper','镀锡铜线'):t('Platinum alloy','铂合金线'),steel)
+ )).join('')+line('M260 43V197',light,2)]
+}
+function stepTau(t){
+ const y=s=>40+157*Math.exp(-s/2)
+ const x=s=>65+s*52
+ const curve=Array.from({length:81},(_,i)=>[x(i/10),y(i/10)].join(' ')).join('L')
+ return [254,line('M65 40H481M65 197H481M65 40V197')+
+  label(34,46,'60')+label(34,203,'20')+label(34,23,'°C',steel,16)+
+  line('M'+curve,cool,4)+[2,2*Math.log(10)].map((time,i)=>{
+   const cx=x(time),cy=y(time)
+   return line(`M${cx} ${cy}V197`,hot,2,dashed)+dot(cx,cy,6,hot)+
+    label(cx+13,cy+19,i?'90%':'63.2%',hot,18,'start')+label(cx,224,i?'4.61 s':'2 s')
+  }).join('')+label(474,224,'8 s')+label(65,224,'0')+label(128,29,t('Step input','阶跃输入'),steel,16)]
+}
+function clipPaths(t){
+ return [256,dot(154,145,90,steel)+dot(154,145,74,'#f9dcc4')+
+  line('M62 202A108 108 0 1 1 246 202',cool,10)+rect(116,23,76,34,ink)+rect(131,40,46,16,hot,3)+
+  line('M154 117V63M147 71L154 63L161 71',hot,3)+label(154,147,t('Fluid','流体'))+label(154,171,'63 °C',hot)+
+  line('M194 39H318',ink,2)+label(330,45,t('Tip 56 °C','感温端 56 °C'),ink,18,'start')+
+  line('M227 113H318',steel,2)+label(330,119,t('Wall 60 °C','管壁 60 °C'),ink,18,'start')+
+  line('M193 54L298 82M290 73L298 82L287 86',hot,3)+
+  label(330,87,t('Air 20 °C','空气 20 °C'),cool,18,'start')+
+  line('M252 180H318',cool,2)+label(330,186,t('Spring clip','弹簧夹'),cool,18,'start')]
+}
+function pcbPlacement(t){
+ const part=x=>group(x,103,rect(-31,-23,62,46,'#d6ebe5',3)+rect(-21,-15,42,30,steel,4)+rect(-11,-15,22,30,ink,2))
+ return [222,rect(25,44,470,121,'#d6ebe5',12)+rect(157,91,61,24,'#efc395',2)+rect(198,68,106,70,'#efc395',2)+rect(376,68,92,70,'#efc395',2)+
+  rect(50,59,107,88,ink)+[77,103,129].map(y=>line('M157 '+y+'h33',steel,10)).join('')+
+  label(103,110,'MOSFET','#fff',16)+part(248)+part(420)+
+  label(248,32,'A',hot,21)+label(420,32,'B',teal,21)+
+  line('M248 38V81M420 38V81',steel,1.6,dashed)+
+  label(183,198,t('Connected copper','与端子相连的铜箔'),ink)+label(365,198,t('Gap','铜箔间隙'),ink)+line('M340 111V173L358 181',steel)]
+}
+function thermSigns(t){
+ return [226,[-1,1].map(sign=>group(sign<0?134:386,0,
+  label(0,32,sign<0?'NTC':'PTC',ink,22)+line('M-99 114H-48M48 114H99M-48 94H48V134H-48Z',ink,3)+
+  line('M-71 155H-46L46 73H70',cool,3)+label(-48,82,sign<0?'−t':'+t',cool,22)+
+  label(0,195,sign<0?t('Warmer → lower R','升温 → 阻值下降'):t('Warmer → higher R','升温 → 阻值上升'),sign<0?teal:hot,18)
+ )).join('')+line('M260 41V182',light)]
 }

@@ -1,3 +1,4 @@
+import {responseCurve,stepTime} from './process.mjs'
 import {calculate} from './engineering.mjs'
 const one=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>[...el.querySelectorAll(s)]
 const zh=document.documentElement.lang.startsWith('zh'), t=(a,b)=>zh?b:a
@@ -49,6 +50,7 @@ if(one('#q')){
  const q=one('#q'), results=one('#results'), tools=one('.toolsFound')
  let filter='-1'
  const resources=[
+  ['calculators#thermistor-response',t('Thermistor response time calculator','热敏电阻响应时间计算器'),'fast thermal lag time constant t63 t90 t95 transient thermistor 温度阶跃 快速响应 热敏电阻 时间常数 计算器','3'],
   ['calculators#wire-resistance',t('Resistance wire calculator','电阻丝阻值计算器'),'nichrome wire kanthal a1 resistance calculator chart ohm per foot Ω 镍铬丝 铁铬铝 电阻率','1'],
   ['calculators#cold-range',t('Cold resistance tolerance','冷态电阻公差范围'),'heating element resistance test interval ohm calculator 加热管 测试 误差','1'],
   ['calculators#dc-drop',t('DC cartridge heater power','直流单头加热管实际功率'),'voltage drop resistance power loss lead dc cartridge heater calculator 直流 压降 单头加热棒','1'],
@@ -118,9 +120,11 @@ if(one('#copy'))one('#copy').onclick=async()=>{
 }
 for(const box of all('.tool')){
  const out=one('output',box), fields=all('[data-field]',box), reset=one('.resetTool',box)
+ const plot=box.id==='thermistor-response'?responsePlot(box):null
  function compute(){
   const values=Object.fromEntries(fields.map(el=>[el.dataset.field,el.tagName==='SELECT'?el.value:el.valueAsNumber]))
   const {value,detail,error}=calculate(box.id,values,t)
+  if(plot)plot(values,error)
   if(copy)copy.disabled=!!error
   out.classList.toggle('invalid',!!error)
   if(error){out.textContent=error;return}
@@ -155,4 +159,49 @@ for(const box of all('.tool')){
  box.addEventListener('input',compute)
  box.addEventListener('change',compute)
  compute()
+}
+
+function responsePlot(box){
+ const panel=document.createElement('div')
+ panel.className='stepPlot'
+ const chart=document.createElement('div')
+ const download=document.createElement('button')
+ download.type='button'
+ download.textContent=t('Download curve as CSV','下载响应曲线 CSV')
+ panel.append(chart,download)
+ box.append(panel)
+ let rows
+ download.onclick=()=>{
+  const data=['time_s,sensor_C,step_percent',...rows.map(row=>row.map(x=>Number(x.toPrecision(12))).join(','))]
+  const href=URL.createObjectURL(new Blob([data.join('\r\n')],{type:'text/csv'}))
+  const a=document.createElement('a')
+  a.href=href
+  a.download='thermistor-response.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(href),10000)
+ }
+ return (values,error)=>{
+  panel.hidden=Boolean(error)
+  if(error)return
+  rows=responseCurve(values)
+  const {initial,final,fraction,tau}=values
+  const end=rows.at(-1)[0]
+  const x=s=>68+392*(s/end), y=f=>initial<final?168-136*f:32+136*f
+  const px=x(stepTime(tau,fraction/100)), py=y(fraction/100)
+  const fmt=n=>String(Number(n.toPrecision(4)))
+  const title=t('Estimated sensor temperature over time','传感器温度随时间的估算曲线')
+  const path=rows.map(([s,,percent])=>x(s)+','+y(percent/100)).join(' ')
+  // All interpolated data here are validated numbers or static translations.
+  chart.innerHTML=`<svg role="img" aria-label="${title}" viewBox="0 0 486 218" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#b6cad6" fill="none"><path d="M68 32H460M68 100H460M68 32V168H460"/></g>
+    <g font-size="16" fill="#30465b"><text x="60" y="18" text-anchor="end">°C</text>
+    ${[0,0.5,1].map(f=>`<text x="60" y="${y(f)+5}" text-anchor="end">${fmt(initial+(final-initial)*f)}</text>`).join('')}
+    ${[0,0.5,1].map(f=>`<text x="${x(end*f)}" y="191" text-anchor="${f===1?'end':'middle'}">${fmt(end*f)}</text>`).join('')}
+    <text x="264" y="213" text-anchor="middle">${t('Time (s)','时间 (s)')}</text></g>
+    <polyline points="${path}" fill="none" stroke="#126287" stroke-width="3"/>
+    <path d="M68 ${py}H${px}V168" stroke="#bf461e" fill="none" stroke-dasharray="5 4"/>
+    <circle cx="${px}" cy="${py}" r="5" fill="#bf461e"/>
+    <text x="${px}" y="${py<106?py+26:py-14}" text-anchor="${px>358?'end':'start'}" fill="#96350d" font-size="17" font-weight="600">${fmt(fraction)}%</text>
+   </svg>`
+ }
 }
