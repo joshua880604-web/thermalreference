@@ -1,5 +1,7 @@
 import {emf,ranges,density,heat} from './math.mjs'
 
+import {platinumTool} from './platinum.mjs'
+
 // One model per tool. The static example and browser both use the same function.
 export function evaluate(id,v,t){
  const fail=(a,b)=>({error:t(a,b)})
@@ -7,6 +9,7 @@ export function evaluate(id,v,t){
  const {type,temp,ref,tip,mv,d,w,l,mass,cp,rise,min,metal,metalCp,loss,hold,volts,applied}=v
  if(Object.values(v).some(x=>typeof x!=='string'&&!Number.isFinite(x)))
   return fail('Fill in all the fields using numbers.','请在每个数值栏中填入数字。')
+ if(['rtd-converter','lead-error','rtd-heating'].includes(id))return platinumTool(id,v,t)
  const positive=keys=>keys.every(k=>v[k]>0)
  const posErr=()=>fail('Power, dimensions and voltage must be positive.','功率、尺寸和电压必须大于零。')
  if(id==='temperature-error'){

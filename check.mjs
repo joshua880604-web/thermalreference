@@ -1,3 +1,4 @@
+import {resistance,temperature} from './assets/platinum.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { articles } from './library.mjs'
@@ -98,4 +99,39 @@ for(const [letter,volts] of [['K','4.096'],['J','5.269'],['T','4.279']]) {
 }
 assert.equal(density(1000,10,500).toFixed(2),'6.37')
 assert.equal(heat(20,4.18,40,30).toFixed(3),'1.858')
+// Nominal platinum values from the TC Ltd IEC 60751 table (rounded to 0.01 Ω).
+for (const [c,r] of [[-200,18.52],[-100,60.26],[0,100],[25,109.73],[100,138.51],[850,390.48]]) {
+  assert.equal(+resistance(c).toFixed(2),r)
+}
+const platinum=read('assets/platinum.csv').trim().split('\n').slice(1)
+assert.equal(platinum.length,1051)
+for (const [i,line] of platinum.entries()) {
+  const [c,f,pt100,pt1000]=line.split(',').map(Number)
+  assert.equal(c,i-200)
+  assert.equal(f,(c*9+160)/5)
+  for(const [r0,r] of [[100,pt100],[1000,pt1000]]) {
+    assert.equal(r,+resistance(c,r0).toFixed(6))
+    assert.ok(Math.abs(temperature(r,r0)-c)<0.000002)
+  }
+}
+for(const prefix of ['','zh/']){
+  const page=read(prefix+'articles/type-j-thermocouple/index.html')
+  const entries=page.split('id="chart"')[1].split('</tbody>')[0].matchAll(/<tr><td>(.+?)<\/td><td>(.+?)<\/td><td>(.+?)<\/td><\/tr>/g)
+  const points=[...entries]
+  assert.equal(points.length,10)
+  for(const [,c,f,v] of points){
+    assert.equal(+f,+c*9/5+32)
+    assert.equal(v,emf('J',+c).toFixed(3))
+  }
+}
+const rt={sensor:'Pt100',temp:0}
+assert.equal(run('rtd-converter',{sensor:'Pt100',scale:'°F',x:212}).value,'138.5055 Ω')
+assert.equal(run('rtd-converter',{sensor:'Pt1000',scale:'Ω',x:602.5584}).value,'-100.000 °C')
+assert.ok(run('rtd-converter',{sensor:'Pt100',scale:'Ω',x:391}).error)
+assert.ok(run('rtd-converter',{sensor:'Pt100',scale:'°C',x:-201}).error)
+assert.equal(run('lead-error',{...rt,lead1:0.5,lead2:0.5}).value,'+2.560 °C')
+assert.ok(run('lead-error',{...rt,lead1:-1,lead2:1}).error)
+assert.ok(run('lead-error',{...rt,temp:850,lead1:1,lead2:0}).error)
+assert.equal(run('rtd-heating',{...rt,current:0.5,dissipation:2.5}).value,'+0.0100 °C')
+assert.ok(run('rtd-heating',{...rt,current:0.5,dissipation:0}).error)
 console.log('Verified',urls.length,'sitemap URLs, two bookmark pages, local resources and calculations.')

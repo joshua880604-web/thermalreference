@@ -49,6 +49,9 @@ if(one('#q')){
  const q=one('#q'), results=one('#results'), tools=one('.toolsFound')
  let filter='-1'
  const resources=[
+  ['calculators#rtd-converter',t('Pt100 & Pt1000 converter','Pt100 与 Pt1000 双向换算'),'platinum rtd temperature resistance chart table ohm calculator 铂电阻 温度 电阻 对照表 分度表 计算器','2'],
+  ['calculators#lead-error',t('2-wire RTD lead error','二线制 RTD 引线误差'),'pt100 pt1000 wiring calculator 二线 接线 计算器','2'],
+  ['calculators#rtd-heating',t('RTD self-heating estimate','RTD 自热温升估算'),'pt100 pt1000 calculator excitation current 计算器 激励电流','2'],
   ['reference-tables',t('Thermocouple reference tables','热电偶分度表'),'thermocouples type k type j type t temperature to voltage conversion millivolts NIST its-90 emf K 型 J 型 T 型 热电偶 分度表 毫伏 电压','0'],
   ['calculators#watt-density',t('Watt density calculator','表面功率密度计算器'),'heater power loading tube tubular area calculator formula 加热管 热负荷 表面功率密度 计算器 公式','1'],
   ['calculators#cold-junction',t('Cold junction calculator','冷端补偿计算器'),'thermocouples compensation cjc calculator voltage formula 热电偶 冷端补偿 温度 公式 计算器','0'],
@@ -58,7 +61,7 @@ if(one('#q')){
   ['calculators#temperature-error',t('Temperature error calculator','温度示值误差计算器'),'thermocouple calibration error correction calculator 热电偶校准 修正值 示值误差','0'],
   ['calculators#thermocouple-output',t('Thermocouple voltage calculator','热电偶输出电压计算器'),'how to test a thermocouple voltage output millivolt type k type j type t multimeter 热电偶测试 毫伏 测量 输出电压','0']
  ]
- const norm=s=>s.toLowerCase().normalize('NFKC').replace(/(type|型)\s*[-–]?\s*/g,'$1 ').replace(/[\s,?？、\-:]/g,' ').trim()
+ const norm=s=>s.toLowerCase().normalize('NFKC').replace(/pt[ -]+(1000?)/g,'pt$1').replace(/(type|型)\s*[-–]?\s*/g,'$1 ').replace(/[\s,?？、\-:]/g,' ').trim()
  function render(){
   const str=q.value.trim(),tokens=norm(str).split(/\s+/)
   const match=(s,k)=>(filter==='-1'||filter===k)&&tokens.every(w=>norm(s).includes(w))
@@ -88,7 +91,7 @@ if(one('#q')){
  function load(){
   const params=new URLSearchParams(location.search)
   q.value=params.get('q')||''
-  filter=['0','1'].includes(params.get('topic'))?params.get('topic'):'-1'
+  filter=['0','1','2'].includes(params.get('topic'))?params.get('topic'):'-1'
   render()
  }
  load();window.addEventListener('popstate',load)

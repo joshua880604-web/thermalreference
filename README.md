@@ -28,7 +28,7 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 
 ## 维护
 
-使用 Node.js 22，在仓库根目录执行 `npm run build`。构建会重新创建 `dist/` 并检查站点地图、内部链接、双语页面、引用和计算器的基准值。修改 `library.mjs` 中的文章和资料来源，修改 `build.mjs` 中的页面模板。样式、客户端脚本、参考函数、字体与图片均在 `assets/`。可用环境变量 `SITE_ORIGIN` 覆盖默认 HTTPS 正式网址。
+使用 Node.js 22，在仓库根目录执行 `npm run build`。构建会重新创建 `dist/` 并检查站点地图、内部链接、双语页面、引用和计算器的基准值。在 `library.mjs` 中维护文章与资料来源，在 `sensors.mjs` 中维护新增传感器文章，修改 `build.mjs` 中的页面模板。样式、客户端脚本、参考函数、字体与图片均在 `assets/`。可用环境变量 `SITE_ORIGIN` 覆盖默认 HTTPS 正式网址。
 
 ### 双语文章
 
@@ -39,5 +39,7 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 - 在段落和图注里用 `[1]` 引用本篇 `refs` 数组里的第一个来源，用 `{type-k-thermocouple|K 型热电偶}` 链接到当前语言的另一篇文章。
 
 - 在正文单独一行写 `! heat-up` 可嵌入对应计算器。工具定义、默认值与语言文字在 `toolbox.mjs`，计算逻辑在 `assets/engineering.mjs`。静态示例和交互结果采用同一算法。
+- 铂电阻计算使用 `assets/platinum.mjs`。单独一行写 `!platinum-chart` 可插入分度表和 CSV 下载。构建时生成 `dist/assets/platinum.csv`，温度从 −200 到 850 °C，步长 1 °C。
+- 文章可指定 `visual` 为 `diagrams.mjs` 中的图名，以生成英文和中文缩略图。
 
 Inter 字体许可见 [inter-license.txt](assets/inter-license.txt)。

@@ -1,10 +1,21 @@
 import {calculate} from './assets/engineering.mjs'
 export function toolbox(t,url){
- const type=['type',t('Thermocouple type','分度号'),'K']
+ const type=['type',t('Thermocouple type','分度号'),'K',['K','J','T']]
  const power=['w',t('Element power','单支功率'),1000,'W']
  const diameter=['d',t('Sheath diameter','护套外径'),10,'mm']
  const reference=['ref',t('Reference junction','参考端温度'),25,'°C']
+ const sensor=['sensor',t('Sensor','传感器'),'Pt100',['Pt100','Pt1000']]
+ const actual=['temp',t('Temperature','温度'),0,'°C']
  const tools={
+  'rtd-converter':[t('Pt100 & Pt1000 converter','Pt100 与 Pt1000 双向换算'),'pt100-resistance-chart',
+    t('Select °C or °F for resistance, or Ω for temperature. IEC 60751 nominal curve, −200 to 850 °C. Exclude lead resistance.','选择 °C 或 °F 查电阻，选择 Ω 反查温度。采用 IEC 60751 标称曲线，范围 −200 至 850 °C。输入电阻时请扣除引线电阻。'),
+    [sensor,['scale',t('Input unit','输入单位'),'°C',['°C','°F','Ω']],['x',t('Input value','输入数值'),100,'']]],
+  'lead-error':[t('2-wire RTD lead error','二线制 RTD 引线误差'),'rtd-wiring',
+    t('Enter each lead separately at its operating temperature. Assumes no compensation and a nominal sensor.','分别输入两根引线在工作温度下的电阻。按标称元件且无引线补偿计算。'),
+    [sensor,actual,['lead1',t('First lead','第一根引线'),0.5,'Ω'],['lead2',t('Second lead','第二根引线'),0.5,'Ω']]],
+  'rtd-heating':[t('RTD self-heating estimate','RTD 自热温升估算'),'rtd-self-heating',
+    t('Steady current, first-order estimate. Replace the example dissipation constant with the value for your probe and medium.','按恒定电流作一阶估算。请将示例耗散系数换成对应探头和介质的数值。'),
+    [sensor,actual,['current',t('Excitation','激励电流'),0.5,'mA'],['dissipation',t('Dissipation','耗散系数'),2.5,'mW/°C']]],
   'lookup':[t('Temperature to millivolts','温度换算为毫伏'),null,'',[type,['temp',t('Measuring junction','测量端温度'),100,'°C']]],
   'thermocouple-output':[t('Thermocouple voltage calculator','热电偶输出电压计算器'),'how-to-test-a-thermocouple',
    t('Predict the raw millivolts between two isothermal copper terminals. Use the actual terminal temperature.','预测两个等温铜端子之间的原始毫伏读数。请输入实际端子温度。'),
@@ -32,7 +43,7 @@ export function toolbox(t,url){
  const names={'reference-tables':t('Thermocouple reference tables','热电偶分度表')}
  const ids=Object.keys(tools).filter(id=>id!=='lookup')
  for(const id of ids)names['calculators#'+id]=tools[id][0]
- const field=([key,label,value,unit])=>`<label>${label}<span class="field">${key==='type'?'<select data-field="type"><option>K</option><option>J</option><option>T</option></select>':`<input type="number" data-field="${key}" step="any" required value="${value}"><span>${unit}</span>`}</span></label>`
+ const field=([key,label,value,unit])=>`<label>${label}<span class="field">${Array.isArray(unit)?`<select data-field="${key}">${unit.map(s=>`<option>${s}</option>`).join('')}</select>`:`<input type="number" data-field="${key}" step="any" required value="${value}"><span>${unit}</span>`}</span></label>`
  function render(id,inline=false){
   const [name,slug,help,fields]=tools[id]
   const defaults=Object.fromEntries(fields.map(([k,,x])=>[k,x]))

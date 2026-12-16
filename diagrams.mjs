@@ -1,3 +1,5 @@
+import {resistance} from './assets/platinum.mjs'
+import {emf} from './assets/math.mjs'
 // Original, self-contained illustrations. Physical layouts are schematic.
 const ink='#1b3448', steel='#526c82', light='#d9e4eb', cool='#13648b', hot='#c4481b', pale='#f6f9fb'
 const line=(d,stroke=steel,w=2,extra='')=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`
@@ -145,8 +147,96 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
+}
+
+/* Shapes shared by the new guide illustrations and their static card artwork. */
+const group=(x,y,s)=>`<g transform="translate(${x} ${y})">${s}</g>`
+const teal='#087367'
+const chip=(x,y,w,h)=>rect(x,y,w,h,ink,11)+rect(x+6,y+6,w-12,h-12,'#fff',7)
+function element(t){
+ const serpentine=Array.from({length:7},(_,i)=>'v'+(i%2?'-82':'82')+'h21').join('')
+ return [246,chip(48,23,222,163)+line('M420 65H290V12H79V45'+serpentine+'v-82h19v105h175',teal,5)+
+ dot(420,65,7,hot)+dot(420,150,7,cool)+label(372,116,'100 Ω',ink,29)+label(161,221,t('Platinum film','铂薄膜'))+label(375,221,'0 °C',steel)]
+}
+function plotted(t,scale,unit,series,marks,x0,x1){
+ let g=''
+ for(const m of marks){
+  const y=201-scale*m
+  g+=line('M62 '+y+'H482',light,1.4)+label(52,y+6,m,steel,16,'end')
+ }
+ const x=v=>62+420*(v-x0)/(x1-x0)
+ for(let i=0;i<=4;i++){
+  const n=x0+(x1-x0)*i/4
+  g+=label(x(n)-(i===4?12:0),226,n,steel,16)
+ }
+ g+=label(502,226,'°C',ink,16)+label(40,26,unit,ink,17)
+ series.forEach(([name,col,f],j)=>{
+  let path=''
+  for(let i=0;i<=80;i++){
+   const v=x0+(x1-x0)*i/80
+   path+=(i?'L':'M')+x(v)+' '+(201-scale*f(v))
+  }
+  g+=line(path,col,3.6)+line('M'+(110+180*j)+' 20h25',col,4)+label(145+180*j,26,name,col,17,'start')
+ })
+ return [246,g]
+}
+function ptcurve(t){return plotted(t,.38,'Ω',[['Pt100',teal,c=>resistance(c)]],[0,100,200,300,400],-200,800)}
+function accuracy(t){
+ return plotted(t,61,'± °C',[[t('Class A','A级'),teal,c=>.15+.002*Math.abs(c)],[t('Class B','B级'),hot,c=>.3+.005*Math.abs(c)]],[0,1,2],-100,300)
+}
+function probe(x,y){
+ return rect(x,y,63,40,'#d6e2e9',4)+line('M'+x+' '+(y+21)+'h14l4 -9 8 18 8 -18 8 18 6 -9h15',ink,2.6)
+}
+function wiring(t){
+ return [252,[2,3,4].map((n,i)=>{
+  const a=61+14*(n-2), b=128+14*(n-2)
+  const pad=11
+  const lines=(y,count,col)=>Array.from({length:count},(_,j)=>{
+   const yy=y+(j?pad:-pad)*(count-1)
+   return line('M51 '+y+'H72V'+yy+'H127',col,3)+dot(127,yy,4,col)
+  }).join('')
+  return group(7+i*170,0,label(84,28,t(n+' wires',n+' 线'))+
+    line('M51 '+a+'V'+b,ink,2.6)+rect(39,a+12,24,43,ink,4)+line('M51 '+(a+19)+'v28','#fff',3)+
+    lines(a,n>2?2:1,hot)+lines(b,n>3?2:1,cool)+dot(51,a,4,hot)+dot(51,b,4,cool)+
+    label(84,207,['A · B','AA · B','AA · BB'][i],ink,17))
+ }).join('')+label(260,240,t('Same letter = same end of the element','相同字母表示接在元件同一端'),steel,16)]
+}
+function checkPt(t){
+ return [242,probe(40,91)+line('M40 112H27V52H218M103 112H133V140H218M133 112V184H218',steel,3)+
+ dot(133,112,5)+['A','B','C'].map((a,i)=>dot(218,[52,140,184][i],5,i?hot:cool)+label(238,[58,146,190][i],a)).join('')+
+ rect(273,23,219,186,'#e1ebef')+label(383,53,t('Example at 0 °C','0 °C 测量示例'),ink,17)+['A – B     101 Ω','A – C     101 Ω','B – C         1 Ω'].map((a,i)=>label(382,91+43*i,a,i===2?teal:ink,21)).join('')+label(116,220,t('0.5 Ω per lead','每根引线 0.5 Ω'),steel,16)]
+}
+function comparison(t){
+ return [245,label(260,34,t('Two leads add 1 Ω at 0 °C','0 °C 时，两根引线合计增加 1 Ω'))+
+ ['Pt100','Pt1000'].map((s,i)=>group(0,62+83*i,label(113,26,s,ink,21,'end')+rect(132,0,257,36,light,4)+rect(132,0,i?25.7:257,36,i?teal:hot,4)+label(452,26,i?'+0.26 °C':'+2.56 °C',ink,19))).join('')+
+ label(260,224,t('Apparent temperature error','表观温度误差'),steel,16)]
+}
+function heating(t){
+ return [242,label(260,30,t('Power in a 100 Ω element','100 Ω 元件上的功率'))+
+ [0.25,0.5,1].map((x,i)=>group(100+i*160,0,rect(-42,167-110*x*x,84,110*x*x,i===2?hot:teal,2)+label(0,155-110*x*x,''+(x*x/10),ink,18)+label(0,196,x+' mA'))).join('')+
+ line('M35 168H485')+label(260,228,t('Power in mW','功率单位 mW'),steel,16)]
+}
+function plugs(t){
+ return [246,[false,true].map((mini,i)=>group(133+254*i,0,
+  rect(-8,12,16,41,steel,3)+rect(-12,29,24,21,ink,3)+
+  rect(-54,48,108,72,'#f4c650',10)+rect(-49,53,98,62,'#ffdb73',7)+
+  label(0,83,'K',ink,24)+label(-26,109,'+')+label(26,109,'−')+
+  [-1,1].map(j=>rect(j*26-(j>0?9:6),120,j>0?18:12,56,steel,mini?1:6)+rect(j*26-3,124,4,47,light,2)).join('')+
+  label(0,207,mini?t('Miniature','微型'):t('Standard','标准型'))+label(0,231,mini?t('Flat blades','扁插片'):t('Round pins','圆插针'),steel,16)
+ )).join('')+line('M260 34V213',light)]
+}
+function gauge(t){
+ return [246,[['20 AWG','0.81 mm',46],['24 AWG','0.51 mm',29]].map(([name,d,r],i)=>group(140+i*240,110,
+ label(0,-79,name)+dot(0,0,r,steel)+dot(0,0,r-4,light)+line('M-'+r+' 0H'+r,hot,3)+
+ dot(-r,0,4,hot)+dot(r,0,4,hot)+label(0,80,d,ink,22))).join('')+
+ label(260,226,t('Bare solid conductor diameter','单股裸导体直径'),steel,17)]
+}
+function typeJ(t){return plotted(t,4.7,'mV',[['J',hot,c=>emf('J',c)],['K',cool,c=>emf('K',c)]],[0,10,20,30],0,600)}
+export function thumbnail(key,t){
+ const [h,body]=diagrams[key](t)
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="900" height="450" font-family="Arial,sans-serif"><defs><pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle fill="#bcced7" cx="1" cy="1" r=".8"/></pattern></defs><rect width="600" height="300" fill="#edf3f6"/><rect width="600" height="300" fill="url(#paper)"/>${group(40,(300-h)/2,body)}</svg>`
 }

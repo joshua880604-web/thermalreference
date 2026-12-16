@@ -1,8 +1,13 @@
+import {sensorArticles} from './sensors.mjs'
 export const sources={
+ RC:['TC Ltd','RTD colour codes and 2, 3 and 4 wire connections','https://www.tc.co.uk/rtd-pt100-information/rtd-colour-codes.html'],
+ RTA:['TC Ltd','IEC 60751 Pt100 resistance vs temperature table','https://www.tc.co.uk/rtd-pt100-information/rtd-pt100-output-table.html'],
+ STD:['TC Ltd','Standard thermocouple connectors · Round pins and conductor sizes','https://www.tc.co.uk/thermocouple_connectors/standard_connectors.html'],
+ MINI:['TC Ltd','Miniature thermocouple connectors · Flat pins and conductor sizes','https://www.tc.co.uk/thermocouple_connectors/miniature_connectors.html'],
  NC:['NIST','Thermocouples Calibrations Services · Methods and uncertainties','https://www.nist.gov/pml/sensor-science/temperature-humidity/thermocouples-calibrations-services'],
  UN:['NIST','C. W. Meyer and K. M. Garrity · Updated Uncertainty Budgets for NIST Thermocouple Calibrations','https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=911861'],
  EU:['EURAMET','Calibration Guide No. 11, version 2.0 · Temperature indicators and simulators, §§3 and 6','https://www.euramet.org/Media/docs/Publications/calguides/EURAMET_cg-11__v_2.0_Temperature_Indicators.pdf'],
- RT:['Texas Instruments','Joseph Wu · A Basic Guide to RTD Measurements, §§1.1–1.4','https://www.ti.com/lit/pdf/sbaa275'],
+ RT:['Texas Instruments','Joseph Wu · A Basic Guide to RTD Measurements, §§1.1–1.5','https://www.ti.com/lit/pdf/sbaa275'],
  CC:['OMEGA','ANSI and IEC Color Codes for Thermocouples, Wire and Connectors, p. H-1','https://assets.omega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/tc_colorcodes.pdf'],
  DIAG:['TC Ltd','Troubleshooting Thermocouples and RTDs · Polarity, cable checks and fault symptoms','https://www.tc.co.uk/thermocouple-and-rtd-guide/troubleshooting-thermocouples-rtds.html'],
  CR:['Chromalox','Technical Overview · Electrical Fundamentals and Ohm’s Law, p. I-36','https://content.chromalox.com/-/media/chromalox/documents/design-guides/chromalox20technical20overview.ashx'],
@@ -12,7 +17,7 @@ export const sources={
  IEC:['IEC','60584-1:2013 · EMF specifications and tolerances','https://webstore.iec.ch/en/publication/2521'],
  IEC3:['IEC','60584-3:2021 · Extension and compensating cables','https://webstore.iec.ch/en/publication/63754'],
  TESTO:['Testo','0602 2693 · Type K immersion and penetration probe, technical data','https://www.testo.com/en-US/products/probes/probes-air-temperature-measurement/super-quick-waterproof-immersion-penetration-probe-t-c-typ/p/0602-2693'],
- WIRE:['Tempco','Thermocouple and Extension Wire · pp. 14-102, 14-105–106, 14-110–111','https://www.tempco.com/wp-content/uploads/2025/12/TCWire_ExtWireCatalogPages.pdf'],
+ WIRE:['Tempco','Thermocouple and Extension Wire · pp. 14-102–106, 14-108, 14-110–111','https://www.tempco.com/wp-content/uploads/2025/12/TCWire_ExtWireCatalogPages.pdf'],
  PL:['Tempco','Screw Plug Immersion Heaters · Construction and selection checklist','https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
  FL:['Tempco','Selecting the Proper Flanged Heater · Mounting and watt density','https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/Selecting-The-Proper-Flanged-Heater.pdf'],
  OT:['Chromalox','Over-the-Side Immersion Heaters · Overview','https://content.chromalox.com/-/media/chromalox/documents/design-guides/dg-immersion-heaters-over-the-side.ashx'],
@@ -475,6 +480,7 @@ Assume an ideal tip at 100 °C, both splices at 50 °C and both instrument termi
 |Instrument adds at 25 °C|1.000 mV|1.000 mV
 |Corrected result|4.096 mV|3.073 mV
 The copper run leaves a deficit of about 1.023 mV. The instrument compensates for 25 °C while the transitions are at 50 °C. If the box and terminals happen to be at the same temperature during a bench check, the error can disappear and then return in service. [3][4]
+For a K circuit, compare {type-k-thermocouple-wire|wire gauges and insulation ratings} before choosing the cable.
 # faq|Common questions
 ? How do I check a connection before commissioning?
 Trace the positive and negative legs through every connector. Match the cable markings and pin alloys to the probe, confirm the input type and locate the {cold-junction-compensation|reference sensor}. Confirm readings at a known temperature with the junction box at a representative operating temperature. [1][2]
@@ -497,6 +503,7 @@ IEC 60584-3 规定了适用范围内延长型和补偿型电缆的标识及制�
 |仪表按 25 °C 加回|1.000 mV|1.000 mV
 |补偿结果|4.096 mV|3.073 mV
 铜线方案的结果少了约 1.023 mV。实际转接点为 50 °C，仪表却按 25 °C 补偿。若台架检查时接线盒和仪表恰好同温，误差可能暂时消失，投入运行后又出现。[3][4]
+K 型回路选线前请比较{type-k-thermocouple-wire|线径和绝缘耐温值}。
 # faq|常见问题
 ? 投用前如何核对热电偶接线？
 逐段追踪正负两极，核对电缆标记和接插件合金是否与探头匹配，确认输入分度号并找到{cold-junction-compensation|参考端传感器}。让接线盒处于接近实际工况的温度，再用已知温度点核对读数。[1][2]
@@ -628,6 +635,7 @@ All five ANSI examples have a red negative wire. A red wire on its own therefore
 A North American Type K thermocouple-grade cable can have a brown jacket around yellow and red conductors. The corresponding KX extension cable can have a yellow jacket around that same pair. Specify grade, insulation material and temperature limit separately. The jacket examples refer to the catalog convention shown in the sources. [1][2][3]
 # check|Trace a replacement across two color systems
 Suppose an ANSI Type K probe meets IEC-marked KX extension wire. After confirming type and grade from both part numbers, match yellow to green for positive and red to white for negative. Verify the terminal signs at both ends and the {thermocouple-extension-wire|extension cable rating}. Check the completed channel against a known temperature. [1][3]
+When replacing the plug, check the {thermocouple-connectors|pin format and terminal size} as well as the letter.
 # faq|Common questions
 ? Is red always positive?
 For these five ANSI pairs red is negative. Other sensor families and local conventions can differ. [1]
@@ -649,6 +657,7 @@ Trace the model and wire markings. If the alloy pair is unknown, verify it indep
 在北美常见色标中，K 型热电偶级黄、红芯线可配棕色外护套。对应的 KX 延长线也用黄、红芯线，外护套可为黄色。应分别核对导线等级、绝缘材料与温度限值。以上护套颜色仅针对所引目录中的规则。[1][2][3]
 # check|新旧导线采用两套色标时如何核对？
 假设 ANSI 的 K 型探头要连接 IEC 标记的 KX 延长线。先用两者的型号确认分度号和导线等级，正极黄接绿，负极红接白。核实两端的极性标志和{thermocouple-extension-wire|延长线额定条件}，再用已知温度检查完整通道。[1][3]
+更换插头时，除了分度号还要核对{thermocouple-connectors|插针形式和端子尺寸}。
 # faq|常见问题
 ? 红线一定是正极吗？
 这五组 ANSI 芯线中红色均为负极。其他传感器或地区可能使用不同色标。[1]
@@ -680,6 +689,7 @@ The Pt100 column uses the IEC 60751 coefficients given by TI. For the nonnegativ
 At 0 °C, two 0.5 Ω leads in a two-wire Pt100 circuit add 1 Ω. Near zero the slope is about 0.391 Ω/°C, so an uncompensated input could read about 2.6 °C high. A three-wire circuit can compensate under matching assumptions. A four-wire measurement separates current and sense leads. [1]
 # choose|Which would you use?
 For a narrow control band near room temperature, evaluate a calibrated Pt100 with lead compensation and low self-heating. For a 900 °C process, the standard Pt100 curve shown by TI ends at 850 °C. A {type-k-thermocouple|Type K assembly} rated for the actual atmosphere and duty is a candidate. Verify the limits of every component. [1][2][3]
+For a platinum input, check the {pt100-resistance-chart|Pt100 and Pt1000 table} and match the {rtd-wiring|RTD wire count} to the instrument.
 # faq|Common questions
 ? Can both probes connect to a universal input?
 Only if it supports both modes. Confirm the terminals, configuration and cable before changing sensors. [1][2]
@@ -705,6 +715,7 @@ Pt100 一列使用 TI 列出的 IEC 60751 系数。对于下表中的非负温�
 在 0 °C 时，二线制 Pt100 的两根引线若各有 0.5 Ω 电阻，就会额外计入 1 Ω。零度附近曲线斜率约为 0.391 Ω/°C，未经补偿的示值可能偏高约 2.6 °C。三线制在引线等条件匹配时可补偿影响，四线制则分开供电线与测量线。[1]
 # choose|两种传感器怎样选？
 室温附近的小温差控制，可评估带引线补偿、低自热的校准过的 Pt100。对于 900 °C 的工况，TI 所示标准 Pt100 曲线止于 850 °C，可考察符合实际气氛及使用要求的{type-k-thermocouple|K 型探头}。逐项检查所有部件的额定条件。[1][2][3]
+铂电阻输入可查{pt100-resistance-chart|Pt100 和 Pt1000 分度表}，再核对仪表支持的{rtd-wiring|接线方式}。
 # faq|常见问题
 ? 通用输入能同时支持两种探头吗？
 要看仪表是否支持两种模式。更换时核实端子、设置与线缆。[1][2]
@@ -864,5 +875,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 计算单个支路要使用该支路电压及功率，先确认接线图与各支路额定参数。[1]
 ? 自调温元件能用这个公式预测功率吗？
 若电阻随温度大幅变化，恒阻模型不能可靠预测功率，应使用制造商提供的性能曲线。`]
-}
+},
+...sensorArticles
 ]
