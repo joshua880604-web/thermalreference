@@ -1,5 +1,16 @@
 import {sensorArticles} from './sensors.mjs'
+import {processArticles} from './process-guides.mjs'
 export const sources={
+ NTM:['Murata', 'NTC thermistors · R–T characteristics, B constant and dissipation', 'https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic'],
+ PT:['Murata', 'PTC thermistors · Resistance–temperature characteristics', 'https://www.murata.com/en-us/products/thermistor/ptc/overview/basic/resistance-temperature'],
+ NTC:['Vishay', 'NTCLE100E3 · 10 kΩ variant, B25/85 and intermediate resistance table', 'https://www.vishay.com/docs/29049/ntcle100.pdf'],
+ TT:['Texas Instruments', 'SBAA338A · Monitoring NTC Thermistor Circuit With Single-Ended ADC', 'https://www.ti.com/lit/an/sbaa338a/sbaa338a.pdf'],
+ ADT:['Adafruit', 'Using a Thermistor · 10 kΩ and B = 3950 K example', 'https://learn.adafruit.com/thermistor/using-a-thermistor'],
+ W1:['Tempco', 'Standard Thermowells for Industrial Applications · Velocity ratings and dimensional tables, pp. 14-76 onward', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/ThermowellCatalogPages.pdf'],
+ W5:['ASME', 'PTC 19.3 TW – 2016 (R2025) · Thermowells, public scope description', 'https://www.asme.org/codes-standards/find-codes-standards/thermowells'],
+ omron:['OMRON', 'Temperature Controllers · Principles and control actions', 'https://www.ia.omron.com/support/guide/53/introduction.html'],
+ omtech:['OMRON', 'Temperature Controllers · Control terminology, time proportioning and autotuning', 'https://www.ia.omron.com/support/guide/53/explanation_of_terms.html'],
+ ommore:['OMRON', 'Temperature Controllers · Troubleshooting overshoot and input errors', 'https://www.ia.omron.com/support/guide/53/further_information.html'],
  RC:['TC Ltd','RTD colour codes and 2, 3 and 4 wire connections','https://www.tc.co.uk/rtd-pt100-information/rtd-colour-codes.html'],
  RTA:['TC Ltd','IEC 60751 Pt100 resistance vs temperature table','https://www.tc.co.uk/rtd-pt100-information/rtd-pt100-output-table.html'],
  STD:['TC Ltd','Standard thermocouple connectors · Round pins and conductor sizes','https://www.tc.co.uk/thermocouple_connectors/standard_connectors.html'],
@@ -305,6 +316,7 @@ For comparable quotations, give each supplier the same operating envelope. Ask t
 |Duty|Batch mass, start and target temperatures, time and holding load
 |Tank|Minimum level, connection, design pressure and clearance
 |Supply|Available voltage, phase and control method
+If a {pid-temperature-controller|PID controller} will regulate the tank, specify its output type so the supplier can match the power switching hardware.
 # faq|Common questions
 ? Can I enter a volume in gallons?
 Convert to mass using the fluid density at the filling temperature. For example, 10 US gallons is about 37.85 L, approximately 37.85 kg for water at an assumed 1 kg/L.
@@ -334,6 +346,7 @@ It is a thermal requirement. Account for heat transfer efficiency, available vol
 |工况|批次质量、初温、目标温度、时间和维持功率
 |槽体|最低液位、接口、设计压力及空间
 |电源|供电电压、相数和控制方式
+如果使用 {pid-temperature-controller|PID 温控器}调节槽温，还应注明输出类型，便于供应商匹配功率开关器件。
 # faq|常见问题
 ? 能直接填加仑数吗？
 先用加注温度下的密度换算质量。例如 10 美制加仑约为 37.85 L，假设水的密度是 1 kg/L，质量约为 37.85 kg。
@@ -876,5 +889,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ? 自调温元件能用这个公式预测功率吗？
 若电阻随温度大幅变化，恒阻模型不能可靠预测功率，应使用制造商提供的性能曲线。`]
 },
-...sensorArticles
+...sensorArticles,
+...processArticles
 ]

@@ -348,3 +348,20 @@ output{font-size:1rem;min-height:56px}
 @media(max-width:460px){.tool .toolHead h2{font-size:1.15rem}.tool .field{gap:3px;padding:0 7px}.tool .field span{font-size:.76rem}.tool .fields label{font-size:.8rem}.tool .fields{align-items:end}#heat-up .fields label:has([data-field$="Cp"]),#heat-up .fields label:has([data-field="cp"]){grid-column:span 2}#heat-up .fields label:has([data-field="mass"]),#heat-up .fields label:has([data-field="metal"]){grid-column:span 2}}
 @media(max-width:359px){.tool .fields{grid-template-columns:1fr}.tool .fields label{grid-column:1!important}}
 @media print{.resetTool{display:none}.tool{break-inside:avoid}}
+
+/* Keep the subject filters together, including when a translated label wraps. */
+.t3{color:#7e477a}.t4{color:#3d6180}.t5{color:#9c510a}
+@media screen and (min-width:1150px){
+ .toolbar{gap:15px}.toolbar .filter{font-size:.83rem;padding-inline:12px}
+}
+@media screen and (max-width:1149px){
+ .toolbar{flex-wrap:wrap;gap:15px}.views{margin-left:auto}.views:before{display:none}
+ .filters{order:3;width:100%}
+}
+@media screen and (max-width:850px){
+ .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .filter:first-child{grid-column:span 2}.toolbar .filter{padding-inline:4px}
+}
+@media screen and (max-width:620px){
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

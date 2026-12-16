@@ -1,3 +1,4 @@
+import {ntcOhms} from './assets/process.mjs'
 import {resistance,temperature} from './assets/platinum.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -134,4 +135,31 @@ assert.ok(run('lead-error',{...rt,lead1:-1,lead2:1}).error)
 assert.ok(run('lead-error',{...rt,temp:850,lead1:1,lead2:0}).error)
 assert.equal(run('rtd-heating',{...rt,current:0.5,dissipation:2.5}).value,'+0.0100 °C')
 assert.ok(run('rtd-heating',{...rt,current:0.5,dissipation:0}).error)
+// TI SBAA338A, 100 kΩ at 25 °C, B = 3977 K. Values in kΩ.
+for (const [c,r] of [[-25,1469.744],[100,6.849]]) {
+  assert.equal(+(ntcOhms(c,100000,3977)/1000).toFixed(3),r)
+}
+const ntc=read('assets/ntc-10k.csv').trim().split('\n').slice(1)
+assert.equal(ntc.length,141)
+for (const [i,line] of ntc.entries()) {
+  const [c,f,r1,r2]=line.split(',').map(Number)
+  assert.equal(c,i-40)
+  assert.equal(f,(c*9+160)/5)
+  for(const [beta,x] of [[3950,r1],[3977,r2]]) {
+    assert.equal(x,+ntcOhms(c,10000,beta).toFixed(3))
+    assert.equal(run('ntc-beta',{scale:'Ω',x,r25:10000,beta}).value,c.toFixed(2)+' °C')
+    assert.equal(run('ntc-beta',{scale:'°F',x:f,r25:10000,beta}).value,x.toFixed(3)+' Ω')
+  }
+}
+assert.ok(run('ntc-beta',{scale:'Ω',x:0,r25:10000,beta:3950}).error)
+assert.ok(run('ntc-beta',{scale:'°C',x:151,r25:10000,beta:3950}).error)
+assert.equal(run('ntc-divider',{fixed:10000,ntc:10000,supply:3.3}).value,'1.6500 V')
+assert.ok(run('ntc-divider',{fixed:0,ntc:10000,supply:3.3}).error)
+const fit=run('well-fit',{unit:'in',bore:0.260,probe:0.250})
+assert.equal(fit.value,'0.01000 in')
+assert.ok(fit.detail.endsWith('0.00500 in'))
+assert.ok(run('well-fit',{unit:'mm',bore:6,probe:6}).error)
+assert.deepEqual(run('output-cycle',{cycle:10,percent:80}),{value:'On 8.000 s',detail:'Off 2.000 s'})
+assert.ok(run('output-cycle',{cycle:10,percent:101}).error)
+assert.ok(run('output-cycle',{cycle:0,percent:35}).error)
 console.log('Verified',urls.length,'sitemap URLs, two bookmark pages, local resources and calculations.')

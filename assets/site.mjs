@@ -49,6 +49,10 @@ if(one('#q')){
  const q=one('#q'), results=one('#results'), tools=one('.toolsFound')
  let filter='-1'
  const resources=[
+  ['calculators#ntc-beta',t('NTC resistance and temperature','NTC 电阻与温度换算'),'thermistor 10k chart ohm beta calculator resistance 3950 3977 热敏电阻 对照表 温度 计算器','3'],
+  ['calculators#ntc-divider',t('NTC voltage divider','NTC 分压计算'),'thermistor divider ADC calculator voltage resistor 热敏电阻 分压 计算器','3'],
+  ['calculators#well-fit',t('Thermowell diametral clearance','保护套管直径间隙'),'thermowell sizing bore clearance calculator probe 护套 孔径 计算器','4'],
+  ['calculators#output-cycle',t('Time-proportional output','时间比例输出计算'),'pid controller duty cycle output time calculator on off 控制周期 占空比 计算器','5'],
   ['calculators#rtd-converter',t('Pt100 & Pt1000 converter','Pt100 与 Pt1000 双向换算'),'platinum rtd temperature resistance chart table ohm calculator 铂电阻 温度 电阻 对照表 分度表 计算器','2'],
   ['calculators#lead-error',t('2-wire RTD lead error','二线制 RTD 引线误差'),'pt100 pt1000 wiring calculator 二线 接线 计算器','2'],
   ['calculators#rtd-heating',t('RTD self-heating estimate','RTD 自热温升估算'),'pt100 pt1000 calculator excitation current 计算器 激励电流','2'],
@@ -91,7 +95,7 @@ if(one('#q')){
  function load(){
   const params=new URLSearchParams(location.search)
   q.value=params.get('q')||''
-  filter=['0','1','2'].includes(params.get('topic'))?params.get('topic'):'-1'
+  filter=['0','1','2','3','4','5'].includes(params.get('topic'))?params.get('topic'):'-1'
   render()
  }
  load();window.addEventListener('popstate',load)

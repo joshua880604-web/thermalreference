@@ -40,6 +40,7 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 
 - 在正文单独一行写 `! heat-up` 可嵌入对应计算器。工具定义、默认值与语言文字在 `toolbox.mjs`，计算逻辑在 `assets/engineering.mjs`。静态示例和交互结果采用同一算法。
 - 铂电阻计算使用 `assets/platinum.mjs`。单独一行写 `!platinum-chart` 可插入分度表和 CSV 下载。构建时生成 `dist/assets/platinum.csv`，温度从 −200 到 850 °C，步长 1 °C。
+- 热敏电阻、保护套管与温控器指南在 `process-guides.mjs`，对应工具在 `assets/process.mjs`。构建时生成 `dist/assets/ntc-10k.csv`，列出 −40 至 100 °C 的两条固定 B 值估算曲线，步长 1 °C。具体元件请查厂家阻温表。
 - 文章可指定 `visual` 为 `diagrams.mjs` 中的图名，以生成英文和中文缩略图。
 
 Inter 字体许可见 [inter-license.txt](assets/inter-license.txt)。

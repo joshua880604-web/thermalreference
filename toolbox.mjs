@@ -7,6 +7,18 @@ export function toolbox(t,url){
  const sensor=['sensor',t('Sensor','传感器'),'Pt100',['Pt100','Pt1000']]
  const actual=['temp',t('Temperature','温度'),0,'°C']
  const tools={
+  'ntc-beta':[t('NTC resistance and temperature','NTC 电阻与温度换算'),'10k-thermistor-chart',
+   t('Constant B estimate for a sensor specified at 25 °C. The tool spans −55 to 150 °C. Check the narrower limits of your part and its B interval.','按 25 °C 标称阻值和固定 B 值估算。工具范围 −55 至 150 °C，实际使用请核对器件温限和 B 值适用区间。'),
+   [['scale',t('Input unit','输入单位'),'°C',['°C','°F','Ω']],['x',t('Input value','输入值'),50,''],['r25',t('Resistance at 25 °C','25 °C 标称电阻'),10000,'Ω'],['beta',t('B constant','B 值'),3950,'K']]],
+  'ntc-divider':[t('NTC voltage divider','NTC 分压计算'),'thermistor-voltage-divider',
+   t('Fixed resistor to supply, thermistor to ground. Assumes an unloaded output and known NTC resistance.','上臂为固定电阻，热敏电阻接地。按输出空载和已知热敏电阻值计算。'),
+   [['supply',t('Supply','电源电压'),3.3,'V'],['fixed',t('Fixed resistor','固定电阻'),10000,'Ω'],['ntc',t('Thermistor','热敏电阻'),10000,'Ω']]],
+  'well-fit':[t('Thermowell diametral clearance','保护套管直径间隙'),'thermowell-dimensions',
+   t('Enter both diameters in the same unit. For a minimum gap use minimum bore and maximum probe diameter. This checks geometry only.','两个直径使用相同单位。求最小间隙时输入最小孔径与最大探头外径。仅作几何核对。'),
+   [['unit',t('Length unit','长度单位'),'mm',['mm','in']],['bore',t('Bore diameter','内孔直径'),6.604,''],['probe',t('Probe diameter','探头外径'),6.35,'']]],
+  'output-cycle':[t('Time-proportional output','时间比例输出计算'),'pid-vs-on-off',
+   t('An ideal switching window with constant output demand. Actual timing depends on output hardware, resolution and minimum pulse settings.','按一个输出需求恒定的理想开关周期计算。实际时序受输出硬件、分辨率及最小脉宽设置影响。'),
+   [['cycle',t('Control period','控制周期'),10,'s'],['percent',t('Demand','输出需求'),35,'%']]],
   'rtd-converter':[t('Pt100 & Pt1000 converter','Pt100 与 Pt1000 双向换算'),'pt100-resistance-chart',
     t('Select °C or °F for resistance, or Ω for temperature. IEC 60751 nominal curve, −200 to 850 °C. Exclude lead resistance.','选择 °C 或 °F 查电阻，选择 Ω 反查温度。采用 IEC 60751 标称曲线，范围 −200 至 850 °C。输入电阻时请扣除引线电阻。'),
     [sensor,['scale',t('Input unit','输入单位'),'°C',['°C','°F','Ω']],['x',t('Input value','输入数值'),100,'']]],

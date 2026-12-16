@@ -1,0 +1,40 @@
+// Constant-beta estimate. T is in °C at the API boundary, kelvin inside the equation.
+export function ntcOhms(c,r25=10000,beta=3950){
+ return r25*Math.exp(beta*(1/(c+273.15)-1/298.15))
+}
+export function processTool(id,v,t){
+ const fail=(en,zh)=>({error:t(en,zh)})
+ if(id==='ntc-beta'){
+  const {x,r25,beta,scale}=v
+  if(!(r25>0&&beta>0))return fail('R25 and B must be positive.','R25 和 B 必须为正数。')
+  const inverse=scale==='Ω'
+  if(inverse&&x<=0)return fail('Enter a positive resistance.','请输入正电阻值。')
+  const c=inverse?1/(1/298.15+Math.log(x/r25)/beta)-273.15:scale==='°F'?(x-32)/1.8:x
+  if(!Number.isFinite(c)||c< -55.000001||c>150.000001)return fail('Outside the calculator span of −55 to 150 °C.','超出计算器范围 −55 至 150 °C。')
+  const r=inverse?x:ntcOhms(c,r25,beta)
+  if(r<0.0005||!Number.isFinite(r))return fail('Check the resistance and beta units.','请核对电阻和 B 值单位。')
+  const ohm=r.toFixed(3)+' Ω',deg=(Math.abs(c)<.005?0:c).toFixed(2)+' °C'
+  return {value:inverse?deg:ohm,detail:(inverse?ohm:deg)+' · '+(c*1.8+32).toFixed(2)+' °F'}
+ }
+ if(id==='ntc-divider'){
+  const {supply,fixed,ntc}=v
+  if(!(supply>0&&fixed>0&&ntc>0))return fail('Voltage and both resistances must be positive.','供电电压和两项电阻必须为正数。')
+  const a=supply/(fixed+ntc),out=a*ntc
+  return {value:out.toFixed(4)+' V',detail:(a*1000).toFixed(4)+' mA · '+t('NTC power ','热敏电阻功率 ')+(a*out*1000).toFixed(4)+' mW'}
+ }
+ if(id==='well-fit'){
+  const {bore,probe,unit}=v
+  if(!(bore>0&&probe>0))return fail('Both diameters must be positive.','两个直径都必须为正数。')
+  const gap=bore-probe
+  if(gap<=0)return fail('No positive clearance. Recheck the dimensions.','无正间隙。请复核尺寸。')
+  const format=n=>(n<0.000005?'<0.00001':n.toFixed(5))+' '+unit
+  return {value:format(gap),detail:t('Radial gap if centered ','同心时单侧间隙 ')+format(gap/2)}
+ }
+ if(id==='output-cycle'){
+  const {cycle,percent}=v
+  if(cycle<=0||percent<0||percent>100)return fail('Use a positive period and 0 to 100% output.','周期须为正数，输出范围为 0% 至 100%。')
+  const show=n=>(n>0&&n<0.001?'<0.001':n.toFixed(3))+' s'
+  return {value:t('On ','接通 ')+show(cycle*(percent/100)),detail:t('Off ','断开 ')+show(cycle*((100-percent)/100))}
+ }
+ throw new Error('Unknown tool '+id)
+}

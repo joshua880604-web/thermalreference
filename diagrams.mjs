@@ -1,3 +1,4 @@
+import {ntcOhms} from './assets/process.mjs'
 import {resistance} from './assets/platinum.mjs'
 import {emf} from './assets/math.mjs'
 // Original, self-contained illustrations. Physical layouts are schematic.
@@ -147,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -239,4 +240,75 @@ function typeJ(t){return plotted(t,4.7,'mV',[['J',hot,c=>emf('J',c)],['K',cool,c
 export function thumbnail(key,t){
  const [h,body]=diagrams[key](t)
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="900" height="450" font-family="Arial,sans-serif"><defs><pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle fill="#bcced7" cx="1" cy="1" r=".8"/></pattern></defs><rect width="600" height="300" fill="#edf3f6"/><rect width="600" height="300" fill="url(#paper)"/>${group(40,(300-h)/2,body)}</svg>`
+}
+
+// Thermistors, thermowells and control loops
+function coefficients(t){
+ return [248,[0,1].map(i=>group(24+250*i,0,
+ label(110,31,i?t('Switching PTC','开关型 PTC'):'NTC',i?hot:teal,20)+
+ line('M20 56V191H208')+label(9,66,'R',steel,16)+label(201,211,'T',steel,16)+
+ line(i?'M30 167C120 169 135 175 154 126S165 75 196 61':'M30 61C50 132 89 162 196 172',i?hot:teal,4)
+ )).join('')+label(260,238,t('Typical shapes only','仅表示典型趋势'),steel,16)]
+}
+function ntcPlot(t){
+ return plotted(t,4.2,'kΩ',[['10 kΩ · B = 3950 K',teal,c=>ntcOhms(c)/1000]],[0,10,20,30],0,100)
+}
+function thermCheck(t){
+ return [244,[0,25,50].map((c,i)=>group(91+i*169,28,
+ chip(-67,3,134,87)+rect(-55,14,110,36,'#dfefea')+
+ label(0,39,(ntcOhms(c)/1000).toFixed(3),ink,21)+label(0,76,'kΩ',steel,17)+
+ line('M-21 90V132H-12M21 90V132H12',steel,4)+dot(0,132,14,[cool,teal,hot][i])+label(0,191,c+' °C')
+ )).join('')]
+}
+function divider(t){
+ return [284,line('M174 32V57M174 101V171M174 215V248M151 248H197M159 256H189M167 264H181',ink,3)+
+ rect(158,57,32,44,cool,3)+rect(158,171,32,44,teal,3)+line('M150 220L197 165H209',ink,3)+
+ label(174,23,'3.3 V')+label(138,85,'10 kΩ',cool,18,'end')+label(138,200,'NTC',teal,18,'end')+
+ line('M174 136H320',ink,3)+dot(174,136,6,hot)+rect(320,98,158,76,'#e0eaf0')+
+ label(399,125,t('Output','输出'),steel,17)+label(399,154,'1.650 V',ink,22)+label(221,203,'10 kΩ · 25 °C',teal,17,'start')]
+}
+function wellSection(t){
+ return [260,rect(36,131,448,99,'#d7eaf2')+
+ line('M36 125H204M304 125H484',steel,11)+
+ rect(203,48,102,79,steel,6)+rect(216,38,76,170,steel,12)+
+ rect(231,32,46,164,pale,8)+rect(242,10,24,183,ink,7)+dot(254,180,7,hot)+
+ line('M127 29H237M299 70H332M296 177H344',steel)+
+ label(121,35,t('Probe','探头'),ink,18,'end')+label(338,76,t('Connection','过程连接'),ink,17,'start')+
+ label(351,183,t('Well','套管'),ink,18,'start')+
+ line('M59 175H170M157 165L170 175L157 185',cool,3)+label(111,206,t('Flow','流动'),cool)+
+ label(260,251,t('Closed process end','接触介质的一端封闭'),steel,17)]
+}
+function wellFit(t){
+ return [250,dot(130,119,99,steel)+dot(130,119,72,pale)+dot(130,119,52,teal)+
+ line('M78 119H182','#fff',2)+dot(78,119,4,'#fff')+dot(182,119,4,'#fff')+
+ label(130,109,t('Probe','探头'),'#fff',17)+
+ line('M173 75L215 33H260',hot,2)+dot(173,75,5,hot)+
+ label(270,39,t('Radial gap','单侧间隙'),hot,18,'start')+label(270,70,'0.005 in',ink,21,'start')+
+ label(270,130,t('Bore','内孔')+'   0.260 in',steel,18,'start')+label(270,166,t('Probe','探头')+'  0.250 in',teal,18,'start')+
+ label(260,241,t('Clearance exaggerated','间隙已放大'),steel,16)]
+}
+function wake(t){
+ const vortices=Array.from({length:5},(_,i)=>group(221+61*i,i%2?164:78,line('M0 0q-9 -8 3 -14q18 0 15 17q-5 24 -30 16q-20 -8 -18 -32',i%2?cool:teal,3))).join('')
+ return [246,[70,122,174].map(y=>group(24,y,line('M0 0H47M35 -8L47 0L35 8',cool,3))).join('')+
+ dot(135,122,46,steel)+dot(135,122,25,pale)+vortices+label(136,33,t('Shank','杆部'))+
+ label(337,229,t('Alternating vortices','交替脱落的旋涡'),steel)]
+}
+function pidLoop(t){
+ return [241,chip(36,55,170,113)+label(121,39,t('Controller','控制器'))+
+ label(121,100,'SP   80 °C',teal,21)+label(121,136,'PV   76 °C',ink,21)+
+ rect(341,55,145,113,light)+label(413,39,t('Process','被控对象'))+line('M362 133h15l10 -27 18 35 18 -35 12 27h29',hot,5)+
+ line('M206 112H338M326 103L338 112L326 121',hot,3)+label(272,93,t('Demand','输出需求'),hot,16)+label(272,143,'35%',hot,19)+
+ line('M413 168V201H121V171M112 182L121 171L130 182',cool,3)+label(267,229,t('Measured temperature','实测温度'),cool)]
+}
+function windowPlot(t){
+ return [229,label(260,30,t('35% demand · 10 s period','输出需求 35% · 周期 10 s'))+
+ rect(50,60,147,89,teal,0)+rect(197,60,273,89,light,0)+label(124,111,t('On','接通')+' 3.5 s','#fff')+
+ label(333,111,t('Off','断开')+' 6.5 s')+line('M50 161H470M50 156V168M197 156V168M470 156V168')+
+ label(50,192,'0 s')+label(197,192,'3.5 s')+label(470,192,'10 s')]
+}
+function response(t){
+ return [248,rect(48,85,439,10,'#d8ede6',0)+line('M48 33V200H487')+line('M48 90H487',teal,2,dashed)+
+ line('M48 190H105C153 190 156 60 232 60S304 112 351 100S413 90 482 90',hot,4)+dot(232,60,5,hot)+label(92,171,'60 °C',ink,16)+
+ label(232,36,'86 °C',hot)+label(399,61,t('Target 80 °C','目标 80 °C'),teal,17)+label(266,229,t('Time','时间'),steel)+
+ label(70,36,'°C',steel,16)]
 }

@@ -11,14 +11,14 @@ A bare Pt100 has two ends. The sensing path may be a platinum film on a substrat
 # example|From voltage to a bath temperature
 Suppose a four-wire channel applies 0.500 mA and measures 54.867 mV across the element. Dividing millivolts by milliamps gives ohms.
 = 54.867 mV ÷ 0.500 mA = 109.734 Ω ≈ 25.00 °C
-This assumes negligible self-heating. Use the {pt100-resistance-chart|resistance table} for the curve and check the current against the probe data sheet. A thermocouple input measures a different signal. [1][2]
+This assumes negligible self-heating. Use the {pt100-resistance-chart|resistance table} for the curve and check the current against the probe data sheet. A thermocouple input measures a different signal. [1][2] An {thermistor|NTC thermistor} also changes resistance, but its resistance falls as it warms.
 # specify|Which details belong on the order?
 |Specify|Example|Why it matters
 |Element|Pt100, IEC 60751|Sets the conversion curve
 |Circuit|Single, three-wire|Must suit the input
 |Performance|Class A over the required span|Limits element deviation
 |Assembly|Stem, fitting, immersion and cable rating|Determines fit and usable range
-Check the {rtd-wiring|lead arrangement} and the {pt100-accuracy|class range} separately. A replacement with identical stem dimensions can still have a different electrical interface.
+Check the {rtd-wiring|lead arrangement} and the {pt100-accuracy|class range} separately. A replacement with identical stem dimensions can still have a different electrical interface. For a probe installed in a {thermowell|thermowell}, check the bore and usable depth against the probe drawing.
 # faq|Common questions
 ? Does a Pt100 deliver 4–20 mA?
 Only an assembly with a suitable transmitter can provide that signal. Look for a transmitter model and range before connecting a loop.
@@ -32,14 +32,14 @@ Pt100 感温元件有两个端点，可以采用基片上的铂薄膜，也可�
 # example|从测得的电压推算槽温
 假设四线制通道提供 0.500 mA 电流，在元件两端测得 54.867 mV。毫伏除以毫安，结果就是欧姆。
 = 54.867 mV ÷ 0.500 mA = 109.734 Ω ≈ 25.00 °C
-算例忽略自热。可查阅{pt100-resistance-chart|电阻分度表}换算温度，并根据探头资料核对激励电流。热电偶输入通道测量的信号不同。[1][2]
+算例忽略自热。可查阅{pt100-resistance-chart|电阻分度表}换算温度，并根据探头资料核对激励电流。热电偶输入通道测量的信号不同。[1][2] {thermistor|NTC 热敏电阻}同样靠电阻变化测温，但其阻值随温度升高而下降。
 # specify|订货时要说明哪些参数？
 |项目|示例|用途
 |感温元件|Pt100，IEC 60751|确定换算曲线
 |回路|单支三线制|匹配输入通道
 |性能|所需温区内达到 A 级|限定元件偏差
 |组件|杆径、接头、浸入深度与电缆耐温|核对安装和使用范围
-分别核对{rtd-wiring|引线形式}和{pt100-accuracy|精度等级适用范围}。两支探头的外形尺寸相同，电气接口仍可能不同。
+分别核对{rtd-wiring|引线形式}和{pt100-accuracy|精度等级适用范围}。两支探头的外形尺寸相同，电气接口仍可能不同。若装入{thermowell|保护套管}，还需对照探头图纸核对孔径和可用孔深。
 # faq|常见问题
 ? Pt100 能直接输出 4–20 mA 吗？
 需要配套变送器。接入电流回路前，先确认变送器型号和量程。
