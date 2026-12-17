@@ -57,6 +57,9 @@ if(one('#q')){
   ['calculators#wire-resistance',t('Resistance wire calculator','电阻丝阻值计算器'),'nichrome wire kanthal a1 resistance calculator chart ohm per foot Ω 镍铬丝 铁铬铝 电阻率','1'],
   ['calculators#cold-range',t('Cold resistance tolerance','冷态电阻公差范围'),'heating element resistance test interval ohm calculator 加热管 测试 误差','1'],
   ['calculators#dc-drop',t('DC cartridge heater power','直流单头加热管实际功率'),'voltage drop resistance power loss lead dc cartridge heater calculator 直流 压降 单头加热棒','1'],
+  ['calculators#heater-duty',t('Heater duty cycle and average power','加热器占空比与平均功率计算器'),'PID controller heating element electrical energy full load current duty cycle watts kWh 平均功率 加热器 电能 占空比','5'],
+  ['calculators#nichrome-power',t('Nichrome hot resistance and power calculator','镍铬丝热态电阻与功率计算器'),'nickel chromium NiCr Nikrothal 80 60 hot resistance factor wire temperature rated power 热态电阻 镍铬丝 功率 丝温','1'],
+  ['calculators#ir-array',t('Infrared heater array power density','红外加热阵列装机功率密度计算器'),'ceramic quartz heater infrared emitter array panel installed power density kW/m² 红外 陶瓷 石英 阵列 装机功率密度','1'],
   ['calculators#temperature-band',t('Temperature tolerance band calculator','温度允许偏差计算器'),'immersion heater control maximum deviation peak to peak temperature limits process tolerance 温控 允许偏差 峰峰值 读数 上下限','1'],
   ['calculators#bath-level',t('Bath liquid level and freeboard calculator','浴槽液位与剩余空高计算器'),'laboratory immersion heater displacement bath level rise water freeboard liquid 实验室 浴槽 液位 空高 排液体积','1'],
   ['calculators#cartridge-fit',t('Cartridge heater bore fit calculator','单头加热棒孔径配合计算器'),'hole size fit tolerance diametral clearance interference rod cartridge heater bore gap 单头加热管 公差 孔径 棒径 间隙 过盈','1'],
@@ -166,7 +169,7 @@ for(const box of all('.tool')){
  }
  reset.hidden=false
  reset.onclick=()=>{
-  for(const el of fields)if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=el.defaultValue
+  for(const el of fields)if(el.tagName==='SELECT')el.selectedIndex=Math.max(0,[...el.options].findIndex(o=>o.defaultSelected));else el.value=el.defaultValue
   compute()
  }
  box.addEventListener('input',compute)

@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={temperatureWindow,bathFill,toteHeat,metricLimits,cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={heaterPulse,niCrPower,ceramicPanel,quartzCompare,temperatureWindow,bathFill,toteHeat,metricLimits,cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -696,4 +696,39 @@ function metricLimits(t){
   rect(60,75,400,19,teal,4)+[60,460].map((x,i)=>line('M'+x+' 66V105',ink,2)+label(x,130,i?'7.97':'7.87',ink,19)).join('')+
   line('M330 58V151',hot,3)+dot(330,84,7,hot)+label(330,176,'5/16 in = 7.9375 mm',hot,18)+
   label(330,204,t('Nominal size only','仅表示标称值'),steel,16)]
+}
+
+function heaterPulse(t){
+ return [242,label(260,30,t('One 10 s cycle','一个 10 秒周期'),ink,20)+
+  rect(80,64,140,120,'#ffe6d8',0)+line('M80 55V184H480',steel,2)+
+  line('M80 64H220V184H480',hot,5)+
+  line('M80 142H480',teal,3,dashed)+label(345,127,t('840 W average','平均 840 W'),teal,18)+
+  label(69,69,'2.4 kW',ink,16,'end')+label(69,189,'0',ink,16,'end')+
+  label(150,107,t('On','接通'),hot,18)+label(350,87,t('Off','断开'),steel,18)+
+  [0,3.5,10].map(n=>label(80+40*n,216,n+' s',ink,18)).join('')]
+}
+function niCrPower(t){
+ return [248,label(25,30,t('Wire at 24 V','恒压 24 V'),ink,19,'start')+
+  label(494,30,t('Input power','输入功率'),ink,19,'end')+
+  [[t('Both at 20 °C','两种材料 · 20 °C'),1],['Nikrothal 80 · 800 °C',1.04],['Nikrothal 60 · 800 °C',1.10]].map(([name,f],i)=>{
+   const p=24**2/(10*f),color=[steel,teal,cool][i]
+   return group(25,63+i*63,label(0,0,name,ink,17,'start')+label(469,0,p.toFixed(2)+' W',color,18,'end')+
+    rect(0,11,470,17,light,4)+rect(0,11,470*p/60,17,color,4))
+  }).join('')]
+}
+function ceramicPanel(t){
+ return [234,label(260,29,t('Panel footprint · 520 × 140 mm','面板占地 · 520 × 140 mm'),ink,19)+
+  rect(26,52,468,126,'#e4f3fa',0)+line('M26 52H494V178H26Z',cool,3)+
+  Array.from({length:4},(_,i)=>group(143+i%2*234,83.5+Math.floor(i/2)*63,
+   rect(-110.25,-27,220.5,54,'#f9c492',5)+
+   line('M-96 -18H96M-96 18H96',hot,2)+label(0,6,'650 W',ink,17))).join('')+
+  label(260,213,'2.6 kW / 0.0728 m² = 35.71 kW/m²',teal,19)]
+}
+function quartzCompare(t){
+ const x=v=>42+v*43
+ return [241,label(260,28,t('Useful wavelength range · µm','有效波长范围 · µm'),ink,20)+
+  rect(x(2),43,x(8)-x(2),146,'#e0e9ee',1)+
+  [[t('Quartz','石英'),1.5,8,cool],[t('Ceramic','陶瓷'),2,10,teal]].map(([name,a,b,c],i)=>
+   group(0,72+76*i,label(x(a),0,name+' · '+a+'–'+b+' µm',c,18,'start')+rect(x(a),10,x(b)-x(a),21,c,4))).join('')+
+  line('M42 195H472',steel,2)+[0,2,4,6,8,10].map(v=>line('M'+x(v)+' 195v6',steel,2)+label(x(v),223,v,ink,16)).join('')]
 }

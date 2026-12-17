@@ -18,9 +18,10 @@ export function topicsFor(t){
    intro:t('Estimate the energy required by the process, check the available voltage and compare the heat transfer area of different elements.','从工艺热量需求出发，核对供电电压，再比较不同元件的有效传热面积。'),
    example:t('Can two 3 kW heaters run at different sheath temperatures?','两支 3 kW 加热管的护套温度会不同吗？'),
    answer:t('Yes. A 50 in² active area carries 60 W/in². With 100 in² the load falls to 30 W/in². Compare circulation, deposits and fluid properties before choosing between the two.','会。有效面积为 50 in² 时面负荷为 60 W/in²，面积增至 100 in² 后降至 30 W/in²。选型时还要比较循环、沉积和流体性质。'),
-   source:'low-watt-density-heating-element',tools:['heat-up','watt-density','bundle-density','u-bend','active-area','cartridge-density','cartridge-fit','drum-time','temperature-band','bath-level','dc-drop','wire-resistance','element-resistance','cold-range','air-duty'],
+   source:'low-watt-density-heating-element',tools:['heat-up','watt-density','bundle-density','u-bend','active-area','cartridge-density','cartridge-fit','drum-time','temperature-band','bath-level','dc-drop','wire-resistance','element-resistance','cold-range','air-duty','nichrome-power','ir-array'],
    groups:[
     [t('Wire and electrical checks','电阻丝与电气核对'),'heating-element nichrome-wire nichrome-wire-resistance kanthal-wire heating-element-resistance how-to-test-a-heating-element'],
+    [t('Element materials and infrared emitters','元件材料与红外辐射器'),'nichrome-heating-element ceramic-heating-element quartz-heating-element'],
     [t('Tubes and forced air','管状元件与强制送风'),'tubular-heater custom-heating-elements tubular-heater-cold-ends tubular-heater-watt-density finned-tubular-heater'],
     [t('Tanks and liquids','液槽与浸入加热'),'immersion-heater immersion-heater-sizing screw-plug-immersion-heater flanged-immersion-heater over-the-side-immersion-heater ptfe-immersion-heater oil-immersion-heater heater-sheath-materials low-watt-density-heating-element'],
     [t('Baths, containers and controls','浴槽、容器与温控'),'immersion-heater-with-temperature-control laboratory-immersion-heater drum-heater ibc-tote-immersion-heater'],
@@ -64,8 +65,8 @@ export function topicsFor(t){
    intro:t('Match the input and output to the equipment, plan a kiln or oven cycle and check heat flow through a mold.','按设备核对温控器输入输出，估算电窑和烘箱程序时长，或核算模具回路换热功率。'),
    example:t('What does 35% output mean over a ten-second period?','十秒周期内，35% 输出意味着什么？'),
    answer:t('An ideal time-proportional channel is on for 3.5 seconds and off for 6.5 seconds. For an analog output, read the configured signal range instead. Neither number alone gives the load temperature.','理想时间比例输出会接通 3.5 秒、断开 6.5 秒。模拟量输出应查设定的信号范围。仅凭输出百分比无法判断负载温度。'),
-   source:'pid-vs-on-off',tools:['ramp-soak','mold-heat','output-cycle'],
-   groups:[[t('From setpoint to response','从设定值到响应曲线'),'digital-temperature-controller pid-temperature-controller pid-vs-on-off pid-autotune'],
+   source:'pid-vs-on-off',tools:['ramp-soak','mold-heat','output-cycle','heater-duty'],
+   groups:[[t('From setpoint to response','从设定值到响应曲线'),'digital-temperature-controller pid-temperature-controller pid-controller-for-heating-element pid-vs-on-off pid-autotune'],
     [t('Ovens and kilns','烘箱与电窑'),'electric-kiln-temperature-controller pid-oven-temperature-controller'],
     [t('Molds and barrels','模具与料筒'),'mold-temperature-controller band-heater-temperature-controller']]
   }

@@ -1,5 +1,5 @@
 import {tcTypes} from './assets/math.mjs'
-import {alloys} from './assets/heaters.mjs'
+import {alloys,niCrFactors,niCrTemps} from './assets/heaters.mjs'
 import {calculate} from './assets/engineering.mjs'
 export function toolbox(t,url){
  const type=['type',t('Thermocouple type','分度号'),'K',tcTypes]
@@ -82,6 +82,15 @@ export function toolbox(t,url){
   'cartridge-density':[t('Cartridge heater watt density calculator','单头加热棒表面功率密度计算器'),'cartridge-heater-watt-density',
    t('Use the cylindrical body only. Enter both unheated lengths from the drawing. Defaults illustrate one termination design.','只计圆柱形管身。按图纸输入两端不发热长度。默认值仅演示一种结构。'),
    [['w',power[1],200,'W'],['d',diameter[1],9.93,'mm'],['l',t('Body length','管身长度'),100,'mm'],['endA',t('Lead-end cold length','引线端冷段'),9.5,'mm'],['endB',t('Tip-end cold length','封口端冷段'),6.4,'mm']]],
+  'heater-duty':[t('Heater duty cycle and average power','加热器占空比与平均功率计算器'),'pid-controller-for-heating-element',
+   t('The result is average electrical power for one resistive branch switched fully on or off. Use the actual on-state power and RMS voltage. Enter duty averaged over the stated time. Excludes phase-angle control.','计算单支纯电阻负载全通全断时的平均电功率。输入接通时的实际功率、电压有效值和给定时段的平均占空比。移相控制不适用。'),
+   [['watts',t('On-state power','接通功率'),2400,'W'],['volts',t('On-state voltage','接通电压'),240,'V'],['duty',t('Duty cycle','占空比'),35,'%'],['minutes',t('Elapsed time','持续时间'),30,'min']]],
+  'nichrome-power':[t('Nichrome hot resistance and power calculator','镍铬丝热态电阻与功率计算器'),'nichrome-heating-element',
+   t('Estimate power at a specified wire temperature and constant RMS voltage. Use the resistance at 20 °C. Assumes fixed geometry and uniform wire temperature. The listed temperatures are data points, not operating recommendations.','按指定丝温和恒定电压有效值估算功率。输入 20 °C 阻值，假定几何尺寸不变且丝温均匀。所列温度仅为材料数据点，允许工况需另行确认。'),
+   [['grade',t('Wire grade','电阻丝牌号'),'Nikrothal 80',Object.keys(niCrFactors)],['wireTemp',t('Wire temperature','丝温'),'800 °C',niCrTemps.map(c=>c+' °C')],['r20',t('Resistance at 20 °C','20 °C 电阻'),10,'Ω'],['volts',t('Applied voltage','施加电压'),24,'V']]],
+  'ir-array':[t('Infrared heater array power density','红外加热阵列装机功率密度计算器'),'ceramic-heating-element',
+   t('Divide installed electrical power by the rectangular array footprint, including gaps. Use identical emitters. The result cannot predict incident or absorbed radiation at the workpiece.','用总装机电功率除以含间隙的矩形阵列占地面积，假定各元件相同。结果不能预测工件表面接收或吸收的辐射。'),
+   [['count',t('Emitter count','元件数量'),4,''],['watts',t('Power per emitter','单件功率'),650,'W'],['width',t('Array width','阵列宽度'),520,'mm'],['height',t('Array height','阵列高度'),140,'mm']]],
   'temperature-band':[t('Temperature tolerance band calculator','温度允许偏差计算器'),'immersion-heater-with-temperature-control',
    t('The main result is the largest absolute deviation from the target. Enter the lowest and highest readings from one probe over the same observation period. The comparison excludes measurement uncertainty.','主结果为相对目标温度的最大绝对偏差。输入同一探头在观察时段内的最低与最高读数。比较结果未计入测量不确定度。'),
    [['target',t('Target','目标温度'),60,'°C'],['tol',t('Allowed deviation (±)','允许偏差（±）'),1,'°C'],['low',t('Lowest reading','最低读数'),59.4,'°C'],['high',t('Highest reading','最高读数'),61.3,'°C']]],
@@ -111,7 +120,7 @@ export function toolbox(t,url){
  const names={'reference-tables':t('Thermocouple reference tables','热电偶分度表')}
  const ids=Object.keys(tools).filter(id=>id!=='lookup')
  for(const id of ids)names['calculators#'+id]=tools[id][0]
- const field=([key,label,value,unit])=>`<label>${label}<span class="field">${Array.isArray(unit)?`<select data-field="${key}">${unit.map(s=>`<option>${s}</option>`).join('')}</select>`:`<input type="number" data-field="${key}" step="any" required value="${value}"><span>${unit}</span>`}</span></label>`
+ const field=([key,label,value,unit])=>`<label>${label}<span class="field">${Array.isArray(unit)?`<select data-field="${key}">${unit.map((s,i)=>`<option${i>0&&s===value?' selected':''}>${s}</option>`).join('')}</select>`:`<input type="number" data-field="${key}" step="any" required value="${value}"><span>${unit}</span>`}</span></label>`
  function articlePreset(id,article){
   let preset
   if(id==='cartridge-fit')preset=article==='metric-cartridge-heater'

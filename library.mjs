@@ -8,7 +8,14 @@ import {thermocoupleGuides} from './thermocouple-guides.mjs'
 import {selectionGuides} from './selection-guides.mjs'
 import {heaterSelection} from './heater-selection.mjs'
 import {applications} from './application-guides.mjs'
+import {elementGuides} from './element-guides.mjs'
 export const sources={
+ FTE:['Ceramicx','FTE · Full Trough Element, 26W30 technical sheet','https://www.ceramicx.com/download/18.3ba5bcad19ed4683e731b89/1784718340829/data_sheet_fte_26w30.pdf'],
+ FQE:['Ceramicx','FQE · Full Quartz Element, 26W30 technical sheet','https://www.ceramicx.com/download/18.3ba5bcad19ed4683e731b93/1784724813815/data_sheet_fqe_26w30.pdf'],
+ CXF:['Ceramicx','Full Trough Element · Embedded alloy and body construction','https://www.ceramicx.com/infrared-products/infrared-element/ceramic-element/ceramic-trough-element/full-trough-element-fte'],
+ CFH:['Tempco','Ceramic fiber heaters · Insulation and construction options','https://www.tempco.com/Ceramic-Fiber-Heaters.htm'],
+ QTE:['Tempco','Quartz tubular elements · Fused quartz and resistance coil','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Infrared-Heaters/Quartz-Tubular-Elements.htm'],
+ QSL:['Tempco','Sealed IR quartz lamps · Filament and reflector options','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Infrared-Heaters/Sealed-IR-Quartz-Lamps.htm'],
  JCO:['JULABO','CORIO C · Bath dimensions, temperature stability and cooling','https://www.julabo.com/en/products/heating-circulators/heating-immersion-circulators/corio-c'],
  JCD:['JULABO','CORIO CD · Optional pump set and external applications','https://www.julabo.com/en/products/heating-circulators/heating-immersion-circulators/corio-cd'],
  BTI:['BriskHeat','TTI immersion heaters · Online specifications and setpoint range','https://www.briskheat.com/products/tote-tank-ibc-immersion-heaters-tti'],
@@ -967,5 +974,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...thermocoupleGuides,
 ...selectionGuides,
 ...heaterSelection,
-...applications
+...applications,
+...elementGuides
 ]

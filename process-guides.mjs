@@ -368,7 +368,7 @@ ASME PTC 19.3 TW 涵盖特定的整棒机加工结构。公开说明将管材制
 这是一份送审资料清单。实际安装仍需具备相应资质的人员评估。`]
 },
 {
- slug:"pid-temperature-controller",
+ slug:"pid-temperature-controller",modified:"2026-12-17",
  subject:5,
  visual:"pidLoop",
  kind:2,
@@ -380,6 +380,7 @@ ASME PTC 19.3 TW 涵盖特定的整棒机加工结构。公开说明将管材制
  body:[`# display|Read three numbers together
 @ pidLoop|Heating example with a target of 80 °C and a reading of 76 °C. The temperature signal closes the loop. [1]
 The error SP − PV is +4 °C. If the panel also shows 35% output, that number describes the command to the output stage. It does not say how far the product has warmed. A time-proportional controller could translate 35% into 3.5 seconds on in a 10 second window. [2]
+To turn the duty reading into watts and energy, check the {pid-controller-for-heating-element|heater output and power example}.
 # terms|What does each term contribute?
 |Term|At an 80 °C set point
 |P|Responds immediately when PV falls to 76 °C
@@ -400,6 +401,7 @@ A wider proportional band generally means less gain. Check the controller's defi
 `# display|同时看懂三个数字
 @ pidLoop|加热示例的目标为 80 °C，实测为 76 °C。温度信号反馈到温控器形成闭环。[1]
 偏差 SP − PV 为 +4 °C。若面板还显示输出 35%，这个数表示送给输出级的指令，不能据此判断产品已经升温多少。时间比例控制器可把 35% 换算为每 10 秒接通 3.5 秒。[2]
+把占空比换算为瓦数和用电量，参阅{pid-controller-for-heating-element|加热器输出与功率算例}。
 # terms|三个控制项分别做什么？
 |控制项|设定为 80 °C 时的表现
 |比例 P|PV 降至 76 °C 时立即响应

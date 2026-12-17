@@ -1,7 +1,7 @@
 // Each article keeps section IDs in sync across editions.
 export const heaterArticles=[
 {
- slug:"nichrome-wire",subject:1,visual:"alloyHeat",kind:2,
+ slug:"nichrome-wire",modified:"2026-12-17",subject:1,visual:"alloyHeat",kind:2,
  refs:["N80","N60","H"],tool:"calculators#wire-resistance",
  tags:"nichrome wire heater resistance alloy NiCr 80 heating element melting point hot cold temperature coefficient 镍铬丝 电热丝 熔点",
  title:["What is nichrome wire? Grades, resistivity and heat","什么是镍铬电阻丝？牌号、电阻率与发热"],
@@ -16,6 +16,7 @@ Look for a grade, bare diameter and resistance per unit length at a stated tempe
 # hot|What happens to a 10 Ω sample?
 Take two samples trimmed to 10 Ω at 20 °C. Holding dimensions constant for this estimate, multiply by the resistivity factor at the wire temperature. At 800 °C, the predicted difference is 0.60 Ω. [1][2]
 @ alloyHeat|Starting at 10 Ω, the two samples reach an estimated 10.4 Ω and 11.0 Ω at 800 °C. [1][2]
+Compare the same samples at fixed voltage and fixed current in the {nichrome-heating-element|hot power example}.
 In a {tubular-heater|tubular element}, heat crosses compacted insulation and a sheath. The wire can be considerably hotter than the measured process. Ask for separate wire, sheath and termination limits. [3]
 # faq|Common questions
 ? Can I identify a grade from resistance alone?
@@ -34,6 +35,7 @@ It is an iron–chromium–aluminum alloy. See the {kanthal-wire|same-size compa
 # hot|10 Ω 样品升温后会怎样？
 取两段在 20 °C 均为 10 Ω 的电阻丝。估算时忽略热膨胀，分别乘以丝温对应的电阻率系数。到 800 °C 时两者相差约 0.60 Ω。[1][2]
 @ alloyHeat|均从 10 Ω 起算，升至 800 °C 后，估算阻值分别为 10.4 Ω 与 11.0 Ω。[1][2]
+在{nichrome-heating-element|热态功率算例}中，可对比这两支样品在恒压和恒流下的表现。
 在{tubular-heater|管状加热器}中，热量经过压实绝缘层与护套才能到达介质。丝温可能远高于工艺测温点，应分别核对电阻丝、护套和端子的温限。[3]
 # faq|常见问题
 ? 测一次阻值能确定牌号吗？
@@ -128,7 +130,7 @@ Kanthal 有多种合金产品，包括本页对比的两种。订单上应写明
 寿命还取决于实际金属温度、气氛与机械支撑。应索取相近运行周期下的使用记录。`]
 },
 {
- slug:"heating-element",subject:1,visual:"heatPath",kind:2,
+ slug:"heating-element",modified:"2026-12-17",subject:1,visual:"heatPath",kind:2,
  refs:["E","H","CAR","Q"],tool:"calculators#element-resistance",
  tags:"electric heating element how does a heating element work nichrome heating element industrial electric heater types watts energy 加热元件 发热体 原理",
  title:["How does an electric heating element work?","电加热元件如何工作？从电功率到工件温升"],
@@ -141,6 +143,7 @@ A 1 kW element energized continuously for 10 minutes receives 600 kJ. Suppose a 
 |Drilled metal block|Cartridge|Bore contact
 |Liquid tank|Immersed tube|Level and chemistry
 |Forced air|Finned tube|Minimum airflow
+|Radiant panel|{ceramic-heating-element|Ceramic emitter} or {quartz-heating-element|quartz cassette}|Exposure time and temperature profile
 A {cartridge-heater|cartridge heater} transfers heat through its cylindrical wall into a bore. A formed {tubular-heater|tubular element} can spread the same watts over several passes through a tank. The transfer area changes the local surface load. [2][3]
 # faq|Common questions
 ? How do I estimate the operating resistance?
@@ -157,6 +160,7 @@ In a typical sheathed tube, an internal coil generates heat. Compacted insulatio
 |带孔金属块|单头加热管|孔壁接触
 |液槽|浸入式加热管|液位及成分
 |强制送风|翅片管|最小风量
+|辐射面板|{ceramic-heating-element|陶瓷辐射器}或{quartz-heating-element|石英加热盒}|照射时间与温度分布
 {cartridge-heater|单头加热管}通过圆柱外壁向安装孔传热。弯制的{tubular-heater|管状元件}可沿槽内多个回程分布同样的功率。传热面积改变局部面负荷。[2][3]
 # faq|常见问题
 ? 如何估算工作电阻？

@@ -51,6 +51,7 @@ ThermalIndex 是一个中英双语工业测温和电加热知识库。正式域�
 - 铂电阻计算使用 `assets/platinum.mjs`。单独一行写 `!platinum-chart` 可插入分度表和 CSV 下载。构建时生成 `dist/assets/platinum.csv`，温度从 −200 到 850 °C，步长 1 °C。
 - 热敏电阻组件、封装、电路符号、安装与阶跃响应指南在 `thermistor-guides.mjs`。工具 `thermistor-response` 用一阶模型绘制升降温曲线。下载的 CSV 提供时间（秒）、温度（°C）与完成比例（%），包含指定的目标点。
 - 热敏电阻、保护套管与温控器指南在 `process-guides.mjs`，对应工具在 `assets/process.mjs`。构建时生成 `dist/assets/ntc-10k.csv`，列出 −40 至 100 °C 的两条固定 B 值估算曲线，步长 1 °C。具体元件请查厂家阻温表。
+- `element-guides.mjs` 收录加热器 PID 控制、镍铬元件和陶瓷与石英红外元件资料。`heater-duty` 只适用于纯电阻负载的全通全断控制。`nichrome-power` 按 Kanthal 两种牌号的离散丝温数据计算，默认丝温 800 °C。`ir-array` 的面积包含面板间隙和边距，结果为装机电功率密度。
 - `application-guides.mjs` 收录浸入式温控、实验室水浴、IBC 吨桶与公制加热棒的应用案例。`temperature-band` 计算极值对目标温度的最大绝对偏差。`bath-level` 按恒定自由液面面积估算放入工件后的空高。文章专用算例在 `toolbox.mjs` 的 `articlePreset` 中维护，重置后恢复工具默认参数。
 - `heater-selection.mjs` 收录单头加热棒、化学槽与桶加热选型资料。`cartridge-fit` 用孔径和发热段棒径的上下限计算直径间隙，`drum-time` 按实际装液量与平均净功率计算升温时间。
 - `selection-guides.mjs` 收录浸入加热器接口、定制元件与 K 型偶丝合金指南。`bundle-density` 输入整束 kW 和单支发热长度，假定各支均分功率且尺寸相同。`u-bend` 采用中心线半径，限于等长直段与整段发热的半圆弯。

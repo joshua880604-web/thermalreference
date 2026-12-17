@@ -8,10 +8,42 @@ export const wireRows=()=>Array.from({length:191},(_,i)=>{
   return [r.toFixed(5),(r*0.3048).toFixed(5)]
  })]
 })
+// Kanthal N80/N60 resistivity factors at common published wire temperatures.
+// The estimate holds geometry fixed. No interpolation beyond the tabulated points.
+export const niCrTemps=[20,100,200,300,400,500,600,700,800,900,1000,1100]
+export const niCrFactors={
+ 'Nikrothal 80':[1,1.01,1.02,1.03,1.04,1.05,1.04,1.04,1.04,1.04,1.05,1.06],
+ 'Nikrothal 60':[1,1.02,1.04,1.05,1.06,1.08,1.09,1.09,1.10,1.10,1.11,1.12]
+}
 export function heaterTool(id,v,t){
  const fail=(en,zh)=>({error:t(en,zh)})
  const pos=(...xs)=>xs.every(x=>x>0&&Number.isFinite(x))
  const show=(n,unit,d=3)=>(n>0&&n<10**(-d)?'<'+(10**(-d)).toFixed(d):n.toFixed(d))+' '+unit
+ if(id==='heater-duty'){
+  const {watts,volts,duty,minutes}=v
+  if(!pos(watts,volts,minutes)||!Number.isFinite(duty)||duty<0||duty>100)
+   return fail('Enter positive on-state watts, volts and time. Duty must be 0 to 100%.','接通功率、电压与时间须为正，占空比为 0% 至 100%。')
+  const avg=watts*(duty/100),energy=avg*minutes/60000,amps=watts/volts
+  if(!pos(amps)||duty>0&&!pos(avg,energy))return fail('Check the input magnitudes.','请核对输入数量级。')
+  return {value:show(avg,'W',1),detail:show(energy,'kWh')+t(' · Full-on current ',' · 全接通电流 ')+show(amps,'A',2)}
+ }
+ if(id==='nichrome-power'){
+  const {grade,wireTemp,r20,volts}=v
+  const i=niCrTemps.findIndex(c=>wireTemp===c+' °C')
+  if(!Object.hasOwn(niCrFactors,grade)||i<0||!pos(r20,volts))
+   return fail('Select an alloy and wire temperature. Enter positive resistance and voltage.','选择牌号与丝温，电阻和电压须为正。')
+  const factor=niCrFactors[grade][i],r=r20*factor,amps=volts/r,watts=volts*amps
+  if(!pos(r,amps,watts))return fail('Check the input magnitudes.','请核对输入数量级。')
+  return {value:show(watts,'W',2),detail:'Ct = '+factor.toFixed(2)+' · '+show(r,'Ω')+' · '+show(amps,'A')}
+ }
+ if(id==='ir-array'){
+  const {count,watts,width,height}=v
+  if(!Number.isSafeInteger(count)||!pos(count,watts,width,height))
+   return fail('Use a positive whole emitter count and positive watts and dimensions.','元件数量须为正整数，功率和尺寸须为正。')
+  const kw=count*watts/1000,area=width*height/1e6,density=kw/area
+  if(!pos(kw,area,density))return fail('Check the input magnitudes.','请核对输入数量级。')
+  return {value:show(density,'kW/m²',2),detail:show(kw,'kW')+t(' installed · ',' 装机功率 · ')+show(area,'m²',4)}
+ }
  if(id==='temperature-band'){
   const {target,tol,low,high}=v
   if(![target,tol,low,high].every(Number.isFinite)||tol<0||low>high||Math.min(low,target-tol)<-273.15)

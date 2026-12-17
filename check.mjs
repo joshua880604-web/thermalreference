@@ -318,6 +318,26 @@ for(const [voltage,watts] of [[12,'88.16'],[24,'110.59']]){
   assert.equal(run('dc-drop',{voltage,rated:120,loop:0}).value,'120.00 W')
 }
 assert.ok(run('dc-drop',{voltage:24,rated:120,loop:-0.5}).error)
+const dutyCase={watts:2400,volts:240,duty:35,minutes:30}
+assert.deepEqual(run('heater-duty',dutyCase),{value:'840.0 W',detail:'0.420 kWh · Full-on current 10.00 A'})
+assert.equal(run('heater-duty',{...dutyCase,duty:0}).value,'0.0 W')
+assert.equal(run('heater-duty',{...dutyCase,duty:100}).value,'2400.0 W')
+for(const x of [{duty:101},{duty:-1},{volts:0},{watts:0},{minutes:0},{duty:NaN}])assert.ok(run('heater-duty',{...dutyCase,...x}).error)
+const niCase={grade:'Nikrothal 80',wireTemp:'800 °C',r20:10,volts:24}
+assert.equal(run('nichrome-power',niCase).value,'55.38 W')
+assert.equal(run('nichrome-power',{...niCase,grade:'Nikrothal 60'}).value,'52.36 W')
+for(const [temp,a,b] of [[20,1,1],[100,1.01,1.02],[200,1.02,1.04],[300,1.03,1.05],[400,1.04,1.06],[500,1.05,1.08],[600,1.04,1.09],[700,1.04,1.09],[800,1.04,1.10],[900,1.04,1.10],[1000,1.05,1.11],[1100,1.06,1.12]]){
+ for(const [grade,factor] of [['Nikrothal 80',a],['Nikrothal 60',b]]){
+  const result=run('nichrome-power',{...niCase,grade,wireTemp:temp+' °C'})
+  assert.equal(result.value,(576/(10*factor)).toFixed(2)+' W')
+  assert.ok(result.detail.includes((10*factor).toFixed(3)+' Ω'))
+ }
+}
+for(const x of [{r20:0},{volts:-1},{grade:'toString'},{wireTemp:'850 °C'},{wireTemp:'1200 °C'}])assert.ok(run('nichrome-power',{...niCase,...x}).error)
+const irPanel={count:4,watts:650,width:520,height:140}
+assert.deepEqual(run('ir-array',irPanel),{value:'35.71 kW/m²',detail:'2.600 kW installed · 0.0728 m²'})
+assert.equal(run('ir-array',{...irPanel,height:160}).value,'31.25 kW/m²')
+for(const x of [{width:0},{height:-1},{count:1.5},{count:0},{watts:NaN}])assert.ok(run('ir-array',{...irPanel,...x}).error)
 const measure={target:60,tol:1,low:59.4,high:61.3}
 assert.deepEqual(run('temperature-band',measure),{value:'1.30 °C',detail:'Outside by 0.30 °C · Peak to peak 1.90 °C'})
 assert.equal(run('temperature-band',{...measure,high:60.9}).detail,'Inside by 0.10 °C · Peak to peak 1.50 °C')
