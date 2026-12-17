@@ -18,6 +18,7 @@ const modifiedPages=new Map()
 const revisions={
  '':'2026-12-17',topics:'2026-12-17',calculators:'2026-12-17',
  'topics/electric-heaters':'2026-12-17','topics/thermocouples':'2026-12-17',
+ 'calculators/cartridge-fit':'2026-12-17','calculators/drum-time':'2026-12-17',
  'calculators/bundle-density':'2026-12-17','calculators/u-bend':'2026-12-17'
 }
 const articleDate=a=>a.modified??a.published??initialDate

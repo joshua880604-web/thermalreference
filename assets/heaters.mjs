@@ -12,6 +12,27 @@ export function heaterTool(id,v,t){
  const fail=(en,zh)=>({error:t(en,zh)})
  const pos=(...xs)=>xs.every(x=>x>0&&Number.isFinite(x))
  const show=(n,unit,d=3)=>(n>0&&n<10**(-d)?'<'+(10**(-d)).toFixed(d):n.toFixed(d))+' '+unit
+ if(id==='cartridge-fit'){
+  const {bMin,bMax,hMin,hMax}=v
+  if(!pos(bMin,bMax,hMin,hMax)||bMin>bMax||hMin>hMax)
+   return fail('Enter positive diameters with each minimum at or below its maximum.','直径须为正，每组下限不得超过上限。')
+  const lo=bMin-hMax,hi=bMax-hMin
+  const mm=x=>x!==0&&Math.abs(x)<0.00005?x.toLocaleString('en-US',{maximumSignificantDigits:3,useGrouping:false}):x.toFixed(4)
+  const fit=hi<0?t('Interference at all limits','所有组合均过盈'):
+   lo<0?t('Possible interference','部分组合可能过盈'):
+   lo===0?t('Zero clearance possible','可能出现零间隙'):t('Positive clearance throughout','所有组合均有正间隙')
+  return {value:mm(lo)+' … '+mm(hi)+' mm',detail:fit+t(' · Diametral, before heating',' · 加热前直径间隙')}
+ }
+ if(id==='drum-time'){
+  const {unit,volume,rho,cp,rise,kw,loss}=v
+  if(!['US gal','L'].includes(unit)||!pos(volume,rho,cp,rise,kw)||!Number.isFinite(loss)||loss<0)
+   return fail('Use positive fill, density, specific heat, rise and power. Loss cannot be negative.','液量、密度、比热、温升和功率须为正，散热不能为负。')
+  if(loss>=kw)return fail('No net heating power. Check the average input and losses.','净加热功率不足，请核对平均输入功率与散热。')
+  const mass=volume*(unit==='US gal'?3.785411784:1)*rho
+  const energy=mass*cp*rise/3600,minutes=energy*60/(kw-loss)
+  if(!pos(mass,energy,minutes))return fail('Check the input magnitudes.','请核对输入数量级。')
+  return {value:show(minutes,'min',1),detail:show(mass,'kg',2)+' · '+show(energy,'kWh')+t(' to liquid · ',' 液体吸热 · ')+show(kw-loss,'kW')+t(' net',' 净功率')}
+ }
  if(id==='bundle-density'){
   const {kw,count,d,l}=v
   if(!Number.isSafeInteger(count)||!pos(kw,count,d,l))return fail('Enter a positive whole element count and positive power, diameter and length.','元件数量须为正整数，功率、管径和长度须为正。')

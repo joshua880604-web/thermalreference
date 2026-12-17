@@ -64,11 +64,11 @@ The two gaps are 240 − 150 = 90 mm and 75 − 40 = 35 mm. Lowering the heater 
 Record deposit depth and check for scale, corrosion, support movement and damage at the riser. Compare readings at the same fill, starting temperature and power. A slower warm-up alone cannot distinguish fouling from a larger batch. Arrange qualified isolation, cooling and inspection before any removal. [2]
 # faq|Common questions
 ? Can I move the heater to another liquid?
-Recheck all wetted parts against concentration, temperature and cleaning chemicals. Confirm allowable surface load with the supplier. See {heater-sheath-materials|sheath selection}. [3]
+For chemical baths, identify the {ptfe-immersion-heater|heated surface and guard materials}. Recheck all wetted parts against concentration, temperature and cleaning chemicals. Confirm allowable surface load with the supplier. See {heater-sheath-materials|sheath selection}. [3]
 ? Is the normal fill line enough?
 Include pump-down, displacement when baskets leave the bath, waves and the minimum level during circulation. A local low point can expose a tube.
 ? What if the cover cannot open far enough?
-Check the removal path on the drawing. If there is no top access, compare a {flanged-immersion-heater|side-entry bundle} with its own withdrawal clearance.`,
+For drums with a bung opening, compare an {drum-heater|external blanket and a bung heater}. Check the removal path on the drawing. If there is no top access, compare a {flanged-immersion-heater|side-entry bundle} with its own withdrawal clearance.`,
 `# geometry|哪种形状适合这个槽？
 L 形结构把发热管布置在槽底附近，适合液面较低的工况。立式侧挂结构占用的底部空间较少，但上部冷段必须适应液位变化。两种结构都要检查槽盖、料篮、搅拌器及吊出路径。[1]
 @ sideLevel|以槽底为零点。最低工作液位时，发热段最高点上方仍有 90 mm 液体，但下方与沉积层之间仅有 35 mm 间隙。
@@ -83,11 +83,11 @@ L 形结构把发热管布置在槽底附近，适合液面较低的工况。立
 记录沉积层厚度，检查结垢、腐蚀、支架移位和立管损伤。比较升温时间时，保持装液量、初温和功率一致。仅凭升温变慢很难区分结垢与装液量增加。拆出前由合格人员完成能源隔离、冷却和检查。[2]
 # faq|常见问题
 ? 可以换一种液体使用吗？
-按浓度、温度和清洗剂重新核对所有接液件，并向厂家确认允许表面负荷。参阅{heater-sheath-materials|护套选材}。[3]
+在化学槽中先区分{ptfe-immersion-heater|发热表面和防护罩的材质}。按浓度、温度和清洗剂重新核对所有接液件，并向厂家确认允许表面负荷。参阅{heater-sheath-materials|护套选材}。[3]
 ? 只看正常液位够吗？
 还要考虑抽液、料篮移出后的液位下降、波动和循环时的最低液位。局部液面下降也可能使发热管外露。
 ? 槽盖开度不够怎么办？
-在图纸上检查拆卸路径。顶部空间不足时可评估{flanged-immersion-heater|侧向插入的法兰管束}，同时检查水平抽出距离。`]
+带桶口的容器可比较{drum-heater|外包加热毯与桶口浸入式加热器}。在图纸上检查拆卸路径。顶部空间不足时可评估{flanged-immersion-heater|侧向插入的法兰管束}，同时检查水平抽出距离。`]
 },
 {
  slug:'screw-plug-immersion-heater',published:'2026-12-17',subject:1,kind:0,visual:'plugBore',refs:['PL','LV'],tool:'calculators#heat-up',

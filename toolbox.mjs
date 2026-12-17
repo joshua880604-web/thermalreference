@@ -82,6 +82,12 @@ export function toolbox(t,url){
   'cartridge-density':[t('Cartridge heater watt density calculator','单头加热棒表面功率密度计算器'),'cartridge-heater-watt-density',
    t('Use the cylindrical body only. Enter both unheated lengths from the drawing. Defaults illustrate one termination design.','只计圆柱形管身。按图纸输入两端不发热长度。默认值仅演示一种结构。'),
    [['w',power[1],200,'W'],['d',diameter[1],9.93,'mm'],['l',t('Body length','管身长度'),100,'mm'],['endA',t('Lead-end cold length','引线端冷段'),9.5,'mm'],['endB',t('Tip-end cold length','封口端冷段'),6.4,'mm']]],
+  'cartridge-fit':[t('Cartridge heater bore fit calculator','单头加热棒孔径配合计算器'),'cartridge-heater-mounting',
+   t('Use actual minimum and maximum diameters at the same temperature. A negative difference means interference. Check the maximum clearance against the supplier’s chart for your load and block temperature.','输入同一温度下孔径和棒径的实际尺寸上下限。负值表示过盈。按表面负荷和金属块温度，用供应商曲线核对最大间隙。'),
+   [['bMin',t('Minimum bore','最小孔径'),10,'mm'],['bMax',t('Maximum bore','最大孔径'),10.02,'mm'],['hMin',t('Minimum sheath Ø','最小棒径'),9.88,'mm'],['hMax',t('Maximum sheath Ø','最大棒径'),9.98,'mm']]],
+  'drum-time':[t('Drum heater warm-up time calculator','桶内液体升温时间计算器'),'drum-heater',
+   t('Enter actual fill. Switching units reinterprets the number. Use average input and heat loss over the warm-up. Assumes a well-mixed liquid, constant properties, no phase change and negligible drum heat capacity.','输入实际装液量。切换单位时数字保持不变。输入升温期间平均功率与平均散热。假定液体混合均匀、物性恒定、无相变，忽略桶体吸热。'),
+   [['unit',t('Fill unit','液量单位'),'US gal',['US gal','L']],['volume',t('Liquid fill','实际装液量'),40,''],['rho',t('Density','密度'),1,'kg/L'],['cp',t('Specific heat','比热容'),4.18,'kJ/(kg·K)'],['rise',t('Temperature rise','温升'),20,'°C'],['kw',t('Average input','平均输入功率'),2,'kW'],['loss',t('Average heat loss','平均散热'),0.25,'kW']]],
   'bundle-density':[t('Immersion heater bundle watt density calculator','浸入式管束表面功率密度计算器'),'flanged-immersion-heater',
    t('Use identical, equally powered round elements. Count each U once. Include both heated legs and any heated bend in the length per element. The result is a surface average, not a fluid limit.','各支圆管尺寸和功率相同。一个 U 算一支，单支发热长度包括两条发热直段和发热弯段。结果为表面平均值，介质允许值需另查。'),
    [['kw',t('Total bundle power','整束总功率'),12,'kW'],['count',t('Element count','发热元件数量'),6,''],diameter,['l',t('Heated length per element','单支发热长度'),1000,'mm']]],
@@ -109,6 +115,7 @@ export function toolbox(t,url){
   return `<section class="tool" id="${id}" aria-label="${name}"><div class="toolHead"><h2>${inline==='detail'?t('Inputs and result','输入与结果'):name}</h2><button type="button" class="resetTool" hidden>${t('Reset','重置')}</button></div>
   ${help?'<p>'+help+'</p>':''}<div class="fields">${fields.map(field).join('')}</div>
   <output aria-live="polite" aria-atomic="true"><strong>${value}</strong><span>${detail}</span></output>
+  ${inline===true&&id==='cartridge-fit'?`<div class="presets"><button type="button" hidden data-example='{"bMin":3.175,"bMax":3.2,"hMin":3.048,"hMax":3.1496}'>${t('Try the ⅛ inch example','代入 ⅛ 英寸算例')}</button></div>`:''}
   <noscript>${t('Example values shown. Enable JavaScript to recalculate.','当前为默认算例，开启 JavaScript 可重新计算。')}</noscript>
   ${link?`<a class="textlink" href="${link}">${t('Compare examples and see the formula','比较算例与查看公式')}</a>`:''}
   ${!inline&&slug?`<a class="textlink" href="${url('articles/'+slug)}">${t('Read the guide','阅读指南')}</a>`:''}</section>`

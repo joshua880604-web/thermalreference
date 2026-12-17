@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -623,4 +623,41 @@ function alloyPair(t){
  line('M29 110L63 87H207',hot,4)+line('M29 110L63 133H207',cool,4)+dot(29,110,6)+
  label(129,78,'Ni–Cr  +',hot,18)+label(129,158,i?'Cu–Ni  −':'Ni–Al  −',cool,18)+
  label(122,211,emf(k,100).toFixed(3)+' mV',ink,23))).join('')]
+}
+
+function cartridgeCores(t){
+ return [254,[0,1].map(i=>group(133+i*254,0,
+  label(0,27,i?t('Wound core','芯体外绕式'):t('Coils in holes','孔内穿丝式'),ink,19)+
+  dot(0,131,88,steel)+dot(0,131,78,'#f1e8ce')+dot(0,131,i?55:67,'#d9c9a3')+
+  Array.from({length:i?24:6},(_,n)=>{
+   const a=n*2*Math.PI/(i?24:6),r=i?65:41,x=r*Math.cos(a),y=131+r*Math.sin(a)
+   return (i?'':dot(x,y,16,'#fff'))+dot(x,y,i?6:9,hot)
+  }).join('')+label(0,137,i?'MgO':t('Core','芯体'),ink,15)+
+  label(0,244,i?t('Compacted MgO','压实氧化镁'):t('Ceramic insulator','陶瓷绝缘件'),steel,17))).join('')]
+}
+function miniLimits(t){
+ return [239,label(23,30,t('Bore − sheath','孔径 − 棒径'),ink,18,'start')+
+  label(496,30,t('Clearance','直径间隙'),ink,18,'end')+
+  [[3.175,3.1496],[3.2,3.048]].map(([b,h],i)=>{
+   const gap=b-h
+   return group(0,61+i*91,label(23,12,b.toFixed(4)+' − '+h.toFixed(4),steel,18,'start')+
+    label(496,12,gap.toFixed(4)+' mm',i?cool:teal,20,'end')+
+    rect(23,28,474,21,light,5)+rect(23,28,474*gap/0.16,21,i?cool:teal,5))
+  }).join('')]
+}
+function bathLayers(t){
+ return [248,rect(18,82,484,124,'#d8ecf7',0)+line('M18 82H502',cool,2,dashed)+
+  label(131,29,t('PTFE coil','PTFE 盘管'),ink,19)+label(374,29,t('Quartz + guard','石英管与防护罩'),ink,19)+
+  rect(103,44,58,23,ink,4)+line('M117 64V96H74Q54 96 54 111T74 126H177Q197 126 197 141T177 156H74Q54 156 54 171T74 186H201Q222 186 222 166V83Q222 61 201 61H147',teal,9)+
+  rect(340,44,69,23,ink,4)+rect(354,67,41,117,steel,15)+rect(360,67,29,110,'white',12)+
+  line('M322 78V192H427V78',teal,7)+[95,120,145,170].map(y=>line('M322 '+y+'h105',teal,5)).join('')+
+  label(131,233,t('Heated surface','发热表面'),teal,17)+label(374,233,t('Open PTFE guard','开孔式 PTFE 护罩'),teal,17)]
+}
+function drumLoads(t){
+ return [255,[40,55].map((v,i)=>group(135+250*i,0,
+  label(0,29,v+' US gal',ink,21)+rect(-78,47,156,143,steel,12)+rect(-73,52,146,133,'white',8)+
+  rect(-73,185-120*v/55,146,120*v/55,'#a9dbe8',5)+
+  [78,156].map(y=>rect(-83,y,166,6,steel,3)).join('')+
+  label(0,135,(v*3.785411784).toFixed(1)+' L',ink,19)+
+  label(0,228,(v*3.785411784*4.18*20/105).toFixed(1)+' min',cool,22))).join('')]
 }

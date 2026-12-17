@@ -6,7 +6,18 @@ import {rtdGuides} from './rtd-guides.mjs'
 import {controlGuides} from './control-guides.mjs'
 import {thermocoupleGuides} from './thermocouple-guides.mjs'
 import {selectionGuides} from './selection-guides.mjs'
+import {heaterSelection} from './heater-selection.mjs'
 export const sources={
+ LD:['Tempco','Low-density cartridge heaters · Ceramic insulation and end disc','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Cartridge-Heaters/Low-Density-Cartridge-Heaters.htm'],
+ HD:['Tempco','Hi-density cartridge heaters · Coil position and swaged MgO insulation','https://www.tempco.com/Hi-Density-Cartridge-Heaters.htm'],
+ MNC:['Tempco','Hi-density miniature cartridge heaters · Dimensional specifications and Type M3 ratings','https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityMiniatureCartridgeCatalogPages.pdf'],
+ TFP:['Chemours','Teflon™ fluoropolymer resins · PTFE, PFA and FEP','https://www.teflon.com/en/products/resins'],
+ TMT:['Tempco','TMT01 · PTFE single-element coil heater, application temperatures','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Tank-Heaters/-Fluoropolymer-PTFE-Single-Element-Coil-Heater-TMT01.htm'],
+ QU:['Tempco','KMH · Quartz tube heaters and guard options','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Tank-Heaters/-Quartz-Single-and-Triple-Tube-Style-Heaters.htm'],
+ DIB:['Tempco','Blanket drum heaters · Heated area and control ranges','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Drum-Heaters/Blanket-Drum-Heaters.htm'],
+ DBN:['Tempco','Silicone rubber drum and pail heaters · Applications','https://www.tempco.com/Silicone-Rubber-Drum-and-Pail-Heaters.htm'],
+ DIS:['Tempco','Drum immersion heaters · Metal drums, bung opening and heated riser','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Drum-Heaters/Drum-Immersion-Heaters.htm'],
+ NGL:['NIST','Guide to the SI · Appendix B.8, US liquid gallons to liters','https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8'],
  IC:['Tempco','Immersion Cartridge Heaters · Fittings, sheath and termination temperature ratings','https://www.tempco.com/Immersion-Cartridge-Heaters.htm'],
  SK:['Skutt','KilnMaster · ConeFire and Ramp/Hold controls','https://skutt.com/ceramic-kilns/features-benefits/the-controller/'],
  SKM:['Skutt','KilnMaster operating manuals by manufacturing date','https://skutt.com/skutt-resources/manuals/kilnmaster-manuals/'],
@@ -567,7 +578,7 @@ IEC 60584-3 规定了适用范围内延长型和补偿型电缆的标识及制�
 核对仪表允许的最大信号源电阻、线径与长度对应的回路电阻，以及沿线的电气干扰。单靠长度无法判断测量精度。`]
 },
 {
- slug:'cartridge-heater-mounting',img:11,subject:1,kind:0,refs:['MET','FIT','CA'],tool:'calculators#watt-density',tags:'cartridge heater mounting installation install how to bore hole size tolerance clearance mold die fit watt density 单头加热管 模具 加热棒 孔径 单端 间隙 安装 配合',
+ slug:'cartridge-heater-mounting',modified:'2026-12-17',img:11,subject:1,kind:0,refs:['MET','FIT','CA'],tool:'calculators#cartridge-fit',tags:'cartridge heater mounting installation install how to bore hole size tolerance clearance mold die fit watt density 单头加热管 模具 加热棒 孔径 单端 间隙 安装 配合',
  alt:['Cartridge heater beside the machined bore in a metal block','单头加热棒与金属块上的加工孔'],
  title:['Cartridge heater mounting and bore fit','单头加热棒安装与孔径配合怎么算？'],
  intro:['For a cartridge heater in a metal block, calculate the largest diametral clearance by subtracting the smallest heater diameter from the largest bore. Use dimensions on the heated section. The acceptable fit depends on watt density, block temperature and the manufacturer’s data for that heater series.','单头加热棒装入金属块时，最大直径间隙等于最大孔径减去最小棒径。棒径应取发热段尺寸。允许间隙取决于表面功率密度、金属块温度以及对应产品系列的制造商数据。'],
@@ -580,6 +591,8 @@ The dimensional table for Tempco's metric Hi-Density series lists 9.93 ± 0.05 m
 |Illustrative bore|10.00 mm|10.02 mm
 |Diametral clearance|0.02 mm|0.14 mm
 The tightest combination is 10.00 − 9.98 = 0.02 mm. The loosest is 10.02 − 9.88 = 0.14 mm. Use the latter when checking the maximum fit on the manufacturer's chart. Even if the rod were perfectly centered, each radial gap would be only half the diametral clearance. [2]
+! cartridge-fit
+For the smaller preset, see how a {miniature-cartridge-heater|⅛ inch heater drawing} translates into metric limits.
 # load|Check the clearance against the heat load
 Trace the {cartridge-heater|active zone on the heater drawing} before measuring the bore.
 Consider an illustrative 200 W, 100 mm heater. For the standard Type N termination in Tempco's example, the cold lengths are 9.5 and 6.4 mm. That leaves 84.1 mm of active length. With a representative diameter of 9.93 mm, the mean surface loading is 7.62 W/cm². [2]
@@ -601,6 +614,8 @@ Tempco 公制 Hi-Density 系列尺寸表中，标称 10 mm 的实际棒径为 9.
 |示例孔径|10.00 mm|10.02 mm
 |直径间隙|0.02 mm|0.14 mm
 最紧配合为 10.00 − 9.98 = 0.02 mm。最松配合为 10.02 − 9.88 = 0.14 mm。核对厂商曲线上的最大配合间隙时取后者。即使棒体完全居中，每侧径向间隙也只有直径间隙的一半。[2]
+! cartridge-fit
+较小规格的算例见{miniature-cartridge-heater|⅛ 英寸微型加热棒图纸的公制换算}。
 # load|结合热负荷检查配合间隙
 测量安装孔之前，先在{cartridge-heater|单头加热管图纸}上确定发热段位置。
 假设加热棒功率为 200 W，总长为 100 mm。按 Tempco 算例中的标准 N 型引出结构，两端冷段分别为 9.5 和 6.4 mm，有效发热长度为 84.1 mm。取代表性外径 9.93 mm，平均表面功率密度为 7.62 W/cm²。[2]
@@ -941,5 +956,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...rtdGuides,
 ...controlGuides,
 ...thermocoupleGuides,
-...selectionGuides
+...selectionGuides,
+...heaterSelection
 ]

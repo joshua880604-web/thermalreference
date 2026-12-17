@@ -318,6 +318,19 @@ for(const [voltage,watts] of [[12,'88.16'],[24,'110.59']]){
   assert.equal(run('dc-drop',{voltage,rated:120,loop:0}).value,'120.00 W')
 }
 assert.ok(run('dc-drop',{voltage:24,rated:120,loop:-0.5}).error)
+const boreLimits={bMin:10,bMax:10.02,hMin:9.88,hMax:9.98}
+assert.equal(run('cartridge-fit',boreLimits).value,'0.0200 … 0.1400 mm')
+assert.equal(run('cartridge-fit',{bMin:3.175,bMax:3.2,hMin:3.048,hMax:3.1496}).value,'0.0254 … 0.1520 mm')
+assert.equal(run('cartridge-fit',{...boreLimits,hMax:10.00001}).value,'-0.00001 … 0.1400 mm')
+assert.match(run('cartridge-fit',{...boreLimits,hMax:10.01}).detail,/Possible interference/)
+assert.match(run('cartridge-fit',{...boreLimits,hMax:10}).detail,/Zero clearance/)
+assert.match(run('cartridge-fit',{...boreLimits,hMin:10.05,hMax:10.08}).detail,/Interference at all limits/)
+for(const x of [{bMax:9.9},{hMin:10},{hMin:0},{bMin:NaN}])assert.ok(run('cartridge-fit',{...boreLimits,...x}).error)
+const drumBatch={unit:'US gal',volume:40,rho:1,cp:4.18,rise:20,kw:2,loss:0.25}
+assert.equal(run('drum-time',drumBatch).value,'120.6 min')
+assert.equal(run('drum-time',{...drumBatch,volume:55}).value,'165.8 min')
+assert.deepEqual(run('drum-time',{...drumBatch,volume:151.41647136,unit:'L'}),run('drum-time',drumBatch))
+for(const x of [{unit:'gal'},{volume:0},{loss:2},{loss:2.5},{loss:-1},{loss:null},{cp:0},{rho:-1},{rise:0},{kw:NaN}])assert.ok(run('drum-time',{...drumBatch,...x}).error)
 const bundle={kw:12,count:6,d:10,l:1000}
 assert.deepEqual(run('bundle-density',bundle),{value:'6.366 W/cm²',detail:'41.072 W/in² · 1885.0 cm² · 2000.0 W per element'})
 assert.equal(run('bundle-density',{...bundle,count:4}).value,'9.549 W/cm²')

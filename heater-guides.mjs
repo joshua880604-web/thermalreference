@@ -282,6 +282,7 @@ Use the area definition of the supplier’s curve. Request the minimum velocity,
  body:[`# layout|Where should the heat go?
 Heated platens, sealing jaws and molds need heat near the working surface. A heater can fit the hole while its active section extends into a gap between plates. Mark each joint and relief on a section drawing before selecting the body length. [1][2]
 @ cartridgeBody|Example of a 100 mm body in a block. The shaded section shows the heat-producing zone. Lead clearance lies outside the body.
+For a ceramic or swaged design, compare the {ceramic-cartridge-heater|wire position and insulation}. With {miniature-cartridge-heater|miniature heaters}, check the actual diameter limits before converting nominal inch sizes.
 # example|Check a 100 mm drawing
 For a design with 9.5 mm unheated at the lead end and 6.4 mm at the tip, the active interval runs from 9.5 to 93.6 mm. A relief from 80 to 90 mm would interrupt contact across 10 mm of that interval. Review the location with the supplier before ordering. [2]
 |Send with the order|Why it matters
@@ -299,6 +300,7 @@ Calculate the {cartridge-heater-watt-density|surface load} and check the {cartri
 `# layout|热量要送到哪里？
 热压板、封口夹和模具需要在工作面附近供热。即使加热管能插进孔，发热段也可能跨过板间空隙。确定管长前要在剖面图上标出接缝和避空槽。[1][2]
 @ cartridgeBody|100 mm 管身装入金属块的示意图。色块表示发热区，引线净空另计。
+比较陶瓷芯和缩管结构时，先看{ceramic-cartridge-heater|电阻丝位置与绝缘方式}。选用{miniature-cartridge-heater|微型加热棒}时，应核对实际外径上下限，再换算英制尺寸。
 # example|核算一张 100 mm 图纸
 假设引线端冷段为 9.5 mm，封口端为 6.4 mm，从引线端算起，发热区覆盖 9.5 至 93.6 mm。若在 80 至 90 mm 有避空槽，发热段就有 10 mm 失去接触。订货前应与厂家复核位置。[2]
 |订货资料|用途
@@ -315,10 +317,10 @@ Calculate the {cartridge-heater-watt-density|surface load} and check the {cartri
 先计算{cartridge-heater-watt-density|表面负荷}并核对{cartridge-heater-with-controller|测温位置}。发热速度可能超过金属块的吸热能力。[3]`]
 },
 {
- slug:"cartridge-heater-with-controller",subject:1,visual:"sensePoint",kind:0,
+ slug:"cartridge-heater-with-controller",modified:"2026-12-17",subject:1,visual:"sensePoint",kind:0,
  refs:["MET","omron","CA"],tool:"calculators#output-cycle",
  tags:"cartridge heater with controller cartridge heater controller built in thermocouple sensor temperature control PID TK1 TK2 TK3 内置热电偶 控温 加热棒",
- title:["Cartridge heater with controller and thermocouple","单头加热管如何匹配温控器和热电偶"],
+ title:["Cartridge heater with thermocouple and controller selection","内置热电偶的单头加热管如何匹配温控器？"],
  intro:["A cartridge heater with a thermocouple can report the temperature of its tip, core or nearby metal. Choose the feedback point according to the temperature the process must hold. Then match the sensor input, controller output and power stage separately.","单头加热管配热电偶后，可测量端部、芯部或附近金属的温度。先根据工艺要保持的温度选择反馈点，再分别匹配传感器输入、控制器输出及功率级。"],
  body:[`# junction|Which temperature is on the display?
 In Tempco’s metric series, TK1, TK2 and TK3 all use Type K thermocouples. Their junctions occupy different positions. Check the suffix against the manufacturer’s drawing. These codes are specific to that series. [1]
@@ -329,6 +331,12 @@ In Tempco’s metric series, TK1, TK2 and TK3 all use Type K thermocouples. Thei
 @ sensePoint|Alternative sensor positions. The embedded core sensor and the work surface can follow very different temperature histories. [1]
 # loop|A sealing jaw that runs cold
 Suppose the core reads 180 °C while a calibrated working-face probe reads 155 °C. Record both through warm-up and a production cycle. A changing difference points to thermal lag or changing load. A fixed 25 °C offset could overheat the jaw during idle periods. [1][3]
+Use synchronized readings with the same part and cycle timing. Calculate core minus face at each stage. This example uses a core sensor for observation only.
+|Cycle stage|Core|Working face|Difference
+|End of warm-up|180 °C|155 °C|+25 °C
+|After idle soak|180 °C|176 °C|+4 °C
+|Under load|181 °C|159 °C|+22 °C
+Adding 25 °C to the idle face reading would imply 201 °C at the core, 21 °C above its actual reading. Verify the sensor pair together at equilibrium before interpreting the changing gap. Review thermal contact, {cartridge-heater-mounting|bore clearance} and cycle load.
 Confirm the input type and junction grounding, then identify whether the {pid-temperature-controller|controller} provides a contact, drive signal or analog command. Confirm load ratings and independent overtemperature protection with the equipment designer. [2]
 # faq|Common questions
 ? Can a core sensor control product temperature directly?
@@ -346,6 +354,12 @@ Tempco 公制系列的 TK1、TK2 和 TK3 都采用 K 型热电偶，测量端位
 @ sensePoint|不同测点示意。内置芯部测点与工作面温度随时间的变化可能差异很大。[1]
 # loop|封口面温度偏低怎么办？
 假设芯部显示 180 °C，已校准的工作面探头读到 155 °C。应记录整个升温和生产周期的两路数据。若差值变化，可能与热滞后或负载变化有关。固定补偿 25 °C 可能导致设备空闲时过热。[1][3]
+同一工件、同一周期内同步读取两路温度，各阶段均用芯部温度减去工作面温度。本例芯部测点仅供观察。
+|周期阶段|芯部|工作面|温差
+|升温结束|180 °C|155 °C|+25 °C
+|空闲均热后|180 °C|176 °C|+4 °C
+|带载时|181 °C|159 °C|+22 °C
+若将空闲时的工作面读数加上 25 °C，就会推算出芯部为 201 °C，比实测高 21 °C。分析温差变化前，先在热平衡条件下对比两支传感器，再复核热接触、{cartridge-heater-mounting|孔径配合}和周期负载。
 先确认输入分度号与测量端接地形式，再核对{pid-temperature-controller|温控器}提供触点、驱动信号还是模拟量。负载额定参数及独立超温保护需与设备设计人员确认。[2]
 # faq|常见问题
 ? 芯部传感器能直接代表产品温度吗？
