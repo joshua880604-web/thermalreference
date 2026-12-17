@@ -18,6 +18,7 @@ const modifiedPages=new Map()
 const revisions={
  '':'2026-12-17',topics:'2026-12-17',calculators:'2026-12-17',
  'topics/electric-heaters':'2026-12-17','topics/thermocouples':'2026-12-17',
+ 'calculators/temperature-band':'2026-12-17','calculators/bath-level':'2026-12-17',
  'calculators/cartridge-fit':'2026-12-17','calculators/drum-time':'2026-12-17',
  'calculators/bundle-density':'2026-12-17','calculators/u-bend':'2026-12-17'
 }
@@ -162,7 +163,7 @@ for (const lang of [0,1]) {
    else if(line.startsWith('# ')){
     const [id,label]=text.split('|')
     parts.push(label ? `<h2 id="${id}">${esc(label)}</h2>` : `<h2>${esc(text)}</h2>`)
-   }else if(line.startsWith('! ')) parts.push(tool(text,true))
+   }else if(line.startsWith('! ')) parts.push(tool(text,true,a.slug))
    else if(line.startsWith('@ ')){
     const divider=text.indexOf('|')
     if(divider<1)throw new Error('Missing figure caption in '+a.slug)

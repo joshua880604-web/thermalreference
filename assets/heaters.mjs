@@ -12,6 +12,29 @@ export function heaterTool(id,v,t){
  const fail=(en,zh)=>({error:t(en,zh)})
  const pos=(...xs)=>xs.every(x=>x>0&&Number.isFinite(x))
  const show=(n,unit,d=3)=>(n>0&&n<10**(-d)?'<'+(10**(-d)).toFixed(d):n.toFixed(d))+' '+unit
+ if(id==='temperature-band'){
+  const {target,tol,low,high}=v
+  if(![target,tol,low,high].every(Number.isFinite)||tol<0||low>high||Math.min(low,target-tol)<-273.15)
+   return fail('Check the reading order, nonnegative tolerance and absolute zero.','核对读数上下限、非负允许偏差及绝对零度。')
+  const peak=Math.max(target-low,high-target),span=high-low
+  const excess=peak-tol
+  if(![peak,span,excess,target+tol].every(Number.isFinite))return fail('Check input magnitudes.','请核对输入数量级。')
+  const eps=Number.EPSILON*Math.max(Math.abs(target),Math.abs(high),Math.abs(low),tol)*4
+  const verdict=excess>eps?t('Outside by ','超出 '):excess< -eps?t('Inside by ','余量 '):t('At the limit','达到边界')
+  return {value:show(peak,'°C',2),detail:verdict+(Math.abs(excess)>eps?show(Math.abs(excess),'°C',2):'')+t(' · Peak to peak ',' · 峰峰值 ')+show(span,'°C',2)}
+ }
+ if(id==='bath-level'){
+  const {length,width,free,displaced,reserve}=v
+  if(!pos(length,width,free)||![displaced,reserve].every(x=>Number.isFinite(x)&&x>=0))
+   return fail('Enter positive dimensions and initial freeboard. Displacement and reserve cannot be negative.','尺寸与初始空高须为正，排液体积和预留高度不能为负。')
+  const area=length*width,rise=displaced*1e6/area
+  if(!pos(area)||!Number.isFinite(rise)||displaced>0&&rise===0)return fail('Check input magnitudes.','请核对输入数量级。')
+  if(rise>=free)return fail('The liquid reaches or exceeds the rim. Reduce displacement or review the fill level.','液面将达到或越过槽沿。请减少排液量或复核初始液位。')
+  const gap=free-rise
+  const rounding=Number.EPSILON*Math.max(free,rise,reserve)*4
+  const note=gap+rounding<reserve?t('Below requested reserve','未达到预留高度'):t('Reserve met','达到预留高度')
+  return {value:show(gap,'mm',2),detail:t('Rise ','液位上升 ')+show(rise,'mm',2)+' · '+note}
+ }
  if(id==='cartridge-fit'){
   const {bMin,bMax,hMin,hMax}=v
   if(!pos(bMin,bMax,hMin,hMax)||bMin>bMax||hMin>hMax)

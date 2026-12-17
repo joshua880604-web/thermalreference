@@ -82,6 +82,12 @@ export function toolbox(t,url){
   'cartridge-density':[t('Cartridge heater watt density calculator','单头加热棒表面功率密度计算器'),'cartridge-heater-watt-density',
    t('Use the cylindrical body only. Enter both unheated lengths from the drawing. Defaults illustrate one termination design.','只计圆柱形管身。按图纸输入两端不发热长度。默认值仅演示一种结构。'),
    [['w',power[1],200,'W'],['d',diameter[1],9.93,'mm'],['l',t('Body length','管身长度'),100,'mm'],['endA',t('Lead-end cold length','引线端冷段'),9.5,'mm'],['endB',t('Tip-end cold length','封口端冷段'),6.4,'mm']]],
+  'temperature-band':[t('Temperature tolerance band calculator','温度允许偏差计算器'),'immersion-heater-with-temperature-control',
+   t('The main result is the largest absolute deviation from the target. Enter the lowest and highest readings from one probe over the same observation period. The comparison excludes measurement uncertainty.','主结果为相对目标温度的最大绝对偏差。输入同一探头在观察时段内的最低与最高读数。比较结果未计入测量不确定度。'),
+   [['target',t('Target','目标温度'),60,'°C'],['tol',t('Allowed deviation (±)','允许偏差（±）'),1,'°C'],['low',t('Lowest reading','最低读数'),59.4,'°C'],['high',t('Highest reading','最高读数'),61.3,'°C']]],
+  'bath-level':[t('Bath liquid level and freeboard calculator','浴槽液位与剩余空高计算器'),'laboratory-immersion-heater',
+   t('The result is the vertical gap from the loaded liquid surface to the rim. Use a rectangular, straight-sided bath with constant free surface area. Exclude fixed obstructions from that area. Ignore waves and expansion.','主结果为放入工件后液面到槽沿的垂直距离。适用于自由液面面积恒定的直壁矩形槽，须扣除固定遮挡面积。忽略波动与热膨胀。'),
+   [['length',t('Effective length','有效长度'),300,'mm'],['width',t('Effective width','有效宽度'),200,'mm'],['free',t('Initial gap to rim','初始空高'),40,'mm'],['displaced',t('Displaced liquid','排液体积'),1.2,'L'],['reserve',t('Required freeboard','要求预留高度'),15,'mm']]],
   'cartridge-fit':[t('Cartridge heater bore fit calculator','单头加热棒孔径配合计算器'),'cartridge-heater-mounting',
    t('Use actual minimum and maximum diameters at the same temperature. A negative difference means interference. Check the maximum clearance against the supplier’s chart for your load and block temperature.','输入同一温度下孔径和棒径的实际尺寸上下限。负值表示过盈。按表面负荷和金属块温度，用供应商曲线核对最大间隙。'),
    [['bMin',t('Minimum bore','最小孔径'),10,'mm'],['bMax',t('Maximum bore','最大孔径'),10.02,'mm'],['hMin',t('Minimum sheath Ø','最小棒径'),9.88,'mm'],['hMax',t('Maximum sheath Ø','最大棒径'),9.98,'mm']]],
@@ -106,7 +112,17 @@ export function toolbox(t,url){
  const ids=Object.keys(tools).filter(id=>id!=='lookup')
  for(const id of ids)names['calculators#'+id]=tools[id][0]
  const field=([key,label,value,unit])=>`<label>${label}<span class="field">${Array.isArray(unit)?`<select data-field="${key}">${unit.map(s=>`<option>${s}</option>`).join('')}</select>`:`<input type="number" data-field="${key}" step="any" required value="${value}"><span>${unit}</span>`}</span></label>`
- function render(id,inline=false){
+ function articlePreset(id,article){
+  let preset
+  if(id==='cartridge-fit')preset=article==='metric-cartridge-heater'
+   ?[t('Try the 8 mm example','代入 8 mm 算例'),{bMin:8,bMax:8.02,hMin:7.87,hMax:7.97}]
+   :[t('Try the ⅛ inch example','代入 ⅛ 英寸算例'),{bMin:3.175,bMax:3.2,hMin:3.048,hMax:3.1496}]
+  if(id==='drum-time'&&article==='ibc-tote-immersion-heater')
+   preset=[t('Try the 800 L example','代入 800 L 算例'),{unit:'L',volume:800,rho:1,cp:4.18,rise:15,kw:1.5,loss:0.25}]
+  if(!preset)return ''
+  return `<div class="presets"><button type="button" hidden data-example='${JSON.stringify(preset[1])}'>${preset[0]}</button></div>`
+ }
+ function render(id,inline=false,article=''){
   const [name,slug,help,fields]=tools[id]
   const defaults=Object.fromEntries(fields.map(([k,,x])=>[k,x]))
   const {value,detail,error}=calculate(id,defaults,t)
@@ -115,7 +131,7 @@ export function toolbox(t,url){
   return `<section class="tool" id="${id}" aria-label="${name}"><div class="toolHead"><h2>${inline==='detail'?t('Inputs and result','输入与结果'):name}</h2><button type="button" class="resetTool" hidden>${t('Reset','重置')}</button></div>
   ${help?'<p>'+help+'</p>':''}<div class="fields">${fields.map(field).join('')}</div>
   <output aria-live="polite" aria-atomic="true"><strong>${value}</strong><span>${detail}</span></output>
-  ${inline===true&&id==='cartridge-fit'?`<div class="presets"><button type="button" hidden data-example='{"bMin":3.175,"bMax":3.2,"hMin":3.048,"hMax":3.1496}'>${t('Try the ⅛ inch example','代入 ⅛ 英寸算例')}</button></div>`:''}
+  ${inline===true?articlePreset(id,article):''}
   <noscript>${t('Example values shown. Enable JavaScript to recalculate.','当前为默认算例，开启 JavaScript 可重新计算。')}</noscript>
   ${link?`<a class="textlink" href="${link}">${t('Compare examples and see the formula','比较算例与查看公式')}</a>`:''}
   ${!inline&&slug?`<a class="textlink" href="${url('articles/'+slug)}">${t('Read the guide','阅读指南')}</a>`:''}</section>`

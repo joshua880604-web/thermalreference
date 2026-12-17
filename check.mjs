@@ -318,6 +318,31 @@ for(const [voltage,watts] of [[12,'88.16'],[24,'110.59']]){
   assert.equal(run('dc-drop',{voltage,rated:120,loop:0}).value,'120.00 W')
 }
 assert.ok(run('dc-drop',{voltage:24,rated:120,loop:-0.5}).error)
+const measure={target:60,tol:1,low:59.4,high:61.3}
+assert.deepEqual(run('temperature-band',measure),{value:'1.30 °C',detail:'Outside by 0.30 °C · Peak to peak 1.90 °C'})
+assert.equal(run('temperature-band',{...measure,high:60.9}).detail,'Inside by 0.10 °C · Peak to peak 1.50 °C')
+assert.match(run('temperature-band',{...measure,high:61}).detail,/At the limit/)
+assert.match(run('temperature-band',{target:-2,tol:0.1,low:-2.1,high:-1.9}).detail,/At the limit/)
+assert.equal(run('temperature-band',{...measure,low:57,high:58}).value,'3.00 °C')
+assert.equal(run('temperature-band',{...measure,low:62,high:63}).value,'3.00 °C')
+for(const x of [{tol:-1},{low:62},{high:NaN},{target:-273},{low:-274}])assert.ok(run('temperature-band',{...measure,...x}).error)
+const tankLevel={length:300,width:200,free:40,displaced:1.2,reserve:15}
+assert.deepEqual(run('bath-level',tankLevel),{value:'20.00 mm',detail:'Rise 20.00 mm · Reserve met'})
+assert.equal(run('bath-level',{...tankLevel,displaced:1.8}).detail,'Rise 30.00 mm · Below requested reserve')
+assert.match(run('bath-level',{...tankLevel,displaced:1.5}).detail,/Reserve met/)
+assert.equal(run('bath-level',{...tankLevel,displaced:0}).value,'40.00 mm')
+for(const x of [{displaced:2.4},{displaced:3},{displaced:-1},{length:0},{width:-1},{reserve:-1},{free:0},{free:NaN}])assert.ok(run('bath-level',{...tankLevel,...x}).error)
+for(const [slug,id,answer] of [
+ ['ibc-tote-immersion-heater','drum-time','668.8 min'],
+ ['metric-cartridge-heater','cartridge-fit','0.0300 … 0.1500 mm'],
+ ['miniature-cartridge-heater','cartridge-fit','0.0254 … 0.1520 mm']
+]){
+ for(const prefix of ['','zh/']){
+  const html=read(prefix+'articles/'+slug+'/index.html')
+  const preset=JSON.parse(html.match(/data-example='([^']+)'/)[1])
+  assert.equal(run(id,preset).value,answer,slug)
+ }
+}
 const boreLimits={bMin:10,bMax:10.02,hMin:9.88,hMax:9.98}
 assert.equal(run('cartridge-fit',boreLimits).value,'0.0200 … 0.1400 mm')
 assert.equal(run('cartridge-fit',{bMin:3.175,bMax:3.2,hMin:3.048,hMax:3.1496}).value,'0.0254 … 0.1520 mm')

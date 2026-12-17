@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={temperatureWindow,bathFill,toteHeat,metricLimits,cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -660,4 +660,40 @@ function drumLoads(t){
   [78,156].map(y=>rect(-83,y,166,6,steel,3)).join('')+
   label(0,135,(v*3.785411784).toFixed(1)+' L',ink,19)+
   label(0,228,(v*3.785411784*4.18*20/105).toFixed(1)+' min',cool,22))).join('')]
+}
+
+function temperatureWindow(t){
+ // 160 pixels per degree. The red interval starts at the upper boundary.
+ const x=temp=>60+160*(temp-59)
+ return [217,label(260,31,t('Outlet temperature · °C','出口温度 · °C'),ink,21)+
+  rect(60,75,320,86,'#d5ede9',1)+
+  [59,60,61].map(n=>line('M'+x(n)+' 68v100',n===60?steel:teal,2,dashed)+label(x(n),193,n,ink,18)).join('')+
+  line('M124 118H380',teal,10)+line('M380 118H428',hot,10)+
+  [59.4,61.3].map((n,i)=>dot(x(n),118,9,i?hot:teal)+label(x(n),65,n,i?hot:teal,19)).join('')]
+}
+function bathFill(t){
+ return [238,[40,20].map((gap,i)=>group(135+i*250,0,
+  label(0,29,i?t('Loaded','放入后'):t('Before loading','放入前'),ink,20)+
+  rect(-90,53+gap*1.4,180,139-gap*1.4,'#a9dbe8',0)+
+  line('M-91 53V193H91V53',steel,5)+
+  line('M-91 53H91',steel,1.5,dashed)+line('M-89 '+(53+gap*1.4)+'h178',cool,2)+
+  line('M-64 53v'+gap*1.4+'m-6 0h12M-70 53h12',ink,2)+
+  label(8,59+gap*.7,gap+' mm',ink,17)+
+  (i?rect(-48,120,96,56,ink,4)+label(0,154,'1.2 L','#fff',18):'')+
+  label(0,224,i?t('Rise 20 mm','上升 20 mm'):t('300 × 200 mm','300 × 200 mm'),cool,17))).join('')]
+}
+function toteHeat(t){
+ return [249,[0,1].map(i=>group(134+252*i,0,
+  label(0,28,i?t('External wrap','外部包覆'):t('Immersion','桶内浸入'),ink,20)+
+  rect(-86,58,172,143,steel,14)+rect(-81,63,162,133,'white',10)+rect(-75,94,150,96,'#b7deed',5)+
+  rect(-89,202,178,9,ink,2)+rect(-24,47,48,12,ink,3)+
+  (i?line('M-92 86V191M92 86V191',hot,11)+[104,129,154,179].map(y=>line('M-74 '+y+'h148',steel,1,dashed)).join(''):
+   line('M0 57V157Q0 171 14 171H54',steel,9)+line('M8 170H54',hot,9)+rect(-15,37,30,14,teal,2))+
+  label(0,237,i?t('Through the wall','通过桶壁传热'):t('Direct contact','直接接触物料'),teal,17))).join('')]
+}
+function metricLimits(t){
+ return [222,label(260,33,t('Nominal 8 mm series','标称 8 mm 系列'),ink,21)+
+  rect(60,75,400,19,teal,4)+[60,460].map((x,i)=>line('M'+x+' 66V105',ink,2)+label(x,130,i?'7.97':'7.87',ink,19)).join('')+
+  line('M330 58V151',hot,3)+dot(330,84,7,hot)+label(330,176,'5/16 in = 7.9375 mm',hot,18)+
+  label(330,204,t('Nominal size only','仅表示标称值'),steel,16)]
 }

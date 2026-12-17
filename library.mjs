@@ -7,7 +7,14 @@ import {controlGuides} from './control-guides.mjs'
 import {thermocoupleGuides} from './thermocouple-guides.mjs'
 import {selectionGuides} from './selection-guides.mjs'
 import {heaterSelection} from './heater-selection.mjs'
+import {applications} from './application-guides.mjs'
 export const sources={
+ JCO:['JULABO','CORIO C · Bath dimensions, temperature stability and cooling','https://www.julabo.com/en/products/heating-circulators/heating-immersion-circulators/corio-c'],
+ JCD:['JULABO','CORIO CD · Optional pump set and external applications','https://www.julabo.com/en/products/heating-circulators/heating-immersion-circulators/corio-cd'],
+ BTI:['BriskHeat','TTI immersion heaters · Online specifications and setpoint range','https://www.briskheat.com/products/tote-tank-ibc-immersion-heaters-tti'],
+ BIM:['BriskHeat','IBC Tote Tank and 55-Gallon Drum Immersion Heater · Instruction manual','https://www.briskheat.com/cdn/shop/files/IBC_Tote_Tank_and_Drum_Immersion_Heater-061226.pdf?v=17877448019834140986'],
+ BIC:['BriskHeat','Tote Tank/IBC Immersion Heaters · Catalog sheet and connection dimensions','https://www.briskheat.com/cdn/shop/files/TTI_Tote_Tank-IBC_Immersion_Heaters-Catalog.pdf?v=967789517977422650'],
+ BWR:['BriskHeat','Wrap-around IBC tote tank heaters · Heating zones and temperature controls','https://www.briskheat.com/products/wrap-around-ibc-tote-tank-heaters-tote'],
  LD:['Tempco','Low-density cartridge heaters · Ceramic insulation and end disc','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Cartridge-Heaters/Low-Density-Cartridge-Heaters.htm'],
  HD:['Tempco','Hi-density cartridge heaters · Coil position and swaged MgO insulation','https://www.tempco.com/Hi-Density-Cartridge-Heaters.htm'],
  MNC:['Tempco','Hi-density miniature cartridge heaters · Dimensional specifications and Type M3 ratings','https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityMiniatureCartridgeCatalogPages.pdf'],
@@ -484,6 +491,7 @@ K 型热电偶正极为镍铬合金，负极为镍铝系合金，传统名称分
 Current heats a resistance coil inside a metal tube. Compacted magnesium oxide conducts heat to the tube and electrically insulates the coil. The liquid carries heat away from the sheath by natural or forced convection. A domestic hot-water cylinder and an industrial process tank can use this same principle, but their connection, pressure and control requirements differ. [1][2]
 @ tank|Side-entry liquid heater, shown schematically. The active portion stays below the lowest operating liquid level and above sediment. [5]
 For a liquid-service element, the lowest level during draining, pumping or agitation matters more than the normal fill line. Exposing an active section to air can overheat it even when the measured bulk liquid is cool. Check the manufacturer's required coverage, low-level protection and independent high-temperature limit. [5]
+Compare {immersion-heater-with-temperature-control|integral and remote temperature control} using the outlet reading. For a {laboratory-immersion-heater|laboratory bath}, check how the working load changes liquid level and circulation.
 # mounting|Three ways to mount an industrial immersion heater
 |Mount|Typical reason to choose it|Check first
 |{screw-plug-immersion-heater|Screw plug}|A threaded tank coupling is available|Thread, sealing and removal space
@@ -506,6 +514,7 @@ Immersion describes how the heater contacts the fluid. Tubular describes its con
 电流通过金属管内的电阻丝产生热量。压实的氧化镁将热量传给护套，同时使电阻丝与护套绝缘。液体通过自然或强制对流带走热量。家用储水罐与工业工艺槽可以采用同样的原理，但接口、压力和控制要求各不相同。[1][2]
 @ tank|侧装液体加热器示意图。有效发热段应位于最低工作液位以下、沉积层以上。[5]
 液用元件选型时，应关注放液、抽送或搅拌过程中的最低液位。即使主体液温仍很低，露出水面的发热段也可能过热。应核对制造商规定的浸没深度、低液位保护和独立超温限制要求。[5]
+用出口读数比较{immersion-heater-with-temperature-control|内置与远置温控方案}。对于{laboratory-immersion-heater|实验室浴槽}，还要看放入工件后液位和循环如何变化。
 # mounting|工业浸入式加热器的三种安装方式
 |安装方式|典型选择理由|首先核对
 |{screw-plug-immersion-heater|螺纹式}|槽壁已有螺纹接头|螺纹、密封及拆卸空间
@@ -585,7 +594,7 @@ IEC 60584-3 规定了适用范围内延长型和补偿型电缆的标识及制�
  body:[`# bore|What size hole does a 10 mm cartridge heater need?
 A cartridge heater is a cylindrical heating element designed to transfer heat through its sheath. In a mold, the path from that sheath to the bore wall affects the internal wire temperature. Two rods with the same nominal diameter can have different manufacturing tolerances. [1][2]
 @ bore|Cross section with an exaggerated gap. The difference between diameters equals the sum of the two opposite gaps along a diameter.
-The dimensional table for Tempco's metric Hi-Density series lists 9.93 ± 0.05 mm for the nominal 10 mm size. Assume a drawing calls for a 10.01 ± 0.01 mm bore. This bore is a calculation example, not a recommended machining tolerance. [1]
+The {metric-cartridge-heater|metric diameter table} for Tempco's Hi-Density series lists 9.93 ± 0.05 mm for the nominal 10 mm size. Assume a drawing calls for a 10.01 ± 0.01 mm bore. This bore is a calculation example, not a recommended machining tolerance. [1]
 |Dimension|Smallest|Largest
 |Heated sheath|9.88 mm|9.98 mm
 |Illustrative bore|10.00 mm|10.02 mm
@@ -608,7 +617,7 @@ Recheck actual dimensions and the {tubular-heater-watt-density|surface loading}.
 `# bore|标称 10 mm 的单头加热棒应该配多大的孔？
 单头加热棒是通过护套向外传热的圆柱形加热元件。用于模具时，护套到孔壁之间的传热条件会影响内部电阻丝温度。标称直径相同的两支加热棒，实际制造公差可能不同。[1][2]
 @ bore|截面示意图将间隙放大。沿同一直径方向，两侧间隙之和等于孔径与棒径之差。
-Tempco 公制 Hi-Density 系列尺寸表中，标称 10 mm 的实际棒径为 9.93 ± 0.05 mm。假设一张图纸要求孔径 10.01 ± 0.01 mm。此处孔径仅为演算假设，不能作为通用加工公差。[1]
+Tempco 的{metric-cartridge-heater|公制 Hi-Density 系列尺寸表}中，标称 10 mm 的实际棒径为 9.93 ± 0.05 mm。假设一张图纸要求孔径 10.01 ± 0.01 mm。此处孔径仅为演算假设，不能作为通用加工公差。[1]
 |尺寸|最小值|最大值
 |发热段护套|9.88 mm|9.98 mm
 |示例孔径|10.00 mm|10.02 mm
@@ -957,5 +966,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...controlGuides,
 ...thermocoupleGuides,
 ...selectionGuides,
-...heaterSelection
+...heaterSelection,
+...applications
 ]

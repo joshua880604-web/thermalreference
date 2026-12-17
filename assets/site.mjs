@@ -57,6 +57,8 @@ if(one('#q')){
   ['calculators#wire-resistance',t('Resistance wire calculator','电阻丝阻值计算器'),'nichrome wire kanthal a1 resistance calculator chart ohm per foot Ω 镍铬丝 铁铬铝 电阻率','1'],
   ['calculators#cold-range',t('Cold resistance tolerance','冷态电阻公差范围'),'heating element resistance test interval ohm calculator 加热管 测试 误差','1'],
   ['calculators#dc-drop',t('DC cartridge heater power','直流单头加热管实际功率'),'voltage drop resistance power loss lead dc cartridge heater calculator 直流 压降 单头加热棒','1'],
+  ['calculators#temperature-band',t('Temperature tolerance band calculator','温度允许偏差计算器'),'immersion heater control maximum deviation peak to peak temperature limits process tolerance 温控 允许偏差 峰峰值 读数 上下限','1'],
+  ['calculators#bath-level',t('Bath liquid level and freeboard calculator','浴槽液位与剩余空高计算器'),'laboratory immersion heater displacement bath level rise water freeboard liquid 实验室 浴槽 液位 空高 排液体积','1'],
   ['calculators#cartridge-fit',t('Cartridge heater bore fit calculator','单头加热棒孔径配合计算器'),'hole size fit tolerance diametral clearance interference rod cartridge heater bore gap 单头加热管 公差 孔径 棒径 间隙 过盈','1'],
   ['calculators#drum-time',t('Drum heater warm-up time calculator','桶内液体升温时间计算器'),'55 gallon drum heater blanket heat up how long to heat liquid volume kW US gal 桶加热器 加热毯 液量 升温时间','1'],
   ['calculators#bundle-density',t('Immersion heater bundle watt density calculator','浸入式管束表面功率密度计算器'),'flanged immersion heater elements surface load tube bundle watt density 法兰 管束 热负荷 面功率','1'],
