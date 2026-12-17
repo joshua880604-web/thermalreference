@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={kilnWatts,wireStretch,beltExposure,inlineHeat,heaterPulse,niCrPower,ceramicPanel,quartzCompare,temperatureWindow,bathFill,toteHeat,metricLimits,cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={stageLoad,helixTurn,scaleRing,padFootprint,kilnWatts,wireStretch,beltExposure,inlineHeat,heaterPulse,niCrPower,ceramicPanel,quartzCompare,temperatureWindow,bathFill,toteHeat,metricLimits,cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -765,4 +765,38 @@ function inlineHeat(t){
   label(260,111,t('To water','水吸热'),steel,16)+label(260,136,'8.36 kW',teal,21)+
   label(69,94,'20 °C',cool,19)+label(449,94,'40 °C',hot,19)+label(69,153,'6 L/min',ink,17)+
   line('M260 161V191M250 179L260 191L270 179',steel,3)+label(260,221,t('Loss · 0.24 kW','散热 · 0.24 kW'),steel,18)]
+}
+
+function stageLoad(t){
+ return [230,label(260,30,t('Balanced three-phase load · 480 V','平衡三相负载 · 480 V'),ink,20)+
+  [1,2,3].map(n=>group(25,31+n*54,
+   label(0,0,12*n+' kW',ink,18,'start')+
+   [1,2,3].map(i=>rect(92+(i-1)*89,-21,82,26,i>n?light:teal,5)).join('')+
+   label(470,0,(n*12000/(Math.sqrt(3)*480)).toFixed(2)+' A',cool,19,'end'))).join('')]
+}
+function helixTurn(t){
+ return [242,label(260,30,t('One turn unrolled','单圈展开示意'),ink,20)+
+  line('M49 181H388V67',cool,3)+line('M368 181V161H388',steel,2)+
+  line('M49 181L388 67',hot,5)+
+  group(212,104,'<g transform="rotate(-18.59)">'+label(0,0,'25.212 mm',hot,19)+'</g>')+
+  label(220,216,'π × 8 mm ≈ 25.133 mm',cool,18)+
+  label(450,115,t('Pitch','节距'),ink,17)+label(450,141,'2 mm',cool,18)]
+}
+function scaleRing(t){
+ return [243,label(260,28,t('Cross section · Uniform deposit','横截面 · 均匀垢层'),ink,20)+
+  dot(134,136,88,'#e8ad69')+dot(134,136,80,steel)+dot(134,136,68,'#fff')+
+  label(134,132,t('Bare tube','裸管外径'),ink,16)+label(134,157,'Ø 10 mm',ink,18)+
+  line('M197 76H248L261 89H279',hot,2)+dot(197,76,4,hot)+
+  label(291,95,t('Scale · 0.50 mm','垢厚 · 0.50 mm'),hot,18,'start')+
+  line('M194 180H253L267 166H279',steel,2)+dot(194,180,4,ink)+
+  label(291,172,t('Metal sheath','金属护套'),steel,18,'start')+
+  label(370,215,'ΔT ≈ 19.06 K',teal,19)]
+}
+function padFootprint(t){
+ return [256,label(260,30,t('200 × 100 mm pad','200 × 100 mm 加热片'),ink,20)+
+  rect(52,60,306,170,'#d1eee9',0)+rect(358,60,34,170,light,0)+
+  line('M52 60H392V230H52Z',steel,2)+line('M358 60V230',steel,2,dashed)+
+  label(205,123,t('Active area','有效区域'),teal,18)+label(205,153,'180 cm²',teal,21)+label(205,185,'1.00 W/cm²',ink,18)+
+  line('M375 134H453V113',steel,2)+dot(375,134,4,steel)+
+  label(455,78,t('Inactive','冷区'),steel,16)+label(455,101,'20 cm²',ink,16)]
 }

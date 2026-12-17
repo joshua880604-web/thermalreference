@@ -18,6 +18,10 @@ const modifiedPages=new Map()
 const revisions={
  '':'2026-12-17',topics:'2026-12-17',calculators:'2026-12-17',
  'topics/electric-heaters':'2026-12-17','topics/thermocouples':'2026-12-17',
+ 'calculators/heater-stages':'2026-12-17',
+ 'calculators/coil-length':'2026-12-17',
+ 'calculators/scale-drop':'2026-12-17',
+ 'calculators/flex-density':'2026-12-17',
  'calculators/kiln-power':'2026-12-17','calculators/ir-exposure':'2026-12-17',
  'calculators/wire-growth':'2026-12-17','calculators/inline-duty':'2026-12-17',
  'topics/pid-control':'2026-12-17','calculators/heater-duty':'2026-12-17',

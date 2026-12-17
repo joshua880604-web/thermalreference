@@ -162,7 +162,7 @@ Teflon™ 是科慕旗下品牌，覆盖 PTFE、FEP、PFA 等多种含氟聚合�
 |Insulated blanket|A broad section of wall|Active height, wall material and contact [1]
 |Silicone band|A narrower wall zone|Permitted position, liquid level and local wall temperature [2]
 |Immersion unit|Directly through the wetted sheath|Bung opening, compatible fluid and minimum cover [3]
-A wrap can cover more wall than it heats. For example, one Tempco full-coverage blanket heats the lower 67% and leaves the upper 33% unheated. The same maker offers an immersion design for a 2-inch bung on a metal drum. Verify the individual model against the container drawing. [1][3]
+A wrap can cover more wall than it heats. Check the {flexible-heating-elements|active area of the flexible heater}. For example, one Tempco full-coverage blanket heats the lower 67% and leaves the upper 33% unheated. The same maker offers an immersion design for a 2-inch bung on a metal drum. Verify the individual model against the container drawing. [1][3]
 For a larger rectangular container, check the {ibc-tote-immersion-heater|IBC heater drawing and 800 L calculation} before reusing drum assumptions.
 # energy|How long will a partial fill take?
 Assume 40 US gal of well-mixed liquid at 1 kg/L and 4.18 kJ/(kg·K). A 20 °C rise takes about 151.42 × 4.18 × 20 = 12,659 kJ. With a 2 kW average input and 0.25 kW average losses, the liquid receives 1.75 kJ/s. Divide the energy by this rate, then by 60 to get minutes. [4][5]
@@ -181,7 +181,7 @@ Net heating power is zero in this model. The liquid cannot reach a higher temper
 |保温加热毯|较大范围的桶壁|实际发热高度、桶壁材料和贴合情况 [1]
 |硅橡胶加热带|较窄的桶壁区域|允许位置、液位与局部壁温 [2]
 |浸入式|直接通过接液护套|桶口尺寸、介质兼容性与最小覆盖深度 [3]
-包覆面积可能大于发热面积。例如 Tempco 的一款全包式加热毯只有下方 67% 发热，上方 33% 不发热。该厂家另有适用于金属桶 2 英寸桶口的浸入式设计。应将具体型号与桶体图纸逐项核对。[1][3]
+包覆面积可能大于发热面积，需核对{flexible-heating-elements|柔性加热片有效面积}。例如 Tempco 的一款全包式加热毯只有下方 67% 发热，上方 33% 不发热。该厂家另有适用于金属桶 2 英寸桶口的浸入式设计。应将具体型号与桶体图纸逐项核对。[1][3]
 换用更大的矩形容器时，先查{ibc-tote-immersion-heater|吨桶加热器图纸与 800 L 算例}，再判断原先的桶加热假设能否沿用。
 # energy|没有装满时需要加热多久？
 假设装入 40 美制加仑混合均匀的液体，密度为 1 kg/L，比热容为 4.18 kJ/(kg·K)。升温 20 °C 需要约 151.42 × 4.18 × 20 = 12,659 kJ。平均输入 2 kW，平均散热 0.25 kW，液体每秒获得 1.75 kJ。用热量除以每秒净输入，再除以 60 得到分钟数。[4][5]

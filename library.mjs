@@ -10,7 +10,15 @@ import {heaterSelection} from './heater-selection.mjs'
 import {applications} from './application-guides.mjs'
 import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
+import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ F1:['Tempco','Silicone rubber heater catalog · Construction and wattage recommendations','https://www.tempco.com/Tempco/Resources/09-Flexible-Resources/SiliRubberCatalogPages.pdf'],
+ F2:['Tempco','Customer mounting procedure for silicone rubber heaters with PSA','https://www.tempco.com/Tempco/Resources/User-Manuals/SIliRubber_PSA_SHS.pdf'],
+ KAP:['Tempco','Kapton heaters · Etched foil construction','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Flexible-Heaters/Kapton-Heaters.htm'],
+ SPH:['Tempco','Screw plug immersion heaters · Plug and element materials','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Process-Heaters/Screw-Plug-Immersion-Heaters.htm'],
+ HEL:['Wolfram MathWorld','Helix · Circular helix parameters and arc length','https://mathworld.wolfram.com/Helix.html'],
+ MITC:['MIT','Thermodynamics and Propulsion · §16.5.1 Cylindrical shell','https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node119.html'],
+ COIL:['Tempco','Mightyband coil heaters · Construction and applications','https://www.tempco.com/Mightyband-Coil-Heaters.htm'],
  SKP:['Skutt','Kiln parts finder · Voltage, phase, brick and family','https://skutt.com/ceramic-kilns/parts-finder/'],
  SKB:['Skutt','Computer balanced elements and zone control','https://skutt.com/ceramic-kilns/features-benefits/balanced-elements/'],
  SCC:['Skutt','Current sensing and diagnostic readings','https://skutt.com/ceramic-kilns/features-benefits/current-sensing/'],
@@ -293,13 +301,14 @@ K 型在 25 °C 时的参考热电势约为 1.000 mV。若实测差值为 3.096 
 若仪表已经显示补偿后的温度，重复补偿会引入误差。若两个接线端温度不同，单个环境温度传感器可能无法代表任一接点。调整校准值之前，先查看参考传感器与端子、附近热源的相对位置。[1]`]
 },
 {
- slug:'heater-sheath-materials',img:5,subject:1,kind:0,refs:['S','H'],tool:'calculators#watt-density',tags:'steel copper stainless corrosion alloy material scale chemistry 护套 不锈钢 铜 材料 腐蚀',
+ slug:'heater-sheath-materials',modified:'2026-12-17',img:5,subject:1,kind:0,refs:['S','H'],tool:'calculators#watt-density',tags:'steel copper stainless corrosion alloy material scale chemistry 护套 不锈钢 铜 材料 腐蚀',
  title:['Choosing a sheath material for an immersion heater','浸入式加热管的护套材料怎么选？'],
  intro:['Choose a sheath against the actual fluid, the local surface temperature and the cleaning cycle. A label such as “water” leaves out mineral content, contaminants, flow and the chemistry of any wash solution.','选择护套要同时考虑实际液体、局部表面温度和清洗周期。仅写“水”会遗漏矿物质含量、污染物、流速和清洗液成分。'],
  body:[`# Build a fluid profile
 List the fluid composition and concentration range, contaminants, operating temperature and any change in aeration. Include every cleaning and rinse fluid that will contact the heater. Material guides depend on assumptions about these variables. [1]
 # Why two tanks can behave differently
 A recirculating tank and a stagnant tank can have identical bulk temperatures. Different flow past the sheath changes heat transfer. Scale can add thermal resistance and increase the temperature at the heater even while the bulk reading stays stable. [2]
+For a stainless tube, compare {stainless-steel-heating-element|304L and 316L service conditions and the temperature drop through deposits}.
 # A short specification to send a supplier
 |Field|Information to include
 |Fluid|Composition, concentration, pH and contaminants
@@ -311,6 +320,7 @@ Ask for a written review of each candidate grade against both normal operation a
 列明液体成分和浓度范围、污染物、工作温度以及曝气程度的变化。所有会接触加热管的清洗液与漂洗液都应列入。材料选型表的适用性取决于这些条件。[1]
 # 为什么两个水槽表现不同
 循环水槽与静止水槽的主体温度可能完全相同，但流经护套的速度不同，换热情况也不同。水垢会增加热阻，导致主体温度稳定时，发热体局部温度仍然升高。[2]
+若选用不锈钢管，可进一步核对{stainless-steel-heating-element|304L 与 316L 的使用条件及垢层温差}。
 # 发给供应商的工况清单
 |项目|建议提供的信息
 |介质|成分、浓度、pH 与污染物
@@ -520,6 +530,7 @@ Compare {immersion-heater-with-temperature-control|integral and remote temperatu
 |{over-the-side-immersion-heater|Over the side}|An open tank has top access|Support, clearances and lowest liquid level
 A flange alone does not establish a pressure rating. Check the complete assembly against the tank design. Top-entry designs may also need extra clearance for a lid or agitator. [2][3][4]
 For {oil-immersion-heater|oil tanks}, check cold-start viscosity before choosing a bundle.
+For multi-stage systems, check {industrial-immersion-heater|line current at each load step} against the supplier’s schedule.
 # sizing|How much power does a water tank need?
 Suppose a batch contains 50 kg of water at 20 °C. To reach 60 °C in 30 minutes, take the specific heat as 4.18 kJ/(kg·K) and ignore tank mass and losses for the first estimate. [6]
 = 50 × 4.18 × 40 ÷ 1,800 = 4.64 kW
@@ -543,6 +554,7 @@ Immersion describes how the heater contacts the fluid. Tubular describes its con
 |{over-the-side-immersion-heater|槽边挂入式}|敞口槽顶部可以进入|支撑、间距与最低液位
 仅凭法兰形式无法确定耐压等级，需按储罐设计核对总成。顶部装入时还应为盖板或搅拌器留出空间。[2][3][4]
 若用于{oil-immersion-heater|油槽}，选管束前应核对冷启动黏度。
+采用多级加热时，可按供应商的功率分级表核对{industrial-immersion-heater|各级投入后的线电流}。
 # sizing|一个水箱需要多大功率？
 假设水箱中有 50 kg 水，初温 20 °C，目标是 30 分钟内升至 60 °C。取水的比热容为 4.18 kJ/(kg·K)，初算暂不考虑容器吸热和散热。[6]
 = 50 × 4.18 × 40 ÷ 1,800 = 4.64 kW
@@ -990,5 +1002,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...heaterSelection,
 ...applications,
 ...elementGuides,
-...furnaceGuides
+...furnaceGuides,
+...industrialGuides
 ]

@@ -46,12 +46,13 @@ It is an iron–chromium–aluminum alloy. See the {kanthal-wire|same-size compa
 它属于铁铬铝合金。更换前可先看{kanthal-wire|相同尺寸下的对比}。`]
 },
 {
- slug:"nichrome-wire-resistance",subject:1,visual:"strandArea",kind:1,
+ slug:"nichrome-wire-resistance",modified:"2026-12-17",subject:1,visual:"strandArea",kind:1,
  refs:["N80","N60","A1"],tool:"calculators#wire-resistance",
  tags:"nichrome wire calculator resistance chart resistivity wire ohms per foot meter kanthal a1 NiCr wire diameter 镍铬丝电阻计算器 电阻丝阻值表",
  title:["Nichrome wire resistance chart and calculator","镍铬电阻丝阻值对照表与计算器"],
  intro:["At 20 °C, 0.50 mm Nikrothal 80 measures about 5.551 Ω/m or 1.692 Ω/ft nominally. Two metres give about 11.103 Ω. Select the exact alloy and use the unwound length to estimate a different sample.","20 °C 下，直径 0.50 mm 的 Nikrothal 80 标称阻值约为 5.551 Ω/m 或 1.692 Ω/ft。两米约为 11.103 Ω。估算其他样品时应选定合金牌号并使用展开长度。"],
  body:[`# calculation|Calculate from a measured diameter
+For wound wire, calculate the {heating-element-coil|developed coil length} first.
 ! wire-resistance
 For round wire, the electrical cross section A is πd²/4. Use d in millimetres, L in metres and resistivity ρ in Ω·mm²/m. For Nikrothal 80, ρ = 1.09 at 20 °C. [1]
 = R = ρL/A = 4ρL/(πd²)
@@ -69,6 +70,7 @@ Use the diameter of one bare metal strand. Coil outside diameter describes the w
 ? Can the chart predict hot resistance?
 Use the {nichrome-wire|grade-specific temperature factor} at the actual wire temperature to estimate the change. The table alone covers 20 °C.`,
 `# calculation|由实测丝径计算
+若电热丝已绕成螺旋，先算{heating-element-coil|线圈展开长}。
 ! wire-resistance
 圆丝的导电截面积 A 为 πd²/4。直径 d 用毫米，长度 L 用米，电阻率 ρ 用 Ω·mm²/m。Nikrothal 80 在 20 °C 时的 ρ 为 1.09。[1]
 = R = ρL/A = 4ρL/(πd²)

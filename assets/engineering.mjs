@@ -11,7 +11,7 @@ export function evaluate(id,v,t){
  const {type,temp,ref,tip,mv,d,w,l,mass,cp,rise,min,metal,metalCp,loss,hold,volts,applied}=v
  if(Object.values(v).some(x=>typeof x!=='string'&&!Number.isFinite(x)))
   return fail('Fill in all the fields using numbers.','请在每个数值栏中填入数字。')
- if(['wire-resistance','dc-drop','cold-range','air-duty','active-area','bundle-density','u-bend','cartridge-fit','drum-time','temperature-band','bath-level','kiln-power','wire-growth','ir-exposure','inline-duty','heater-duty','nichrome-power','ir-array'].includes(id))return heaterTool(id,v,t)
+ if(['wire-resistance','dc-drop','cold-range','air-duty','active-area','bundle-density','u-bend','cartridge-fit','drum-time','temperature-band','bath-level','heater-stages','coil-length','scale-drop','flex-density','kiln-power','wire-growth','ir-exposure','inline-duty','heater-duty','nichrome-power','ir-array'].includes(id))return heaterTool(id,v,t)
  if(['ramp-soak','mold-heat','thermistor-response','ntc-beta','ntc-divider','well-fit','output-cycle'].includes(id))return processTool(id,v,t)
  if(['rtd-ratio','temperature-loop','rtd-converter','lead-error','rtd-heating'].includes(id))return platinumTool(id,v,t)
  const positive=keys=>keys.every(k=>v[k]>0)

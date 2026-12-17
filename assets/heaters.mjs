@@ -26,6 +26,38 @@ export function heaterTool(id,v,t){
  const pos=(...xs)=>xs.every(x=>x>0&&Number.isFinite(x))
  const show=(n,unit,d=3)=>(n>0&&n<10**(-d)?'<'+(10**(-d)).toFixed(d):n.toFixed(d))+' '+unit
  const rangeError=()=>fail('Check input magnitudes.','请核对输入数量级。')
+ if(id==='heater-stages'){
+  const {kw,volts,stages,on}=v
+  if(!pos(kw,volts,stages)||!Number.isSafeInteger(stages)||!Number.isSafeInteger(on)||on<0||on>stages)
+   return fail('Use positive kW and voltage. Enter whole stages with 0 to all stages on.','功率与电压须为正，总级数须为正整数，投入级数须为零至总级数之间的整数。')
+  const full=kw*1000/(Math.sqrt(3)*volts),load=kw*(on/stages),amps=full*(on/stages)
+  if(!pos(full)||on>0&&!pos(load,amps))return rangeError()
+  return {value:show(amps,'A',2),detail:show(load,'kW',2)+t(' · All on ',' · 全投入 ')+show(full,'A',2)}
+ }
+ if(id==='coil-length'){
+  const {od,wire,pitch,turns}=v
+  if(!pos(od,wire,pitch,turns)||od<=2*wire||pitch<wire)
+   return fail('Use positive values, outside diameter greater than twice wire diameter and pitch at least one wire diameter.','各值须为正，线圈外径须大于丝径的两倍，节距不得小于丝径。')
+  const mean=od-wire,perTurn=Math.hypot(Math.PI*mean,pitch),length=turns*perTurn/1000
+  if(!pos(length,perTurn))return rangeError()
+  return {value:show(length,'m',4),detail:t('Mean Ø ','中径 ')+show(mean,'mm',2)+t(' · Per turn ',' · 每圈 ')+show(perTurn,'mm',3)}
+ }
+ if(id==='scale-drop'){
+  const {dia,thick,k,flux}=v
+  if(!pos(dia,k)||![flux,thick].every(n=>Number.isFinite(n)&&n>=0))
+   return fail('Use positive diameter and conductivity. Thickness and heat flux cannot be negative.','外径和导热系数须为正，垢厚和热流密度不能为负。')
+  const outer=dia+2*thick,delta=flux*(5*dia)*Math.log1p(2*thick/dia)/k
+  if(!pos(outer)||!Number.isFinite(delta)||thick>0&&flux>0&&delta<=0)return rangeError()
+  return {value:show(delta,'K',2),detail:t('Coated diameter ','含垢外径 ')+show(outer,'mm',2)}
+ }
+ if(id==='flex-density'){
+  const {watts,width,height,excluded}=v
+  const gross=width*height/100,net=gross-excluded
+  if(!pos(watts,width,height)||!Number.isFinite(excluded)||excluded<0||net<=0)
+   return fail('Use positive watts and dimensions. Excluded area must be nonnegative and smaller than the footprint.','功率与尺寸须为正，扣除面积须非负且小于矩形总面积。')
+  if(!pos(gross,net,watts/net,watts/gross))return rangeError()
+  return {value:show(watts/net,'W/cm²'),detail:show(net,'cm²',2)+t(' active · Gross ',' 有效 · 按总面积 ')+show(watts/gross,'W/cm²')}
+ }
  if(id==='kiln-power'){
   const {volts,base,now}=v
   if(!pos(volts,base,now))return fail('Use positive voltage and resistance values.','电压和两次电阻值须为正。')

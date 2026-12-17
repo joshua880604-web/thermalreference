@@ -318,6 +318,29 @@ for(const [voltage,watts] of [[12,'88.16'],[24,'110.59']]){
   assert.equal(run('dc-drop',{voltage,rated:120,loop:0}).value,'120.00 W')
 }
 assert.ok(run('dc-drop',{voltage:24,rated:120,loop:-0.5}).error)
+const stageCase={kw:36,volts:480,stages:3,on:2}
+assert.deepEqual(run('heater-stages',stageCase),{value:'28.87 A',detail:'24.00 kW · All on 43.30 A'})
+for(const [on,amps] of [[0,'0.00'],[1,'14.43'],[3,'43.30']])
+ assert.equal(run('heater-stages',{...stageCase,on}).value,amps+' A')
+const helixCase={od:8.5,wire:0.5,pitch:2,turns:40}
+assert.deepEqual(run('coil-length',helixCase),{value:'1.0085 m',detail:'Mean Ø 8.00 mm · Per turn 25.212 mm'})
+assert.equal(run('coil-length',{...helixCase,turns:80}).value,'2.0170 m')
+// A developed 3-4-5 triangle per turn, including a partial turn.
+assert.equal(run('coil-length',{od:3/Math.PI+0.2,wire:0.2,pitch:4,turns:2.5}).value,'0.0125 m')
+const depositCase={dia:10,thick:0.5,k:1,flux:4}
+assert.deepEqual(run('scale-drop',depositCase),{value:'19.06 K',detail:'Coated diameter 11.00 mm'})
+for(const [params,drop] of [[{thick:0},'0.00'],[{flux:0},'0.00'],[{thick:1},'36.46'],[{k:2},'9.53']])
+ assert.equal(run('scale-drop',{...depositCase,...params}).value,drop+' K')
+const padCase={width:200,height:100,watts:180,excluded:20}
+assert.deepEqual(run('flex-density',padCase),{value:'1.000 W/cm²',detail:'180.00 cm² active · Gross 0.900 W/cm²'})
+assert.equal(run('flex-density',{...padCase,excluded:50}).value,'1.200 W/cm²')
+assert.equal(run('flex-density',{...padCase,excluded:0}).value,'0.900 W/cm²')
+for(const [id,valid,changes] of [
+ ['heater-stages',stageCase,[{stages:0},{stages:1.5},{on:-1},{on:2.5},{on:4},{kw:0},{volts:0}]],
+ ['coil-length',helixCase,[{wire:0},{od:1},{pitch:0.1},{turns:-1},{od:Infinity}]],
+ ['scale-drop',depositCase,[{dia:0},{thick:-1},{flux:-1},{k:0},{k:NaN}]],
+ ['flex-density',padCase,[{watts:0},{height:0},{width:-1},{excluded:200},{excluded:201},{excluded:-1}]]
+])for(const change of changes)assert.ok(run(id,{...valid,...change}).error,id)
 const kilnCase={volts:240,base:24,now:26.4}
 assert.deepEqual(run('kiln-power',kilnCase),{value:'2181.8 W',detail:'Baseline 2400.0 W · -9.09%'})
 for(const [now,expected] of [[24,'0.00%'],[28.8,'-16.67%'],[20,'+20.00%']])
