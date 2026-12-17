@@ -318,6 +318,32 @@ for(const [voltage,watts] of [[12,'88.16'],[24,'110.59']]){
   assert.equal(run('dc-drop',{voltage,rated:120,loop:0}).value,'120.00 W')
 }
 assert.ok(run('dc-drop',{voltage:24,rated:120,loop:-0.5}).error)
+const kilnCase={volts:240,base:24,now:26.4}
+assert.deepEqual(run('kiln-power',kilnCase),{value:'2181.8 W',detail:'Baseline 2400.0 W · -9.09%'})
+for(const [now,expected] of [[24,'0.00%'],[28.8,'-16.67%'],[20,'+20.00%']])
+ assert.ok(run('kiln-power',{...kilnCase,now}).detail.endsWith('· '+expected))
+const growthCase={grade:'Kanthal A-1',end:'1000 °C',length:500}
+for(const [end,a,b] of [[250,1.265,1.6215],[500,2.88,3.576],[750,5.11,5.84],[1000,7.35,8.428]]){
+ for(const [grade,delta] of [['Kanthal A-1',a],['Nikrothal 80',b]]){
+  const out=run('wire-growth',{...growthCase,end:end+' °C',grade,length:1000})
+  assert.equal(out.value,(2*delta).toFixed(3)+' mm')
+  assert.ok(out.detail.endsWith((1000+2*delta).toFixed(3)+' mm'))
+ }
+}
+const beltCase={zone:1.2,speed:3,flux:8}
+assert.deepEqual(run('ir-exposure',beltCase),{value:'192.00 kJ/m²',detail:'Time under emitters 24.00 s'})
+assert.equal(run('ir-exposure',{...beltCase,speed:6}).value,'96.00 kJ/m²')
+assert.equal(run('ir-exposure',{...beltCase,flux:0}).value,'0.00 kJ/m²')
+const inlineCase={flow:6,rho:1,cp:4.18,rise:20,loss:0.24}
+assert.deepEqual(run('inline-duty',inlineCase),{value:'8.60 kW',detail:'0.100 kg/s · To liquid 8.36 kW'})
+assert.equal(run('inline-duty',{...inlineCase,flow:12}).value,'16.96 kW')
+assert.equal(run('inline-duty',{...inlineCase,loss:0}).value,'8.36 kW')
+for(const [id,valid,changes] of [
+ ['kiln-power',kilnCase,[{base:0},{now:-1},{volts:0},{volts:1e200}]],
+ ['wire-growth',growthCase,[{grade:'toString'},{end:'900 °C'},{length:0},{length:1e308}]],
+ ['ir-exposure',beltCase,[{zone:0},{speed:0},{flux:-1},{zone:NaN}]],
+ ['inline-duty',inlineCase,[{flow:0},{rho:-1},{cp:NaN},{rise:0},{loss:-1},{flow:Infinity}]]
+])for(const change of changes)assert.ok(run(id,{...valid,...change}).error,id)
 const dutyCase={watts:2400,volts:240,duty:35,minutes:30}
 assert.deepEqual(run('heater-duty',dutyCase),{value:'840.0 W',detail:'0.420 kWh · Full-on current 10.00 A'})
 assert.equal(run('heater-duty',{...dutyCase,duty:0}).value,'0.0 W')

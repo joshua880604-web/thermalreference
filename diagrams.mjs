@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={heaterPulse,niCrPower,ceramicPanel,quartzCompare,temperatureWindow,bathFill,toteHeat,metricLimits,cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={kilnWatts,wireStretch,beltExposure,inlineHeat,heaterPulse,niCrPower,ceramicPanel,quartzCompare,temperatureWindow,bathFill,toteHeat,metricLimits,cartridgeCores,miniLimits,bathLayers,drumLoads,bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -731,4 +731,38 @@ function quartzCompare(t){
   [[t('Quartz','石英'),1.5,8,cool],[t('Ceramic','陶瓷'),2,10,teal]].map(([name,a,b,c],i)=>
    group(0,72+76*i,label(x(a),0,name+' · '+a+'–'+b+' µm',c,18,'start')+rect(x(a),10,x(b)-x(a),21,c,4))).join('')+
   line('M42 195H472',steel,2)+[0,2,4,6,8,10].map(v=>line('M'+x(v)+' 195v6',steel,2)+label(x(v),223,v,ink,16)).join('')]
+}
+
+function kilnWatts(t){
+ return [236,label(260,30,t('Branch power at 240 V','支路功率 · 240 V'),ink,20)+
+  [24,26.4,28.8].map((r,i)=>{
+   const power=240**2/r,color=[teal,cool,steel][i]
+   return group(20,68+i*56,label(0,0,r+' Ω',ink,18,'start')+
+    rect(83,-16,270,20,light)+rect(83,-16,power*270/2400,20,color)+label(478,0,power.toFixed(1)+' W',color,18,'end'))
+  }).join('')+label(260,222,t('Same temperature and wiring','温度、接线方式相同'),steel,16)]
+}
+function wireStretch(t){
+ return [230,label(260,30,t('Free elongation · 500 mm wire','原长 500 mm · 自由伸长量'),ink,20)+
+  label(260,57,'20 °C → 1,000 °C',steel,18)+
+  [['Kanthal A-1',15,teal],['Nikrothal 80',17.2,hot]].map(([grade,a,c],i)=>{
+   const delta=500*a*980/1e6
+   return group(28,90+i*72,label(0,0,grade,ink,18,'start')+label(464,0,delta.toFixed(3)+' mm',c,18,'end')+
+    rect(0,12,464,19,light,4)+rect(0,12,delta*50,19,c,4))
+  }).join('')]
+}
+function beltExposure(t){
+ return [246,label(260,29,t('Three zones · 0.4 m each','三个分区 · 每段 0.4 m'),ink,20)+
+  [6,10,8].map((f,i)=>group(100+160*i,47,rect(-74,0,148,69,['#fae3cf','#ffb679','#fbcba4'][i])+
+   label(0,27,f+' kW/m²',ink,18)+label(0,54,'× 8 s',ink,17)+label(0,144,f*8+' kJ/m²',teal,18))).join('')+
+  line('M27 137H490M477 127L490 137L477 147',cool,4)+
+  label(260,229,'3 m/min  ·  24 s  ·  192 kJ/m²',ink,19)]
+}
+function inlineHeat(t){
+ return [240,label(260,29,t('Input · 8.60 kW','输入 · 8.60 kW'),ink,20)+
+  line('M260 41V71M250 59L260 71L270 59',hot,3)+
+  line('M23 117H153',cool,14)+line('M367 117H487M473 103L487 117L473 131',hot,12)+
+  rect(133,79,254,76,ink,11)+rect(140,86,240,62,'#fff',6)+
+  label(260,111,t('To water','水吸热'),steel,16)+label(260,136,'8.36 kW',teal,21)+
+  label(69,94,'20 °C',cool,19)+label(449,94,'40 °C',hot,19)+label(69,153,'6 L/min',ink,17)+
+  line('M260 161V191M250 179L260 191L270 179',steel,3)+label(260,221,t('Loss · 0.24 kW','散热 · 0.24 kW'),steel,18)]
 }

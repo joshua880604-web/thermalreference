@@ -185,7 +185,7 @@ These values come from the Ceramicx FQE and FTE technical sheets marked 26W30. B
 @ quartzCompare|The published ranges overlap from 2 to 8 µm. Bar length describes a wavelength interval only. It carries no information about the intensity at a particular wavelength. [1][2]
 The FQE sheet also limits the aluminium-clad steel body to 500 °C and requires horizontal quartz tubes. Its mean emitter surface value belongs to a different location. Confirm the temperature measurement point during the design review. [1]
 # trial|How should I compare two panels?
-For four 650 W emitters on the same 520 × 140 mm footprint, both layouts have 35.71 kW/m² installed. The {ceramic-heating-element|ceramic panel example} shows the area convention. Measure absorbed heating separately.
+For four 650 W emitters on the same 520 × 140 mm footprint, both layouts have 35.71 kW/m² installed. The {ceramic-heating-element|ceramic panel example} shows the area convention. For a conveyor, compare {infrared-heating-element|incident energy along each track} and measure product heating separately.
 ! ir-array
 Use the same material, thickness, initial temperature, reflector geometry and exposure time. Record the center and edge temperatures at exit. On an intermittent line, compare the first part after a pause with parts produced during steady running. The FQE sheet highlights fast heater response for long off cycles. [1]
 # faq|Common questions
@@ -211,7 +211,7 @@ Send a drawing showing the overall length, mounting points and active span separ
 @ quartzCompare|厂家列出的波段在 2 至 8 µm 之间重合。条形长度仅表示波长区间，不能据此判断某个波长的辐射强度。[1][2]
 FQE 规格书还要求覆铝钢壳体不超过 500 °C，石英管须保持水平。元件表面平均温度与壳体限温对应不同位置，设计复核时应确认测点。[1]
 # trial|两组面板应该如何比较？
-同样四支 650 W 元件，占地均为 520 × 140 mm，两组装机功率密度都是 35.71 kW/m²。面积定义见{ceramic-heating-element|陶瓷面板算例}。工件实际吸热情况仍需另测。
+同样四支 650 W 元件，占地均为 520 × 140 mm，两组装机功率密度都是 35.71 kW/m²。面积定义见{ceramic-heating-element|陶瓷面板算例}。输送带可对比{infrared-heating-element|不同轨迹的入射能量}，再另测工件升温。
 ! ir-array
 保持工件材料、厚度、初温、反射罩几何形状和照射时间相同，记录出口工件中心及边缘温度。间歇生产线还要比较停线恢复后的首件和连续运行时的工件。FQE 规格书特别说明了较长停热周期下的响应特点。[1]
 # faq|常见问题

@@ -1,7 +1,7 @@
 // Process control selection, cycle timing and fluid-side estimates.
 export const controlGuides=[
 {
- slug:'electric-kiln-temperature-controller',subject:5,kind:0,visual:'kilnPlan',refs:['SK','SKM','omtech'],tool:'calculators#ramp-soak',
+ slug:'electric-kiln-temperature-controller',modified:'2026-12-17',subject:5,kind:0,visual:'kilnPlan',refs:['SK','SKM','omtech'],tool:'calculators#ramp-soak',
  tags:'best electric kiln temperature controller pottery ceramic programmable cone fire kilnmaster ramp hold profile heatwork firing schedule 陶瓷 电窑 烧成 测温锥 温控器 程序',
  title:['Choosing an electric kiln temperature controller for your firing schedule','按烧成曲线选择电窑温控器'],
  intro:['Start with a firing you need to repeat. A cone-based program suits a studio working to a ceramic cone. A custom ramp and hold program lets you specify individual rates, targets and holds, including a controlled cooling stage. Check both functions against the exact kiln and controller revision.','先拿出一条需要重复执行的烧成曲线。按锥号烧制陶瓷，可优先看锥烧程序。若要逐段指定速率、目标温度和保温时间，或要控制降温过程，就要核对自定义程序功能。具体功能取决于窑型和控制器版本。'],
@@ -26,7 +26,7 @@ A {pid-temperature-controller|PID loop} regulates a setpoint. Cone selection and
 ? Does a second thermocouple add a control zone?
 A second reading can be for monitoring. Verify independent output channels and the approved kiln configuration.
 ? What should I bring to a retrofit inquiry?
-Bring the kiln nameplate, controller version, existing documentation and one complete program. Ask the manufacturer to confirm compatibility and independent overtemperature protection before ordering. [2]`,
+For a slow firing, first compare the {kiln-heating-element|element ratings by position}. Bring the kiln nameplate, controller version, existing documentation and one complete program. Ask the manufacturer to confirm compatibility and independent overtemperature protection before ordering. [2]`,
 `# modes|控制器要记住什么？
 @ kilnPlan|两行分别列出两种模式的输入项。即使最高温度相同，升温过程也可能不同。[1]
 以 Skutt KilnMaster 为例，ConeFire 模式输入预热时间、锥号、烧成速度和峰值保温时间。锥号补偿功能会结合窑炉实际升温表现调整终点温度。测温锥反映时间和温度的共同作用，只记录热电偶最高读数会漏掉过程信息。[1]
@@ -48,7 +48,7 @@ Ramp/Hold 模式逐段指定速率、终点温度和保温时间。Skutt 功能�
 ? 多一支热电偶就多一个温区吗？
 第二路读数可能只供监视。要核对是否有独立输出通道，以及窑炉允许的分区配置。
 ? 咨询旧窑改造要带什么？
-准备窑炉铭牌、控制器版本、原始资料和一条完整程序。订购前请制造商核对兼容性及独立超温保护。[2]`]
+若烧成时间延长，先按位置核对{kiln-heating-element|电窑元件额定参数}。准备窑炉铭牌、控制器版本、原始资料和一条完整程序。订购前请制造商核对兼容性及独立超温保护。[2]`]
 },
 {
  slug:'pid-oven-temperature-controller',subject:5,kind:1,visual:'ovenClock',refs:['C321','C350','omtech'],tool:'calculators#ramp-soak',

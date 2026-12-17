@@ -9,7 +9,19 @@ import {selectionGuides} from './selection-guides.mjs'
 import {heaterSelection} from './heater-selection.mjs'
 import {applications} from './application-guides.mjs'
 import {elementGuides} from './element-guides.mjs'
+import {furnaceGuides} from './furnace-guides.mjs'
 export const sources={
+ SKP:['Skutt','Kiln parts finder · Voltage, phase, brick and family','https://skutt.com/ceramic-kilns/parts-finder/'],
+ SKB:['Skutt','Computer balanced elements and zone control','https://skutt.com/ceramic-kilns/features-benefits/balanced-elements/'],
+ SCC:['Skutt','Current sensing and diagnostic readings','https://skutt.com/ceramic-kilns/features-benefits/current-sensing/'],
+ K17:['Kanthal','Super 1700 · Molybdenum disilicide element data','https://www.kanthal.com/en/products/datasheets/material-datasheets/ceramic-elements/molybdenum-disilicide/kanthal-super-1700/'],
+ KSD:['Kanthal','Globar SD · Silicon carbide element grades and applications','https://www.kanthal.com/en/products/furnace-products/electric-heating-elements/silicon-carbide-heating-elements/element-grades/globar-sd/'],
+ CRE:['Ceramicx','Comparison of aged infrared reflector efficiency · Heat flux mapping','https://www.ceramicx.com/why-infrared/testing---white-papers/comparison-of-aged-infrared-reflector-efficiency'],
+ CPR:['Ceramicx','Evaluating thermoplastic prepreg infrared heating elements · PEEK trials','https://www.ceramicx.com/why-infrared/testing---white-papers/evaluating-thermoplastic-prepreg-infrared-heating-elements'],
+ TCIN:['Tempco','Circulation heater installation recommendations · Flow and limits','https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/CircHtrInstall.pdf'],
+ TCSE:['Tempco','Selecting the proper circulation heater · Watt density and deposits','https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/CircHtrSlctnGuide.pdf'],
+ TCH:['Tempco','Circulation heaters · Vessel and immersion element options','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Process-Heaters/Circulation-Heaters.htm'],
+ PSZ:['Process Technology','TYTAN water heater sizing · Flow and temperature rise','https://www.processtechnology.com/wp-content/uploads/2024/05/tytansizing.pdf'],
  FTE:['Ceramicx','FTE · Full Trough Element, 26W30 technical sheet','https://www.ceramicx.com/download/18.3ba5bcad19ed4683e731b89/1784718340829/data_sheet_fte_26w30.pdf'],
  FQE:['Ceramicx','FQE · Full Quartz Element, 26W30 technical sheet','https://www.ceramicx.com/download/18.3ba5bcad19ed4683e731b93/1784724813815/data_sheet_fqe_26w30.pdf'],
  CXF:['Ceramicx','Full Trough Element · Embedded alloy and body construction','https://www.ceramicx.com/infrared-products/infrared-element/ceramic-element/ceramic-trough-element/full-trough-element-fte'],
@@ -354,12 +366,13 @@ Tₘ 代表测量端温度，Tᵣ 代表参考端温度。E 以 0 °C 为参考�
 偶丝本身即可产生电压。显示仪、变送器或数据采集模块处理信号时仍需供电。[1]`]
 },
 {
- slug:'immersion-heater-sizing',img:7,subject:1,kind:1,refs:['Q','H','LV','FL'],tool:'calculators#heat-up',tags:'immersion heater sizing calculator suppliers specification quote heat up tank liquid water mass energy specific heat kW power heating time 水箱 升温 功率计算器 比热容 浸入式加热管',
+ slug:'immersion-heater-sizing',modified:'2026-12-17',img:7,subject:1,kind:1,refs:['Q','H','LV','FL'],tool:'calculators#heat-up',tags:'immersion heater sizing calculator suppliers specification quote heat up tank liquid water mass energy specific heat kW power heating time 水箱 升温 功率计算器 比热容 浸入式加热管',
  alt:['Immersed tubular heater in a water tank','水箱内的浸入式加热管'],
  title:['Immersion heater sizing calculator for liquid tanks','浸入式加热器功率计算器与水箱选型算例'],
  intro:['Heating 20 kg of water by 40 °C in 30 minutes takes 1.858 kW for the water alone. Add the vessel and average losses during heat-up, then compare that total with the power needed to hold temperature. Size for the larger load when the two duties occur separately.','30 分钟内让 20 kg 水升温 40 °C，水本身需要 1.858 kW。再计入容器与升温阶段的平均散热，与维持温度所需的总功率比较。两个工况分开运行时，取较大值。'],
  body:[`# sizing|How many kilowatts does the tank need?
 Use mass in kilograms, specific heat in kJ/(kg·K), temperature rise in °C and elapsed time in minutes. Enter zero vessel mass for a liquid-only estimate. The model assumes constant heat capacities, uniform temperatures and no phase change. [1]
+For a continuous stream, use the {inline-immersion-heater|inline heater calculation} with the rise across one pass.
 ! heat-up
 # example|A 20 kg water batch in a 5 kg vessel
 Take a 20 to 60 °C cycle. Assume water at 4.18 kJ/(kg·K), a vessel at 0.50 kJ/(kg·K) and 0.30 kW of average heat loss. Divide stored energy by the heat-up time in seconds. [1]
@@ -390,6 +403,7 @@ The rate for stored heat doubles. Re-estimate heat loss separately because the h
 It is a thermal requirement. Account for heat transfer efficiency, available voltage, controls and operating margin with the equipment designer. [2][3]`,
 `# sizing|储罐需要多少千瓦？
 质量用 kg，比热容用 kJ/(kg·K)，温升用 °C，时间用分钟。只计算液体时，容器质量填零。假设比热容恒定、温度均匀，且没有相变。[1]
+若液体连续流过加热器，按单程温升做{inline-immersion-heater|管道加热功率计算}。
 ! heat-up
 # example|20 kg 水与 5 kg 容器的升温算例
 从 20 °C 升到 60 °C。假设水的比热容为 4.18 kJ/(kg·K)，容器为 0.50 kJ/(kg·K)，升温期间平均散热为 0.30 kW。将蓄热量除以用秒表示的升温时间。[1]
@@ -975,5 +989,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...selectionGuides,
 ...heaterSelection,
 ...applications,
-...elementGuides
+...elementGuides,
+...furnaceGuides
 ]

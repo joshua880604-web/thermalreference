@@ -87,7 +87,7 @@ Use the {nichrome-wire|grade-specific temperature factor} at the actual wire tem
 表格只覆盖 20 °C。可按实际丝温查{nichrome-wire|对应牌号的温度系数}估算变化。`]
 },
 {
- slug:"kanthal-wire",subject:1,visual:"alloySwap",kind:0,
+ slug:"kanthal-wire",modified:"2026-12-17",subject:1,visual:"alloySwap",kind:0,
  refs:["A1","N80"],tool:"calculators#wire-resistance",
  tags:"kanthal wire a1 kanthal a-1 vs nichrome wire difference resistance FeCrAl NiCr ceramics 铁铬铝电热丝 镍铬丝 区别",
  title:["Kanthal A-1 vs nichrome wire at the same diameter","Kanthal A-1 与镍铬丝，同一线径如何比较？"],
@@ -102,7 +102,7 @@ These wire data apply to the named products. A furnace atmosphere, element suppo
 # compare|A replacement that fits but heats differently
 @ alloySwap|Equal lengths of 0.50 mm bare wire at 20 °C. Resistance per metre is calculated from each data sheet. [1][2]
 At fixed voltage, P = V²/R. The nominal cold power ratio is 1.09/1.45 = 0.752. A 100 W cold reference would become about 75.2 W. The hot operating point will also depend on how heat leaves the surface.
-Matching resistance by shortening A-1 would also remove surface area. Have the manufacturer review surface load, expansion clearance and supports before approving any change.
+Matching resistance by shortening A-1 would also remove surface area. Have the manufacturer review surface load, {high-temperature-heating-element|thermal expansion} and supports before approving any change.
 # faq|Common questions
 ? Is all Kanthal wire A-1?
 Kanthal supplies several alloys including the two compared here. Request the full grade on the order. [1][2]
@@ -120,7 +120,7 @@ Life also depends on actual metal temperature, atmosphere and mechanical support
 # compare|尺寸相同，发热为什么不同？
 @ alloySwap|两种裸丝均取 0.50 mm，按厂家给出的 20 °C 电阻率计算每米阻值。[1][2]
 电压固定时 P = V²/R。冷态功率比为 1.09/1.45 = 0.752。原先冷态为 100 W，替换后约为 75.2 W。热态工作点还取决于表面散热条件。
-若缩短 A-1 来匹配电阻，散热面积也随之减小。批准替换前应由厂家复核表面负荷、膨胀空间和支撑。
+若缩短 A-1 来匹配电阻，散热面积也随之减小。批准替换前应由厂家复核表面负荷、{high-temperature-heating-element|热膨胀空间}和支撑。
 # faq|常见问题
 ? Kanthal 线材都是 A-1 吗？
 Kanthal 有多种合金产品，包括本页对比的两种。订单上应写明完整牌号。[1][2]

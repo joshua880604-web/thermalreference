@@ -18,12 +18,13 @@ export function topicsFor(t){
    intro:t('Estimate the energy required by the process, check the available voltage and compare the heat transfer area of different elements.','从工艺热量需求出发，核对供电电压，再比较不同元件的有效传热面积。'),
    example:t('Can two 3 kW heaters run at different sheath temperatures?','两支 3 kW 加热管的护套温度会不同吗？'),
    answer:t('Yes. A 50 in² active area carries 60 W/in². With 100 in² the load falls to 30 W/in². Compare circulation, deposits and fluid properties before choosing between the two.','会。有效面积为 50 in² 时面负荷为 60 W/in²，面积增至 100 in² 后降至 30 W/in²。选型时还要比较循环、沉积和流体性质。'),
-   source:'low-watt-density-heating-element',tools:['heat-up','watt-density','bundle-density','u-bend','active-area','cartridge-density','cartridge-fit','drum-time','temperature-band','bath-level','dc-drop','wire-resistance','element-resistance','cold-range','air-duty','nichrome-power','ir-array'],
+   source:'low-watt-density-heating-element',tools:['heat-up','watt-density','bundle-density','u-bend','active-area','cartridge-density','cartridge-fit','drum-time','temperature-band','bath-level','dc-drop','wire-resistance','element-resistance','cold-range','air-duty','nichrome-power','ir-array','ir-exposure','kiln-power','wire-growth','inline-duty'],
    groups:[
     [t('Wire and electrical checks','电阻丝与电气核对'),'heating-element nichrome-wire nichrome-wire-resistance kanthal-wire heating-element-resistance how-to-test-a-heating-element'],
-    [t('Element materials and infrared emitters','元件材料与红外辐射器'),'nichrome-heating-element ceramic-heating-element quartz-heating-element'],
+    [t('Element materials and infrared emitters','元件材料与红外辐射器'),'nichrome-heating-element ceramic-heating-element quartz-heating-element infrared-heating-element'],
+    [t('Kilns and high temperatures','电窑与高温元件'),'kiln-heating-element high-temperature-heating-element'],
     [t('Tubes and forced air','管状元件与强制送风'),'tubular-heater custom-heating-elements tubular-heater-cold-ends tubular-heater-watt-density finned-tubular-heater'],
-    [t('Tanks and liquids','液槽与浸入加热'),'immersion-heater immersion-heater-sizing screw-plug-immersion-heater flanged-immersion-heater over-the-side-immersion-heater ptfe-immersion-heater oil-immersion-heater heater-sheath-materials low-watt-density-heating-element'],
+    [t('Tanks and liquids','液槽与浸入加热'),'immersion-heater immersion-heater-sizing inline-immersion-heater screw-plug-immersion-heater flanged-immersion-heater over-the-side-immersion-heater ptfe-immersion-heater oil-immersion-heater heater-sheath-materials low-watt-density-heating-element'],
     [t('Baths, containers and controls','浴槽、容器与温控'),'immersion-heater-with-temperature-control laboratory-immersion-heater drum-heater ibc-tote-immersion-heater'],
     [t('Cartridge heaters','单头加热管'),'cartridge-heater ceramic-cartridge-heater metric-cartridge-heater miniature-cartridge-heater immersion-cartridge-heater cartridge-heater-mounting cartridge-heater-watt-density dc-cartridge-heater cartridge-heater-with-controller']]
   },{

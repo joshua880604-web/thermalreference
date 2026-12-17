@@ -1,5 +1,5 @@
 import {tcTypes} from './assets/math.mjs'
-import {alloys,niCrFactors,niCrTemps} from './assets/heaters.mjs'
+import {alloys,niCrFactors,niCrTemps,growthData,growthEnds} from './assets/heaters.mjs'
 import {calculate} from './assets/engineering.mjs'
 export function toolbox(t,url){
  const type=['type',t('Thermocouple type','分度号'),'K',tcTypes]
@@ -82,6 +82,18 @@ export function toolbox(t,url){
   'cartridge-density':[t('Cartridge heater watt density calculator','单头加热棒表面功率密度计算器'),'cartridge-heater-watt-density',
    t('Use the cylindrical body only. Enter both unheated lengths from the drawing. Defaults illustrate one termination design.','只计圆柱形管身。按图纸输入两端不发热长度。默认值仅演示一种结构。'),
    [['w',power[1],200,'W'],['d',diameter[1],9.93,'mm'],['l',t('Body length','管身长度'),100,'mm'],['endA',t('Lead-end cold length','引线端冷段'),9.5,'mm'],['endB',t('Tip-end cold length','封口端冷段'),6.4,'mm']]],
+  'kiln-power':[t('Kiln element power change calculator','电窑元件功率变化计算器'),'kiln-heating-element',
+   t('Compare the same resistive branch at the same RMS voltage, temperature and circuit configuration. Cold resistance gives a cold estimate. Use existing service records. The result is power with the second resistance.','比较同一纯电阻支路，保持电压有效值、温度和接线方式相同。请使用维修记录。冷态电阻只能估算冷态功率，主结果按第二次电阻计算。'),
+   [['volts',t('Branch voltage','支路电压'),240,'V'],['base',t('Baseline resistance','基准电阻'),24,'Ω'],['now',t('Second resistance','第二次电阻'),26.4,'Ω']]],
+  'wire-growth':[t('Heater wire thermal expansion calculator','电热丝自由热膨胀计算器'),'high-temperature-heating-element',
+   t('Estimate free elongation of a straight, uniformly heated wire starting at 20 °C. Uses mean coefficients from Kanthal for the selected interval. Excludes creep, restraint and coil geometry.','估算直丝从 20 °C 均匀受热后的自由伸长量，采用 Kanthal 对应温区的平均系数。未考虑蠕变、约束和绕线结构。'),
+   [['grade',t('Wire grade','丝材牌号'),'Kanthal A-1',Object.keys(growthData)],['end',t('Final wire temperature','最终丝温'),'1000 °C',growthEnds.map(x=>x+' °C')],['length',t('Length at 20 °C','20 °C 原长'),500,'mm']]],
+  'ir-exposure':[t('Infrared conveyor exposure calculator','输送带红外辐射曝量计算器'),'infrared-heating-element',
+   t('At constant belt speed, use the mean incident irradiance along one track at workpiece height. The result is incident energy per area. Use measured irradiance, excluding electrical ratings and panel watt density.','带速恒定，输入工件高度处沿同一行进轨迹的平均入射辐照度。结果为单位面积接收的入射能量。请用实测辐照度，不能用额定电功率或面板装机功率密度代替。'),
+   [['zone',t('Heated length','加热区长度'),1.2,'m'],['speed',t('Belt speed','带速'),3,'m/min'],['flux',t('Mean irradiance','平均辐照度'),8,'kW/m²']]],
+  'inline-duty':[t('Inline liquid heater sizing calculator','管道液体加热器功率计算器'),'inline-immersion-heater',
+   t('Steady single-pass heating of a liquid without phase change. Use density at the flow meter and mean specific heat. The result includes the supplied steady heat loss. Confirm minimum flow and pressure limits separately.','单相液体稳态单程升温。密度取流量计处的值，比热容取温区平均值。结果已含输入的稳态热损失。需另行核对最低流量和压力限制。'),
+   [['flow',t('Volume flow','体积流量'),6,'L/min'],['rise',t('Temperature rise','单程温升'),20,'K'],['rho',t('Density','密度'),1,'kg/L'],['cp',t('Specific heat','比热容'),4.18,'kJ/(kg·K)'],['loss',t('Heat loss','热损失'),0.24,'kW']]],
   'heater-duty':[t('Heater duty cycle and average power','加热器占空比与平均功率计算器'),'pid-controller-for-heating-element',
    t('The result is average electrical power for one resistive branch switched fully on or off. Use the actual on-state power and RMS voltage. Enter duty averaged over the stated time. Excludes phase-angle control.','计算单支纯电阻负载全通全断时的平均电功率。输入接通时的实际功率、电压有效值和给定时段的平均占空比。移相控制不适用。'),
    [['watts',t('On-state power','接通功率'),2400,'W'],['volts',t('On-state voltage','接通电压'),240,'V'],['duty',t('Duty cycle','占空比'),35,'%'],['minutes',t('Elapsed time','持续时间'),30,'min']]],

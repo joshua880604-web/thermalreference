@@ -15,10 +15,49 @@ export const niCrFactors={
  'Nikrothal 80':[1,1.01,1.02,1.03,1.04,1.05,1.04,1.04,1.04,1.04,1.05,1.06],
  'Nikrothal 60':[1,1.02,1.04,1.05,1.06,1.08,1.09,1.09,1.10,1.10,1.11,1.12]
 }
+// Mean expansion coefficients in µm/(m·K) from 20 °C to each endpoint, Kanthal A1 and N80.
+export const growthData={
+ 'Kanthal A-1':[11,12,14,15],
+ 'Nikrothal 80':[14.1,14.9,16,17.2]
+}
+export const growthEnds=[250,500,750,1000]
 export function heaterTool(id,v,t){
  const fail=(en,zh)=>({error:t(en,zh)})
  const pos=(...xs)=>xs.every(x=>x>0&&Number.isFinite(x))
  const show=(n,unit,d=3)=>(n>0&&n<10**(-d)?'<'+(10**(-d)).toFixed(d):n.toFixed(d))+' '+unit
+ const rangeError=()=>fail('Check input magnitudes.','请核对输入数量级。')
+ if(id==='kiln-power'){
+  const {volts,base,now}=v
+  if(!pos(volts,base,now))return fail('Use positive voltage and resistance values.','电压和两次电阻值须为正。')
+  const watts=volts**2/now,first=volts**2/base,change=100*(base-now)/now
+  if(!pos(first,watts)||!Number.isFinite(change))return rangeError()
+  return {value:show(watts,'W',1),detail:t('Baseline ','基准 ')+show(first,'W',1)+' · '+(change>0?'+':'')+change.toFixed(2)+'%'}
+ }
+ if(id==='wire-growth'){
+  const {grade,end,length}=v
+  const index=growthEnds.findIndex(x=>end===x+' °C')
+  if(index<0||!Object.hasOwn(growthData,grade)||!pos(length))
+   return fail('Select a listed grade and endpoint. Use positive length.','选择表内牌号和终温，长度须为正。')
+  const alpha=growthData[grade][index],delta=length*alpha*(growthEnds[index]-20)/1e6
+  if(!pos(delta,length+delta))return rangeError()
+  return {value:show(delta,'mm'),detail:'α = '+alpha+' µm/(m·K) · '+t('Final ','终长 ')+show(length+delta,'mm')}
+ }
+ if(id==='ir-exposure'){
+  const {zone,speed,flux}=v
+  if(!pos(zone,speed)||!Number.isFinite(flux)||flux<0)
+   return fail('Use positive length and speed. Irradiance must be zero or higher.','长度和速度须为正，辐照度不能为负。')
+  const seconds=60*zone/speed,dose=flux*seconds
+  if(!pos(seconds)||flux>0&&!pos(dose))return rangeError()
+  return {value:show(dose,'kJ/m²',2),detail:t('Time under emitters ','照射时间 ')+show(seconds,'s',2)}
+ }
+ if(id==='inline-duty'){
+  const {flow,rho,cp,rise,loss}=v
+  if(!pos(flow,rho,cp,rise)||!Number.isFinite(loss)||loss<0)
+   return fail('Use positive flow, density, heat capacity and rise. Loss cannot be negative.','流量、密度、比热容和温升须为正，热损失不能为负。')
+  const mass=flow*rho/60,net=mass*cp*rise
+  if(!pos(mass,net,net+loss))return rangeError()
+  return {value:show(net+loss,'kW',2),detail:show(mass,'kg/s')+t(' · To liquid ',' · 液体吸热 ')+show(net,'kW',2)}
+ }
  if(id==='heater-duty'){
   const {watts,volts,duty,minutes}=v
   if(!pos(watts,volts,minutes)||!Number.isFinite(duty)||duty<0||duty>100)
