@@ -1,3 +1,4 @@
+import {driftGuide} from './drift-guide.mjs'
 import {sensorArticles} from './sensors.mjs'
 import {processArticles} from './process-guides.mjs'
 import {heaterArticles} from './heater-guides.mjs'
@@ -12,6 +13,8 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ SC15:['M. Scervini · IMEKO 2015','Drift of nickel based MIMS thermocouples at temperatures above 1000°C · §§3.1–3.4, Figs. 7–9','https://www.imeko.org/publications/wc-2015/IMEKO-WC-2015-TC12-260.pdf'],
+ TK22:['D. J. L. Tucker et al. · 2022','Thermoelectric stability of dual-wall and conventional type K and N thermocouples · Table 3 · DOI 10.1088/1361-6501/ac57ee','https://eprintspublications.npl.co.uk/9565/1/eid9565.pdf'],
  F1:['Tempco','Silicone rubber heater catalog · Construction and wattage recommendations','https://www.tempco.com/Tempco/Resources/09-Flexible-Resources/SiliRubberCatalogPages.pdf'],
  F2:['Tempco','Customer mounting procedure for silicone rubber heaters with PSA','https://www.tempco.com/Tempco/Resources/User-Manuals/SIliRubber_PSA_SHS.pdf'],
  KAP:['Tempco','Kapton heaters · Etched foil construction','https://www.tempco.com/Products/Electric-Heaters-and-Elements/Flexible-Heaters/Kapton-Heaters.htm'],
@@ -1003,5 +1006,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides
+...industrialGuides,driftGuide
 ]

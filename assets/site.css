@@ -479,3 +479,58 @@ sup a:target{background:#ffedcc;outline:3px solid #ffedcc}
  .homeResources{padding:28px 0 40px}
  .homeResources h2{font-size:1.5rem;margin-bottom:8px}
 }
+
+/* Thermocouple comparison */
+.story:has(.kn){max-width:842px;padding-top:25px}
+.story:has(.kn) .crumbs{margin-bottom:22px}
+.story:has(.kn) h1{font-size:clamp(2rem,3.45vw,2.85rem);text-wrap:balance}
+.story:has(.kn) .storyNav{display:none}
+.story:has(.kn) .answer{margin:16px 0 22px;font-size:1.08rem;padding:14px 19px}
+.kn{border:1px solid #d1dbe3;border-radius:14px;box-shadow:0 4px 14px #18324408;scroll-margin-top:12px;overflow:hidden;font-size:14px;color:#162c42}
+.kn-tabs,.kn-head,.kn-filter,.kn-key,.kn-bottom,#kn-inspect{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.kn-tabs{border-bottom:1px solid #dce5eb;padding-inline:14px;gap:4px;background:#f7f9fb}
+.kn-tabs button{font-weight:600;color:#516377;border-bottom:3px solid transparent;padding:13px 14px 10px}
+.kn-tabs button[aria-pressed=true]{color:#a9350c;border-color:#ed531f;background:white}
+.kn-tabs button:hover{color:#af3a11}
+.kn-body{padding:18px 23px 12px}
+.kn-head{justify-content:space-between}
+.kn-head strong{font-size:1.22rem;letter-spacing:-.025em}
+.kn-filter{font-size:13px}
+.kn label{cursor:pointer}
+.kn input{accent-color:#a53b16;vertical-align:middle}
+.kn select{padding:6px 7px;border:1px solid #becad6;border-radius:6px;background:#fff;font-weight:590;cursor:pointer}
+#kn-meta,#kn-caption,#kn-key,.kn-bottom{font-size:13px;color:#526579}
+#kn-meta{margin-top:5px}
+.kn-key{margin:13px 0 4px;gap:6px 18px}
+.kn-k{color:#b43a11}.kn-n{color:#006582}
+#kn-chart{width:100%;display:block;touch-action:pan-y;cursor:crosshair;outline-offset:1px}
+#kn-inspect{background:#eff5f8;padding:10px 13px;border-radius:7px;gap:6px 22px;font-variant-numeric:tabular-nums}
+#kn-caption{margin:9px 0 0}
+.kn-grid{overflow-x:auto}
+.kn details{margin:10px 0 0}
+.kn summary{color:#225f85;font-weight:590;cursor:pointer;width:max-content}
+.kn table{width:100%;border-collapse:collapse;table-layout:auto;min-width:0;font-variant-numeric:tabular-nums}
+.kn table th,.kn table td{font-size:13px;padding:7px 6px;text-align:right;white-space:normal}
+.kn table th:first-child,.kn table td:first-child{text-align:left}
+.kn-bottom{border-top:1px solid var(--line);padding:12px 23px;gap:8px 20px}
+.kn-bottom span{flex:1}
+.kn-bottom a,.kn-jump{color:#185c88;font-weight:580}
+.kn-bottom a:hover,.kn-jump:hover{text-decoration:underline}
+.kn-jump{display:inline-block;font-size:.95rem;margin-top:0;line-height:1.4}
+@media(max-width:650px){
+.kn-tabs{display:grid;grid-template-columns:1fr 1fr;padding:0;gap:0}
+.kn-tabs button{padding:10px 2px 8px;font-size:13px}
+.kn-body{padding:13px}
+.kn-head{gap:8px}
+.kn-head strong{font-size:1.1rem}
+.kn-filter{gap:7px 12px}
+.kn-key{margin-top:7px}
+#kn-meta,#kn-caption,#kn-key,.kn-bottom,.kn-filter{font-size:12px}
+#kn-key{width:100%}
+#kn-inspect{font-size:13px;gap:5px 11px}
+.kn-bottom{padding:10px;gap:6px 9px}
+.story:has(.kn) h1{font-size:1.95rem}
+.story:has(.kn) .answer{font-size:1rem;padding:11px 13px;margin:12px 0 16px}
+.kn table th,.kn table td{padding:7px 3px;font-size:12px}
+}
+@media print{.kn-bottom,.kn-jump,.kn-filter,.kn-tabs{display:none}.kn{break-inside:avoid}}
