@@ -30,15 +30,21 @@ function drawSaved(){
  b.title=active?t('Remove bookmark','取消收藏'):t('Save article','收藏文章')
  b.setAttribute('aria-label',b.title+' '+heading.textContent)
  }
- if(isSaved){all('[data-id]').forEach(card=>card.hidden=!saved.has(card.dataset.id));one('.empty').hidden=!!one('[data-id]:not([hidden])')}
+ if(isSaved){
+  all('[data-id]').forEach(card=>card.hidden=!saved.has(card.dataset.id))
+  one('.empty').hidden=!!one('[data-id]:not([hidden])')
+  one('#cards').hidden=false
+ }
 }
-for (const btn of all('[data-save]'))btn.onclick=()=>{
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-save]')
+ if(!btn)return
  const id=btn.dataset.save,old=saved.has(id)
  old?saved.delete(id):saved.add(id)
  const ok=set('bookmarks',[...saved])
  drawSaved()
  toast(!ok?t('Browser storage unavailable','无法使用浏览器存储'):old?t('Bookmark removed','已取消收藏'):t('Article saved','已收藏文章'))
-}
+})
 drawSaved()
 window.addEventListener('pageshow',()=>{saved=new Set(get('bookmarks',[]));drawSaved()})
 window.addEventListener('storage',()=>{saved=new Set(get('bookmarks',[]));drawSaved()})
@@ -49,7 +55,9 @@ if(lib){
 }
 if(one('#q')){
  const q=one('#q'), results=one('#results'), tools=one('.toolsFound')
- let filter='-1'
+ const grid=one('#cards'), more=one('#moreCards').content
+ const featuredCount=grid.children.length
+ let filter='-1',showAll=false
  const resources=[
   ['calculators#temperature-loop',t('4–20 mA temperature calculator','4–20 mA 温度换算器'),'4-20ma 4 20 ma Pt100 RTD output signal temperature transmitter current loop scaling 温度变送器 输出电流 温度 计算器','2'],
   ['calculators#rtd-ratio',t('RTD voltage ratio calculator','RTD 电压比换算器'),'pt100 pt1000 rtd sensor measurement voltage circuit adc reference resistor mV 比率 电路 铂电阻 参考电阻 电压 计算器','2'],
@@ -100,6 +108,17 @@ if(one('#q')){
  function render(){
   const str=q.value.trim(),tokens=norm(str).split(/\s+/)
   const match=(s,k)=>(filter==='-1'||filter===k)&&tokens.every(w=>norm(s).includes(w))
+  const expanded=!!str||filter!=='-1'||showAll
+  if(expanded&&more.childElementCount){
+   grid.append(more)
+   drawSaved()
+  }else if(!expanded&&grid.children.length>featuredCount){
+   more.append(...[...grid.children].slice(featuredCount))
+  }
+  one('#homeNav').hidden=expanded
+  one('#searchFilters').hidden=!expanded
+  one('#showFeatured').hidden=!expanded
+  one('.outline.browse').hidden=expanded
   let n=0
   all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',filter===b.dataset.filter))
   all('[data-id]').forEach(card=>{card.hidden=!match(card.textContent+' '+card.dataset.terms,card.dataset.topic);if(!card.hidden)n++})
@@ -111,13 +130,14 @@ if(one('#q')){
   results.hidden=!str
   one('span',results).textContent=t(`${n} result${n===1?'':'s'} for “${str}”`,`“${str}” 的搜索结果共 ${n} 条`)
   one('.empty').hidden=n>0
-  one('#explore').textContent=str?t('Search results','搜索结果'):t('Explore articles','浏览文章')
+  one('#explore').textContent=str?t('Search results','搜索结果'):expanded?t('All guides','全部指南'):t('Featured guides','精选指南')
  }
  function update(jump=false){
   let u=new URL(location.href)
   u.search=''
   if(q.value.trim())u.searchParams.set('q',q.value.trim())
   if(filter!=='-1')u.searchParams.set('topic',filter)
+  else if(!q.value.trim()&&showAll)u.searchParams.set('topic','all')
   u.hash=jump?'library':''
   history.replaceState(null,'',u)
   render()
@@ -125,16 +145,22 @@ if(one('#q')){
  }
  function load(){
   const params=new URLSearchParams(location.search)
+  showAll=params.get('topic')==='all'
   q.value=params.get('q')||''
   filter=['0','1','2','3','4','5'].includes(params.get('topic'))?params.get('topic'):'-1'
   render()
  }
  load();window.addEventListener('popstate',load)
  one('.search').onsubmit=e=>{e.preventDefault();if(!q.value.trim()){q.focus();return}filter='-1';update(true)}
- q.oninput=()=>{filter='-1';update()}
+ q.oninput=()=>{showAll=false;filter='-1';update()}
+ all('.browse').forEach(link=>link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault();showAll=true;update(true)
+  one('#searchFilters button').focus({preventScroll:true})
+ })
  all('[data-query]').forEach(b=>b.onclick=e=>{e.preventDefault();filter='-1';q.value=b.dataset.query;update(true)})
- all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;update()})
- one('#clear').onclick=()=>{q.value='';filter='-1';update()}
+ all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;showAll=true;update()})
+ one('#clear').onclick=()=>{showAll=false;q.value='';filter='-1';update()}
 }
 if(one('#copy'))one('#copy').onclick=async()=>{
  const meta=JSON.parse(one('script[type="application/ld+json"]').textContent)

@@ -51,9 +51,21 @@ const mark=`<svg width="38" height="40" xmlns="http://www.w3.org/2000/svg" viewB
 fs.writeFileSync('dist/assets/logo.svg',mark)
 const save=(file,data)=>{fs.mkdirSync('dist/'+file.substring(0,file.lastIndexOf('/')),{recursive:true});fs.writeFileSync('dist/'+file,data)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-const featured=['type-t-thermocouple','type-r-vs-type-s-thermocouple','type-k-thermocouple-wiring','type-e-thermocouple','type-n-thermocouple','thermocouple-failure-symptoms','electric-kiln-temperature-controller','mold-temperature-controller','digital-temperature-controller','pid-oven-temperature-controller','band-heater-temperature-controller','dual-pt100','pt100-output-signal','rtd-thermowell','fast-response-thermistor','thermistor-assembly','thermistor-symbol','nichrome-wire-resistance','dc-cartridge-heater','oil-immersion-heater','10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
-const ranked=slug=>featured.includes(slug)?featured.indexOf(slug):featured.length
+// Related article ordering is independent of the home page selection.
+const relatedOrder=['type-t-thermocouple','type-r-vs-type-s-thermocouple','type-k-thermocouple-wiring','type-e-thermocouple','type-n-thermocouple','thermocouple-failure-symptoms','electric-kiln-temperature-controller','mold-temperature-controller','digital-temperature-controller','pid-oven-temperature-controller','band-heater-temperature-controller','dual-pt100','pt100-output-signal','rtd-thermowell','fast-response-thermistor','thermistor-assembly','thermistor-symbol','nichrome-wire-resistance','dc-cartridge-heater','oil-immersion-heater','10k-thermistor-chart','thermowell','pid-temperature-controller','rtd-wiring','thermocouple-connectors','pt100-resistance-chart','thermocouple-wire-color-code','thermocouple-calibration','heating-element-resistance','thermocouple-vs-rtd','cartridge-heater-watt-density','how-to-test-a-thermocouple','type-k-j-t-thermocouples','immersion-heater-sizing','thermocouple-junction-types','type-k-thermocouple','immersion-heater','thermocouple-extension-wire','cartridge-heater-mounting','thermocouple-millivolts']
+const ranked=slug=>relatedOrder.includes(slug)?relatedOrder.indexOf(slug):relatedOrder.length
 const libraryOrder=[...articles].sort((a,b)=>ranked(a.slug)-ranked(b.slug))
+const spotlight=[
+ 'type-k-j-t-thermocouples','tubular-heater-watt-density','pt100-resistance-chart',
+ 'type-k-thermocouple','immersion-heater-sizing','rtd-wiring',
+ 'thermocouple-wire-color-code','cartridge-heater-watt-density','heating-element-resistance',
+ '10k-thermistor-chart','thermowell','pid-temperature-controller'
+].map(slug=>articles.find(a=>a.slug===slug))
+const remaining=libraryOrder.filter(a=>!spotlight.includes(a))
+const latest=[...articles].reverse().filter(a=>!spotlight.includes(a))
+ .sort((a,b)=>articleDate(b).localeCompare(articleDate(a))).slice(0,4)
+const homeTools=['thermocouple-output','cold-junction','rtd-converter','watt-density','cartridge-density',
+ 'element-resistance','heat-up','ntc-beta','well-fit','ramp-soak']
 // Prefer guides that cross-reference one another, then fill the row from the same topic.
 function relatedTo(a){
  const mentions=(a,b)=>a.body[0].includes('{'+b.slug+'|')
@@ -84,7 +96,7 @@ for (const lang of [0,1]) {
  const meta={'@context':'https://schema.org','@type':a?'Article':path==='about'?'AboutPage':path==='reference-tables'?'WebPage':'CollectionPage',name:title,url:full,inLanguage:locale,description:desc}
  Object.assign(meta,{'@id':a?full+'#article':full,isPartOf:{'@type':'WebSite',name:'ThermalIndex',url:origin+url('')},...extra})
  if(a) Object.assign(meta,{publisher:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about'),logo:origin+'/assets/logo.svg'},about:{'@type':'Thing',name:hub.name,url:origin+url(hubPath(a.subject))},abstract:desc,headline:title,image:origin+image(a),datePublished:a.published??initialDate,dateModified:articleDate(a),author:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about')},citation:a.refs.map(k=>({'@type':'CreativeWork',name:sources[k][1],url:sources[k][2],publisher:{'@type':'Organization',name:sources[k][0]}})),mainEntityOfPage:full,articleSection:topics[a.subject]})
- if(!path)meta.hasPart=articles.map(x=>({'@type':'Article',headline:txt(x.title),url:origin+url('articles/'+x.slug)}))
+ if(!path)meta.hasPart=[...spotlight,...latest].map(x=>({'@type':'Article',headline:txt(x.title),url:origin+url('articles/'+x.slug)}))
  const links=Object.entries(nav).map(([slug,name])=>`<a href="${url(slug)}" ${slug===active?'aria-current="page"':''}>${name}</a>`).join('')
  save(url(path).slice(1)+'index.html',`<!DOCTYPE html>
 <html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -115,7 +127,7 @@ for (const lang of [0,1]) {
  <div class="eyebrow">${t('Engineering Knowledge Base','工业热工知识库')}</div>
  <h1>${t('Temperature<br>Sensors <em>&amp;</em> Heaters','温度传感器 <em>与</em> 加热器')}</h1>
  <p>${t('Practical guides, reference data, and calculators for industrial temperature sensing and electric heating.','为工业测温与电加热提供选型指南、参考数据和实用计算工具。')}</p>
- <form class="search" role="search" action="#library">${icon('search',22)}<input id="q" type="search" autocomplete="off" name="q" aria-label="${t('Search the knowledge base','搜索知识库')}" placeholder="${t('Search articles, formulas, and more…','搜索文章、公式或参考数据…')}"><button class="primary">${t('Search','搜索')}</button></form>
+ <form class="search" role="search" action="#library">${icon('search',22)}<input id="q" type="search" autocomplete="off" name="q" aria-label="${t('Search the knowledge base','搜索知识库')}" placeholder="${t('Search guides and tools…','搜索指南和计算器…')}"><button class="primary">${t('Search','搜索')}</button></form>
  <div class="popular">${t('Popular','热门搜索')}<span>${[t('Type K','K 型'),t('Watt density','表面功率密度'),'Pt100'].map(q=>`<a data-query="${q}" href="?q=${encodeURIComponent(q)}#library">${q}</a>`).join('')}</span></div>
  </div>
  <div class="product"><img width="1536" height="1024" src="/assets/hero.webp" fetchpriority="high" alt="${t('Steel thermocouple probe above a U-shaped tubular heating element','不锈钢热电偶探头与 U 形加热管')}">
@@ -123,22 +135,35 @@ for (const lang of [0,1]) {
  <span class="label one">${t('Thermocouple','热电偶')}</span><span class="label two">${t('Tubular heater','管状加热器')}</span></div>
  </div></section>`
  const switches=`<div class="views"><button aria-pressed="true" data-view="grid" title="${t('Grid view','网格显示')}" aria-label="${t('Grid view','网格显示')}">${icon('grid',19)}</button><button aria-pressed="false" data-view="list" title="${t('List view','列表显示')}" aria-label="${t('List view','列表显示')}">${icon('list',21)}</button></div>`
- const articleTitle=t('Explore articles','浏览文章')
+ const {names:toolNames,ids:toolIds,render:tool,tools}=toolbox(t,url)
+ const articleTitle=t('Featured guides','精选指南')
+ const browse=t(`All ${articles.length} guides`,`全部 ${articles.length} 篇指南`)
+ const homeNav=`<nav class="filters" id="homeNav" aria-label="${nav.topics}">
+ <a class="filter browse" href="${url('topics')}">${browse}</a>
+ ${topics.map((name,i)=>`<a class="filter" href="${url(hubPath(i))}">${name}</a>`).join('')}</nav>`
+ const homeResources=`<div class="wrap homeResources">
+ <section><h2>${nav.calculators}</h2><div class="toolLinks">${homeTools.map(id=>`<a href="${url('calculators/'+id)}">${icon('calc',17)}${esc(tools[id][0])}</a>`).join('')}</div>
+ <a class="moreLink" href="${url('calculators')}">${t(`All ${toolIds.length} calculators`,`全部 ${toolIds.length} 个计算器`)} →</a></section>
+ <section><h2>${t('Latest guides','最新指南')}</h2>
+ ${latest.map(a=>`<a class="recent" href="${url('articles/'+a.slug)}"><time datetime="${articleDate(a)}">${day(articleDate(a),lang)}</time>${esc(txt(a.title))}</a>`).join('')}
+ <a class="moreLink" href="${url('topics')}">${t('Browse by topic','按专题浏览')} →</a></section></div>`
  function library(s=false){return `<section id="library" class="wrap library" data-mode="${s?'saved':'all'}"><div class="toolbar">
- ${s?`<h1>${t('Saved articles','收藏的文章')}</h1>`:`<h2 id="explore">${articleTitle}</h2><div class="filters">${[t('All articles','全部文章'),...topics].map((name,i)=>`<button class="filter" data-filter="${i-1}" aria-pressed="${!i}">${name}</button>`).join('')}</div>`}
+ ${s?`<h1>${t('Saved articles','收藏的文章')}</h1>`:`<h2 id="explore">${articleTitle}</h2>${homeNav}<div class="filters" id="searchFilters" hidden>${[t('All articles','全部文章'),...topics].map((name,i)=>`<button class="filter" data-filter="${i-1}" aria-pressed="${!i}">${name}</button>`).join('')}</div>`}
  ${switches}</div>${s?`<p>${t('Bookmarks are stored in this browser.','收藏保存在当前浏览器中。')}</p>`:''}
+ ${s?'':`<a class="moreLink" id="showFeatured" href="${url()}#library" hidden>← ${articleTitle}</a>`}
  <div id="results" hidden><span aria-live="polite"></span><button id="clear">${icon('close',16)}${t('Clear search','清除搜索')}</button></div>
  <div class="toolsFound" hidden></div>
- <div class="cards" id="cards">${cards(libraryOrder)}</div>
+ <div class="cards" id="cards"${s?' hidden':''}>${cards(s?libraryOrder:spotlight)}</div>
+ ${s?`<noscript>${t('Enable JavaScript to view bookmarks saved in this browser.','请启用 JavaScript 查看保存在当前浏览器中的收藏。')}</noscript>`:`<template id="moreCards">${cards(remaining)}</template>
+ <a class="outline browse" href="${url('topics')}">${browse} →</a>`}
  <div class="empty" hidden>${icon(s?'bookmark':'search',36)}<h3>${s?t('No saved articles yet','暂无收藏'):t('No matches found','未找到匹配内容')}</h3><p>${s?t('Use the bookmark on any article to save it here.','点击文章上的书签图标即可收藏。'):t('Try a shorter term or choose another topic.','试试更短的关键词或其他分类。')}</p><a class="outline" href="${url()}#library">${articleTitle}</a></div>
  </section>`}
- page('',t('Temperature Sensors, PID Control & Electric Heaters','温度传感器、PID 温控与电加热器'),t('Explore thermocouple, RTD, thermistor, thermowell, PID and heater guides with sources, ITS-90 reference tables and practical calculators.','查阅有据可查的铂电阻、热敏电阻、热电偶、保护套管、PID 与电加热技术指南、ITS-90 分度表与计算器。'),hero+library())
+ page('',t('Temperature Sensors, PID Control & Electric Heaters','温度传感器、PID 温控与电加热器'),t('Explore thermocouple, RTD, thermistor, thermowell, PID and heater guides with sources, ITS-90 reference tables and practical calculators.','查阅有据可查的铂电阻、热敏电阻、热电偶、保护套管、PID 与电加热技术指南、ITS-90 分度表与计算器。'),hero+library()+homeResources)
  page('saved',saved,t('Your bookmarked ThermalIndex articles.','你收藏的 ThermalIndex 文章。'),library(true))
 
  const crumbs=last=>`<div class="crumb"><a href="${url()}">${nav['']}</a><span>/</span>${last}</div>`
  const inner=(path,title,intro)=>`<div class="wrap content">${crumbs(nav[path])}<h1>${title}</h1><p class="lead">${intro}</p>`
  const table=(cells)=>`<div class="tableWrap"><table><thead><tr>${cells[0].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${cells.slice(1).map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
- const {names:toolNames,ids:toolIds,render:tool,tools}=toolbox(t,url)
  // Article text uses numbered citations, {article-slug|label}, named sections,
  // diagrams and questions. Everything remains readable with JavaScript disabled.
  function markup(a){

@@ -838,9 +838,9 @@ Pt100 一列使用 TI 列出的 IEC 60751 系数。对于下表中的非负温�
 不需要。Pt100 主要考虑引线电阻与激励自热，{cold-junction-compensation|冷端补偿}用于热电偶。[1][2]`]
 },
 {
- slug:'cartridge-heater-watt-density',img:15,subject:1,kind:1,refs:['FIT','MET','CA'],tool:'calculators#cartridge-density',tags:'cartridge heater watt density calculator formula watts per square inch cold length area load W/cm² W/in² 单头加热管功率密度 表面负荷 发热面积 电热棒',
+ slug:'cartridge-heater-watt-density',modified:'2026-12-17',img:15,subject:1,kind:1,refs:['FIT','MET','CA'],tool:'calculators#cartridge-density',tags:'cartridge heater watt density calculator formula watts per square inch cold length area load W/cm² W/in² 单头加热管功率密度 表面负荷 发热面积 电热棒',
  alt:['Three cartridge heaters with insulated leads','三支带绝缘引线的单头加热棒'],
- title:['Cartridge heater watt density calculator','单头加热棒表面功率密度计算器'],
+ title:['How to calculate cartridge heater watt density','单头加热棒表面功率密度怎么算？'],
  intro:['Divide the power of one cartridge heater by the cylindrical surface area of its heated section. A 200 W heater with a 9.93 mm diameter and 84.1 mm of heated length has an average watt density of 7.62 W/cm², or 49.18 W/in².','单支加热棒的功率除以发热段圆柱侧面积，即为平均表面功率密度。功率 200 W、直径 9.93 mm、发热长度 84.1 mm 时，结果为 7.62 W/cm²，即 49.18 W/in²。'],
  body:[`# area|Which length belongs in the formula?
 Measure along the metal body. Exclude projecting leads and subtract each unheated section once. If the drawing already states the heated length, use that as the length input and set both cold lengths to zero. [1]
@@ -938,9 +938,9 @@ Use a reference whenever you need to quantify temperature error. See {thermocoup
 要定量判断温度误差时，需要引入参考温度计。详见{thermocouple-calibration|比较校准方法}。`]
 },
 {
- slug:'heating-element-resistance',img:17,subject:1,kind:1,refs:['CR','E'],tool:'calculators#element-resistance',tags:'heating element resistance calculator ohms heater voltage wattage amps ohm law 120v 240v 208v current heating coil resistance 电热管电阻 加热管电阻计算器 电压 功率 电流',
+ slug:'heating-element-resistance',modified:'2026-12-17',img:17,subject:1,kind:1,refs:['CR','E'],tool:'calculators#element-resistance',tags:'heating element resistance calculator ohms heater voltage wattage amps ohm law 120v 240v 208v current heating coil resistance 电热管电阻 加热管电阻计算器 电压 功率 电流',
  alt:['Coiled resistance wire on a ceramic support','陶瓷支架上的螺旋电阻丝'],
- title:['Heating element resistance calculator','电加热管电阻与额定电流计算器'],
+ title:['Heating element resistance formula and examples','电加热管电阻与额定电流计算实例'],
  intro:['For one resistive heating element, divide rated voltage squared by rated power. A 240 V, 3,000 W element has an effective resistance of 19.2 Ω at its rated operating point and draws 12.5 A. At 208 V the same resistance would dissipate about 2,253 W.','对单支电阻式加热元件，额定电压的平方除以额定功率，即为额定工况下的等效电阻。240 V、3,000 W 元件对应 19.2 Ω 和 12.5 A。假设电阻不变，208 V 时功率约为 2,253 W。'],
  body:[`# calculator|How many ohms should the element have?
 Use the voltage across the individual {heating-element|heating element} and its own wattage. For sinusoidal AC use RMS voltage. This calculation assumes a plain resistive load at full power. It does not model a controller’s duty cycle. [1]

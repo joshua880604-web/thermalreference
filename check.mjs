@@ -24,10 +24,32 @@ for (const prefix of ['/', '/zh/']) {
 assert.equal(urls.length,expected.size)
 assert.deepEqual(new Set(urls),expected)
 assert.ok(read('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'))
+const titles=new Map(), headings=new Map(), links=new Map()
 for (const url of [...expected, origin+'/saved/', origin+'/zh/saved/']) {
   const page = read(new URL(url).pathname.slice(1)+'index.html')
   const data = JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])
   assert.equal(data.url,url)
+  if(expected.has(url)){
+    assert.doesNotMatch(page,/name="robots"[^>]*noindex/i,url)
+    // Only count initial links that work without JS or a search interaction.
+    const html=page.replace(/<(template|script)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
+    for(const [tag,seen] of [['title',titles],['h1',headings]]){
+      const matches=[...html.matchAll(new RegExp('<'+tag+'\\b[^>]*>(.*?)</'+tag+'>','gis'))]
+      assert.equal(matches.length,1,url+' '+tag)
+      const label=matches[0][1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase()
+      assert.ok(label&&!seen.has(label),tag+' conflict on '+url+' and '+seen.get(label))
+      seen.set(label,url)
+    }
+    const targets=new Set([...html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)].map(m=>origin+new URL(m[1],url).pathname))
+    links.set(url,targets)
+    if([origin+'/',origin+'/zh/'].includes(url)){
+      assert.equal(data.hasPart.length,new Set(data.hasPart.map(x=>x.url)).size)
+      for(const x of data.hasPart)assert.ok(targets.has(x.url),x.url)
+      const root=url.slice(origin.length)
+      for(const path of topicPaths)assert.ok(targets.has(url+path),url+path)
+      assert.ok([...targets].filter(x=>x.startsWith(origin+root+'calculators/')&&x!==url+'calculators/').length>=8)
+    }
+  }
   const trail=page.match(/<script id="trail" type="application\/ld\+json">(.+?)<\/script>/s)
   if(!url.endsWith('/saved/') && ![origin+'/',origin+'/zh/'].includes(url)){
     assert.ok(trail,url)
@@ -93,6 +115,12 @@ for (const url of [...expected, origin+'/saved/', origin+'/zh/saved/']) {
     assert.ok(fs.existsSync('dist/'+file),rel+' on '+url)
     if (hash) assert.ok(read(file).includes('id="'+hash.slice(1)+'"'),rel+' on '+url)
   }
+}
+for(const root of [origin+'/',origin+'/zh/']){
+  const sameLanguage=url=>expected.has(url)&&url.startsWith(origin+'/zh/')===root.endsWith('/zh/')
+  const direct=[...links.get(root)].filter(sameLanguage)
+  const reachable=new Set([root,...direct,...direct.flatMap(url=>[...links.get(url)])])
+  for(const url of expected)if(sameLanguage(url))assert.ok(reachable.has(url),'Over two clicks from '+root+' to '+url)
 }
 // A language switch preserves the fragment, including a question or figure.
 for (const a of articles) {

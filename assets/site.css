@@ -455,3 +455,27 @@ sup a:target{background:#ffedcc;outline:3px solid #ffedcc}
 .tcGrid td:first-child{z-index:1}
 .tcGrid tbody tr:hover td{background:#e4f4f8}
 @media print{.tcGrid .tableWrap{max-height:none;overflow:visible}.tcGrid th,.tcGrid td{position:static!important;padding:4px;font-size:9pt}}
+
+/* The landing page links to topic directories without requiring a script. */
+.filter.browse{background:#182431;color:white;border-color:#182431}
+.filter.browse:hover{background:#34485c}
+.outline.browse{margin:28px auto 0;width:fit-content;min-height:44px}
+.homeResources{display:grid;grid-template-columns:1.85fr 1fr;gap:5%;border-top:1px solid var(--line);padding:40px 0 64px}
+.homeResources h2{margin-bottom:18px}
+.toolLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.toolLinks a,.recent{display:flex;border-bottom:1px solid var(--line);padding:13px 0;font-size:.94rem;font-weight:550;line-height:1.45}
+.toolLinks a{gap:10px;align-items:center}
+.toolLinks .ico,.moreLink{color:var(--blue)}
+.recent{flex-direction:column;gap:4px}
+.recent time{font-weight:480;font-size:.79rem;color:var(--muted)}
+.moreLink{display:inline-block;font-size:.91rem;font-weight:600;margin-top:21px}
+#showFeatured{margin:0 0 20px}
+.homeResources a:hover,.moreLink:hover{color:#bc370d;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){
+ .homeResources{grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:620px){
+ .toolLinks{grid-template-columns:1fr}
+ .homeResources{padding:28px 0 40px}
+ .homeResources h2{font-size:1.5rem;margin-bottom:8px}
+}
