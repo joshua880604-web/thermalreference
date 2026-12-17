@@ -148,7 +148,7 @@ function length(t){
   line('M60 138V155M460 138V155M60 148H460')+
   label(260,184,t('Body length 100 mm','管身长度 100 mm'))]
 }
-const diagrams={coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
+const diagrams={bundleFace,sideLevel,plugBore,wetEnd,uPath,alloyPair,coldPair,emfSlope,nickelPair,platinumPair,kPath,wrongInput,kilnPlan,ovenClock,moldCircuit,panelSpec,barrelZone,dualPair,probeChoice,ratioCircuit,loopScale,wellDelay,steelScope,wellJoints,probeStack,beadPair,stepTau,clipPaths,pcbPlacement,thermSigns,alloyHeat,strandArea,alloySwap,heatPath,coldBand,tubeBend,finAir,cartridgeBody,sensePoint,dcLoss,oilFilm,areaBars,coefficients,ntcPlot,thermCheck,divider,wellSection,wellFit,wake,pidLoop,windowPlot,response,element,ptcurve,wiring,checkPt,comparison,accuracy,heating,plugs,gauge,typeJ,tips,loop,meter,cable,range,tank,bore,compare,power,duties,colors,bath,signals,test,length}
 export function figure(key,t,caption){
  const [height,shapes]=diagrams[key](t)
  return `<figure class="diagram"><svg role="img" aria-labelledby="caption-${key}" viewBox="0 0 520 ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg><figcaption id="caption-${key}">${caption}</figcaption></figure>`
@@ -571,4 +571,56 @@ function wrongInput(t){
  rect(57,0,176,52,'#dceef5')+rect(287,0,176,52,'#fbe7d8')+
  label(145,33,v.toFixed(2)+' °C',cool,21)+label(375,33,j.toFixed(2)+' °C',hot,21)+
  label(260,34,i?'≠':'=',ink,22))).join('')]
+}
+
+function bundleFace(t){
+ return [256,dot(130,128,113,steel)+dot(130,128,105,light)+dot(130,128,85,'white')+
+ Array.from({length:8},(_,i)=>dot(130+95*Math.cos(i*Math.PI/4),128+95*Math.sin(i*Math.PI/4),6,ink)).join('')+
+ [0,1,2,3,4,5].map(i=>{
+  const x=74+(i%3)*56,y=77+Math.floor(i/3)*74
+  return line('M'+x+' '+y+'v28',hot,5)+dot(x,y,10,ink)+dot(x,y+28,10,ink)
+ }).join('')+
+ label(381,61,t('6 U elements','6 支 U 形管'),ink,22)+label(381,100,t('12 tube ends','12 个管端'),steel,18)+
+ line('M292 126H470',light,3)+label(381,167,'12 kW ÷ 6',cool,23)+label(381,207,t('2 kW each','每支 2 kW'),hot,23)]
+}
+function sideLevel(t){
+ return [251,rect(43,70,431,142,'#dcf1fa',0)+rect(43,192,431,26,'#c4b398',0)+
+ line('M43 41V219H474V41',steel,6)+line('M43 70H474',cool,2,dashed)+
+ line('M22 24H84V126',steel,15)+line('M84 126V157Q84 168 95 168H245',hot,15)+
+ label(347,56,t('Low level · 240 mm','最低液位 · 240 mm'),cool,17)+
+ line('M197 70V118M187 118H207M187 70H207',cool,2)+label(250,100,'90 mm',cool)+
+ line('M251 175V192M244 175H258M244 192H258',ink,2)+label(301,185,'35 mm')+
+ label(365,136,t('Heated zone','发热段'),hot)+line('M304 132H115L92 140',hot,2)+
+ label(263,241,t('Sediment · 40 mm','沉积层 · 40 mm'),steel,17)]
+}
+function plugBore(t){
+ return [246,[0,1].map(i=>group(135+250*i,0,
+ label(0,30,i?'2 in NPT':'1 in NPT',ink,20)+dot(0,121,73,steel)+dot(0,121,i?60:30,'white')+
+ line(i?'M-60 121H60':'M-30 121H30',hot,3)+dot(i?-60:-30,121,4,hot)+dot(i?60:30,121,4,hot)+
+ label(0,224,t('Min. bore ','最小通孔 ')+(i?'2¼ in':'1⅛ in'),cool,18))).join('')]
+}
+function wetEnd(t){
+ return [228,rect(213,63,284,125,'#dbf0f8',0)+rect(189,36,24,168,steel,1)+
+ line('M22 111H119',hot,5)+line('M22 132H119',cool,5)+rect(108,95,360,53,ink,14)+
+ rect(222,103,237,37,'#f4c8ae',9)+rect(108,95,23,53,teal,5)+rect(152,81,37,81,'#ad7727',4)+
+ label(99,45,t('Lead seal','引线封口'),teal,18)+line('M96 54L119 91',teal)+
+ label(342,47,t('Liquid','液体'),cool)+label(341,128,t('Active sheath','发热护套'),ink,19)+
+ line('M169 165L122 190',ink)+label(102,210,t('Fitting','穿壁接头'))+
+ label(354,211,t('Tank wall','槽壁'),steel)+line('M296 206L217 184',steel)]
+}
+function uPath(t){
+ return [247,line('M42 78H382A52 52 0 0 1 382 182H42',light,22)+
+ line('M85 78H382A52 52 0 0 1 382 182H85',hot,7)+
+ line('M42 78H85M42 182H85',cool,7)+line('M382 43V198',steel,1.5,dashed)+
+ line('M42 57V39M382 57V39M42 47H382',steel)+label(212,29,t('Straight · 400 mm','直段 · 400 mm'))+
+ dot(382,130,4)+line('M382 130L418 94',ink)+label(323,137,'R 30 mm')+
+ label(139,137,t('Heated path','发热路径'),hot)+line('M42 201V214H85V201',cool,2)+
+ label(103,237,t('Cold · 50 mm','冷段 · 50 mm'),cool,17)+label(359,232,t('Tube Ø 10 mm','管径 10 mm'),steel,17)]
+}
+function alloyPair(t){
+ return [244,['K','E'].map((k,i)=>group(8+255*i,0,
+ label(122,31,t('Type ','')+k+t('',' 型'),ink,20)+rect(6,48,232,124,light,11)+
+ line('M29 110L63 87H207',hot,4)+line('M29 110L63 133H207',cool,4)+dot(29,110,6)+
+ label(129,78,'Ni–Cr  +',hot,18)+label(129,158,i?'Cu–Ni  −':'Ni–Al  −',cool,18)+
+ label(122,211,emf(k,100).toFixed(3)+' mV',ink,23))).join('')]
 }

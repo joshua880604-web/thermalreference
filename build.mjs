@@ -13,7 +13,15 @@ if (!origin.startsWith('https://')) throw new Error('SITE_ORIGIN must use HTTPS'
 // Only the generated dist directory is deployed. Rebuild it from source on each run.
 fs.rmSync('dist', { recursive: true, force: true })
 fs.cpSync('assets', 'dist/assets', { recursive: true })
-const date='2026-12-16'
+const initialDate='2026-12-16'
+const modifiedPages=new Map()
+const revisions={
+ '':'2026-12-17',topics:'2026-12-17',calculators:'2026-12-17',
+ 'topics/electric-heaters':'2026-12-17','topics/thermocouples':'2026-12-17',
+ 'calculators/bundle-density':'2026-12-17','calculators/u-bend':'2026-12-17'
+}
+const articleDate=a=>a.modified??a.published??initialDate
+const day=(date,lang)=>new Date(date+'T00:00:00Z').toLocaleDateString(lang?'zh-CN':'en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})
 const iconPaths={
  bookmark:'<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4-6 4z"/>',
  globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 5-5.5 14 0 19 5.5-5 5.5-14 0-19Z"/>',
@@ -65,7 +73,7 @@ for (const lang of [0,1]) {
  const full=origin+url(path), active=a?'topics':parent, localPath=url(path).slice(prefix.length)
  const meta={'@context':'https://schema.org','@type':a?'Article':path==='about'?'AboutPage':path==='reference-tables'?'WebPage':'CollectionPage',name:title,url:full,inLanguage:locale,description:desc}
  Object.assign(meta,{'@id':a?full+'#article':full,isPartOf:{'@type':'WebSite',name:'ThermalIndex',url:origin+url('')},...extra})
- if(a) Object.assign(meta,{publisher:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about'),logo:origin+'/assets/logo.svg'},about:{'@type':'Thing',name:hub.name,url:origin+url(hubPath(a.subject))},abstract:desc,headline:title,image:origin+image(a),datePublished:date,dateModified:date,author:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about')},citation:a.refs.map(k=>({'@type':'CreativeWork',name:sources[k][1],url:sources[k][2],publisher:{'@type':'Organization',name:sources[k][0]}})),mainEntityOfPage:full,articleSection:topics[a.subject]})
+ if(a) Object.assign(meta,{publisher:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about'),logo:origin+'/assets/logo.svg'},about:{'@type':'Thing',name:hub.name,url:origin+url(hubPath(a.subject))},abstract:desc,headline:title,image:origin+image(a),datePublished:a.published??initialDate,dateModified:articleDate(a),author:{'@type':'Organization',name:'ThermalIndex',url:origin+url('about')},citation:a.refs.map(k=>({'@type':'CreativeWork',name:sources[k][1],url:sources[k][2],publisher:{'@type':'Organization',name:sources[k][0]}})),mainEntityOfPage:full,articleSection:topics[a.subject]})
  if(!path)meta.hasPart=articles.map(x=>({'@type':'Article',headline:txt(x.title),url:origin+url('articles/'+x.slug)}))
  const links=Object.entries(nav).map(([slug,name])=>`<a href="${url(slug)}" ${slug===active?'aria-current="page"':''}>${name}</a>`).join('')
  save(url(path).slice(1)+'index.html',`<!DOCTYPE html>
@@ -85,6 +93,7 @@ for (const lang of [0,1]) {
 <footer><div class="wrap foot">${brand}<a href="${url('about')}#sources">${t('Sources & methodology','参考资料与编写方法')}</a><a href="${url('about')}#usage">${t('Use of this site','使用说明')}</a><span>© 2026 ThermalIndex</span></div></footer>
 <div role="status" class="toast" hidden></div></body></html>`)
  paths.push(full)
+ modifiedPages.set(full,a?articleDate(a):revisions[path]??initialDate)
  }
  function bib(keys,linked=false){return `<ol class="refs">${keys.map(k=>`<li id="source-${k}"><a href="${sources[k][2]}" target="_blank" rel="noopener"><b>${sources[k][0]}</b> · ${sources[k][1]}</a>${linked?` <a class="backRef" href="#cite-${k}" aria-label="${t('Back to first citation','返回首处引用')} ${keys.indexOf(k)+1}">↩</a>`:''}</li>`).join('')}</ol>`}
  const markBtn=(a)=>`<button type="button" class="save" aria-pressed="false" data-save="${a.slug}" aria-label="${t('Save','收藏')} ${txt(a.title)}" title="${t('Save article','收藏文章')}">${icon('bookmark',18)}</button>`
@@ -175,7 +184,7 @@ for (const lang of [0,1]) {
   const index=sections.length?`<nav class="storyNav" aria-label="${t('On this page','本页目录')}">${sections.map(([id,label])=>`<a href="#${id}">${id==='faq'?t('FAQ','常见问题'):esc(label)}</a>`).join('')}</nav>`:''
   page('articles/'+a.slug,headline,txt(a.intro),`<article class="wrap story">
   ${crumbs(`<a href="${url('topics')}">${nav.topics}</a><span>/</span><a href="${url(hubPath(a.subject))}">${topics[a.subject]}</a>`)}
-  <div class="articleHead">${tag(a)}<h1>${headline}</h1><div class="byline"><div><a href="${url('about')}">ThermalIndex</a> · ${t('Updated Dec 16, 2026','更新于 2026 年 12 月 16 日')}</div>
+  <div class="articleHead">${tag(a)}<h1>${headline}</h1><div class="byline"><div><a href="${url('about')}">ThermalIndex</a> · ${t('Updated ','更新于 ')+day(articleDate(a),lang)}</div>
   <div class="actions">${markBtn(a)}<button id="copy">${icon('copy',17)}${t('Copy citation','复制引文')}</button></div></div></div>
   <p class="answer">${txt(a.intro)}</p>${a.visual?'':`<img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="${a.alt?esc(txt(a.alt)):''}" width="762" height="506">`}${index}
   ${markup(a)}<a class="resourceLink" href="${url(a.tool.replace('calculators#','calculators/'))}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs,true)}</article>
@@ -208,7 +217,7 @@ for (const lang of [0,1]) {
 save('assets/its90.csv','temperature_C,K_mV,J_mV,T_mV\n'+Array.from({length:1643},(_,i)=>[i-270,...['K','J','T'].map(k=>Number.isNaN(emf(k,i-270))?'':emf(k,i-270).toFixed(3))].join(',')).join('\n'))
 save('assets/its90-7.csv',['temperature_C',...tcTypes.map(k=>k+'_mV')].join(',')+'\n'+
  Array.from({length:2039},(_,i)=>[i-270,...tcTypes.map(k=>Number.isNaN(emf(k,i-270))?'':emf(k,i-270).toFixed(3))].join(',')).join('\n'))
-save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.filter(u=>!u.endsWith('/saved/')).map(u=>`<url><loc>${u}</loc><lastmod>${date}</lastmod></url>`).join('\n')+'\n</urlset>')
+save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.filter(u=>!u.endsWith('/saved/')).map(u=>`<url><loc>${u}</loc><lastmod>${modifiedPages.get(u)}</lastmod></url>`).join('\n')+'\n</urlset>')
 save('robots.txt',`User-agent: *
 Allow: /
 

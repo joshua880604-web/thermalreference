@@ -44,6 +44,8 @@ for (const url of [...expected, origin+'/saved/', origin+'/zh/saved/']) {
     assert.ok(expected.has(item.url)&&page.includes('href="'+new URL(item.url).pathname+'"'),item.url)
   }
   if(data['@type']==='Article'){
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(data.datePublished)&&data.dateModified>=data.datePublished,url)
+    assert.ok(sitemap.includes('<loc>'+url+'</loc><lastmod>'+data.dateModified+'</lastmod>'),url)
     assert.ok(data.about.name&&data.author.url&&data.publisher.url&&data.abstract)
     for(const source of data.citation)assert.ok(source.name&&source.publisher.name&&page.includes('href="'+source.url+'"'),url)
   }
@@ -316,6 +318,18 @@ for(const [voltage,watts] of [[12,'88.16'],[24,'110.59']]){
   assert.equal(run('dc-drop',{voltage,rated:120,loop:0}).value,'120.00 W')
 }
 assert.ok(run('dc-drop',{voltage:24,rated:120,loop:-0.5}).error)
+const bundle={kw:12,count:6,d:10,l:1000}
+assert.deepEqual(run('bundle-density',bundle),{value:'6.366 W/cm²',detail:'41.072 W/in² · 1885.0 cm² · 2000.0 W per element'})
+assert.equal(run('bundle-density',{...bundle,count:4}).value,'9.549 W/cm²')
+assert.equal(run('bundle-density',{...bundle,count:12,kw:24}).value,run('bundle-density',bundle).value)
+for(const bad of [{count:0},{count:1.5},{count:-1},{d:0},{l:-2},{kw:NaN},{kw:0},{count:1e20},{d:1e308}])
+ assert.ok(run('bundle-density',{...bundle,...bad}).error)
+const returnBend={leg:400,radius:30,cold:50,d:10}
+assert.deepEqual(run('u-bend',returnBend),{value:'794.25 mm heated',detail:'Total 894.25 mm · Arc 94.25 mm · Outside width 70.00 mm'})
+for(const [cold,expected] of [[0,'894.25'],[75,'744.25'],[400,'94.25']])
+ assert.equal(run('u-bend',{...returnBend,cold}).value,expected+' mm heated')
+for(const bad of [{leg:0},{radius:5},{radius:-2},{d:0},{cold:401},{cold:-1},{cold:NaN},{d:62}])
+ assert.ok(run('u-bend',{...returnBend,...bad}).error)
 assert.equal(run('air-duty',{rise:40,flow:500}).value,'6.270 kW')
 assert.ok(run('air-duty',{rise:40,flow:0}).error)
 for(const [units,load] of [['W/in²',30],['W/cm²',30/6.4516]]){

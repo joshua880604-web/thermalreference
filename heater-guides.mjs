@@ -202,7 +202,7 @@ Tempco 某公制单头加热管系列列出 −5% 和 +10% 的电阻公差。假
 不能。有疑问时保持隔离。绝缘检测须使用该组件规定的程序、仪器和判据。[3]`]
 },
 {
- slug:"tubular-heater",subject:1,visual:"tubeBend",kind:0,
+ slug:"tubular-heater",modified:"2026-12-17",subject:1,visual:"tubeBend",kind:0,
  refs:["H","E"],tool:"calculators#watt-density",
  tags:"tubular heater tubular heating elements U bend radius construction magnesium oxide tube 管状电热管 U形管 弯曲半径 中心距",
  title:["Tubular heating elements and U-bend dimensions","管状加热元件的结构与 U 形弯尺寸"],
@@ -210,6 +210,7 @@ Tempco 某公制单头加热管系列列出 −5% 和 +10% 的电阻公差。假
  body:[`# section|What sits inside the tube?
 In Tempco’s example, a nickel–chromium coil joins the terminal pins. Compacted magnesium oxide separates the coil electrically from the sheath and conducts heat outward. The coil ends define the transition to the {tubular-heater-cold-ends|cold sections}. [1]
 # drawing|Check the mounting centers
+For a quote, use the {custom-heating-elements|custom element checklist and U-length calculator} to record the active path.
 For a semicircular return between parallel legs, add half the tube diameter D to the inside radius Ri to obtain centerline radius Rc. The leg spacing S equals twice Rc.
 = D = 8 mm · Ri = 16 mm · Rc = 20 mm · S = 40 mm
 @ tubeBend|An 8 mm tube with 40 mm center spacing has a 48 mm outside width. Dimensions illustrate geometry only.
@@ -224,6 +225,7 @@ Compare a smooth tube with a {finned-tubular-heater|finned tube} using the minim
 `# section|加热管内部有什么？
 Tempco 的示例用镍铬线圈接到引出棒。压实氧化镁将线圈与护套电气隔离，并把热传向外侧。线圈两端决定了与{tubular-heater-cold-ends|冷段}的分界。[1]
 # drawing|核对安装孔中心距
+询价时可用{custom-heating-elements|定制元件清单与 U 形管展开长度计算器}标出发热路径。
 两条平行管腿由半圆相连时，内半径 Ri 加上半个管径 D 就是中心线半径 Rc。两腿中心距 S 等于 Rc 的两倍。
 = D = 8 mm · Ri = 16 mm · Rc = 20 mm · S = 40 mm
 @ tubeBend|管径 8 mm、中心距 40 mm 时，总外宽为 48 mm。图中尺寸仅说明几何关系。
@@ -272,7 +274,7 @@ Use the area definition of the supplier’s curve. Request the minimum velocity,
 按供应商曲线使用的面积定义核对。向厂家确认该{tubular-heater|管状组件}的最低风速、风量联锁和独立超温保护要求。[2]`]
 },
 {
- slug:"cartridge-heater",subject:1,visual:"cartridgeBody",kind:0,
+ slug:"cartridge-heater",modified:"2026-12-17",subject:1,visual:"cartridgeBody",kind:0,
  refs:["CAR","MET","CA"],tool:"calculators#cartridge-density",
  tags:"cartridge heater element applications mold platen hot runner heater cartridge selection high density swaged 单头加热棒 模具加热管 选型",
  title:["What is a cartridge heater? Applications and selection","什么是单头加热管？应用场景与选型"],
@@ -289,7 +291,7 @@ For a design with 9.5 mm unheated at the lead end and 6.4 mm at the tip, the act
 |Lead direction and temperature|Termination life
 # faq|Common questions
 ? Can a standard cartridge heat liquid?
-Select an immersion-rated construction with compatible seals and fittings. Check the specific product’s approval for the fluid and pressure. [1][3]
+Select an {immersion-cartridge-heater|immersion-rated construction} with compatible seals and fittings. Check the specific product’s approval for the fluid and pressure. [1][3]
 ? Does a nominal 10 mm heater need a 10 mm hole?
 Use actual tolerances on both components. The {cartridge-heater-mounting|bore fit example} shows how to calculate maximum clearance.
 ? Is a higher watt rating a direct upgrade?
@@ -306,7 +308,7 @@ Calculate the {cartridge-heater-watt-density|surface load} and check the {cartri
 |引线方向与温度|评估端子寿命
 # faq|常见问题
 ? 普通单头加热管能直接放入液体吗？
-应选浸入式结构并匹配密封和接头，核对产品对该介质及压力的适用性。[1][3]
+应选{immersion-cartridge-heater|浸入式结构}并匹配密封和接头，核对产品对该介质及压力的适用性。[1][3]
 ? 标称 10 mm 就开 10 mm 孔吗？
 应核对两者的实际公差。参见{cartridge-heater-mounting|安装孔配合算例}计算最大间隙。
 ? 能直接换成更高瓦数吗？

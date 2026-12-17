@@ -12,6 +12,20 @@ export function heaterTool(id,v,t){
  const fail=(en,zh)=>({error:t(en,zh)})
  const pos=(...xs)=>xs.every(x=>x>0&&Number.isFinite(x))
  const show=(n,unit,d=3)=>(n>0&&n<10**(-d)?'<'+(10**(-d)).toFixed(d):n.toFixed(d))+' '+unit
+ if(id==='bundle-density'){
+  const {kw,count,d,l}=v
+  if(!Number.isSafeInteger(count)||!pos(kw,count,d,l))return fail('Enter a positive whole element count and positive power, diameter and length.','元件数量须为正整数，功率、管径和长度须为正。')
+  const area=Math.PI*d*l*count/100,watts=1000*kw/count,q=1000*kw/area
+  if(!pos(area,watts,q,q*6.4516))return fail('Check input magnitudes.','请检查输入数值的大小。')
+  return {value:show(q,'W/cm²'),detail:show(q*6.4516,'W/in²')+' · '+show(area,'cm²',1)+' · '+show(watts,'W',1)+t(' per element',' / 支')}
+ }
+ if(id==='u-bend'){
+  const {leg,radius,d,cold}=v
+  if(!pos(leg,radius,d)||radius<=d/2||!(cold>=0&&cold<=leg))return fail('Use positive dimensions, centerline radius above half the diameter and a cold length from zero to one straight leg.','尺寸须为正，中心线半径须大于管径的一半，单端冷段须在零与单条直段长度之间。')
+  const arc=Math.PI*radius,total=2*leg+arc,active=2*(leg-cold)+arc
+  if(!pos(arc,total,active))return fail('Check input magnitudes.','请检查输入数值的大小。')
+  return {value:show(active,'mm',2)+t(' heated',' 发热段'),detail:t('Total ','展开全长 ')+show(total,'mm',2)+' · '+t('Arc ','弧长 ')+show(arc,'mm',2)+' · '+t('Outside width ','外宽 ')+show(2*radius+d,'mm',2)}
+ }
  if(id==='wire-resistance'){
   const {grade,diameter,length}=v
   if(!pos(diameter,length)||!Object.hasOwn(alloys,grade))return fail('Check alloy, positive diameter and length.','请核对合金牌号，线径和长度须大于零。')

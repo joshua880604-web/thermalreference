@@ -10,7 +10,7 @@ export function topicsFor(t){
    source:'cold-junction-compensation',tools:['thermocouple-output','cold-junction','tc-mismatch','tc-sensitivity','temperature-error'],
    groups:[
     [t('Choose the sensor','选择传感器'),'type-k-j-t-thermocouples type-k-thermocouple type-j-thermocouple type-t-thermocouple type-e-thermocouple type-n-thermocouple type-r-vs-type-s-thermocouple thermocouple-vs-rtd thermocouple-junction-types'],
-    [t('Follow the signal path','核对信号通路'),'type-k-thermocouple-wiring thermocouple-wire-color-code type-k-thermocouple-wire thermocouple-extension-wire thermocouple-connectors'],
+    [t('Follow the signal path','核对信号通路'),'chromel-alumel-thermocouple type-k-thermocouple-wiring thermocouple-wire-color-code type-k-thermocouple-wire thermocouple-extension-wire thermocouple-connectors'],
     [t('Interpret a measurement','读数与校准'),'thermocouple-millivolts cold-junction-compensation how-to-test-a-thermocouple thermocouple-failure-symptoms thermocouple-calibration']]
   },{
    slug:'electric-heaters',name:t('Electric Heaters','电加热器'),cover:'immersion-heater-sizing',
@@ -18,12 +18,12 @@ export function topicsFor(t){
    intro:t('Estimate the energy required by the process, check the available voltage and compare the heat transfer area of different elements.','从工艺热量需求出发，核对供电电压，再比较不同元件的有效传热面积。'),
    example:t('Can two 3 kW heaters run at different sheath temperatures?','两支 3 kW 加热管的护套温度会不同吗？'),
    answer:t('Yes. A 50 in² active area carries 60 W/in². With 100 in² the load falls to 30 W/in². Compare circulation, deposits and fluid properties before choosing between the two.','会。有效面积为 50 in² 时面负荷为 60 W/in²，面积增至 100 in² 后降至 30 W/in²。选型时还要比较循环、沉积和流体性质。'),
-   source:'low-watt-density-heating-element',tools:['heat-up','watt-density','active-area','cartridge-density','dc-drop','wire-resistance','element-resistance','cold-range','air-duty'],
+   source:'low-watt-density-heating-element',tools:['heat-up','watt-density','bundle-density','u-bend','active-area','cartridge-density','dc-drop','wire-resistance','element-resistance','cold-range','air-duty'],
    groups:[
     [t('Wire and electrical checks','电阻丝与电气核对'),'heating-element nichrome-wire nichrome-wire-resistance kanthal-wire heating-element-resistance how-to-test-a-heating-element'],
-    [t('Tubes and forced air','管状元件与强制送风'),'tubular-heater tubular-heater-cold-ends tubular-heater-watt-density finned-tubular-heater'],
-    [t('Tanks and liquids','液槽与浸入加热'),'immersion-heater immersion-heater-sizing oil-immersion-heater heater-sheath-materials low-watt-density-heating-element'],
-    [t('Cartridge heaters','单头加热管'),'cartridge-heater cartridge-heater-mounting cartridge-heater-watt-density dc-cartridge-heater cartridge-heater-with-controller']]
+    [t('Tubes and forced air','管状元件与强制送风'),'tubular-heater custom-heating-elements tubular-heater-cold-ends tubular-heater-watt-density finned-tubular-heater'],
+    [t('Tanks and liquids','液槽与浸入加热'),'immersion-heater immersion-heater-sizing screw-plug-immersion-heater flanged-immersion-heater over-the-side-immersion-heater oil-immersion-heater heater-sheath-materials low-watt-density-heating-element'],
+    [t('Cartridge heaters','单头加热管'),'cartridge-heater immersion-cartridge-heater cartridge-heater-mounting cartridge-heater-watt-density dc-cartridge-heater cartridge-heater-with-controller']]
   },{
    slug:'platinum-rtds',name:t('Platinum RTDs','铂电阻'),cover:'rtd-wiring',
    title:t('Pt100 and Pt1000 resistance sensors','Pt100 与 Pt1000 铂电阻'),

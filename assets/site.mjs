@@ -57,6 +57,8 @@ if(one('#q')){
   ['calculators#wire-resistance',t('Resistance wire calculator','电阻丝阻值计算器'),'nichrome wire kanthal a1 resistance calculator chart ohm per foot Ω 镍铬丝 铁铬铝 电阻率','1'],
   ['calculators#cold-range',t('Cold resistance tolerance','冷态电阻公差范围'),'heating element resistance test interval ohm calculator 加热管 测试 误差','1'],
   ['calculators#dc-drop',t('DC cartridge heater power','直流单头加热管实际功率'),'voltage drop resistance power loss lead dc cartridge heater calculator 直流 压降 单头加热棒','1'],
+  ['calculators#bundle-density',t('Immersion heater bundle watt density calculator','浸入式管束表面功率密度计算器'),'flanged immersion heater elements surface load tube bundle watt density 法兰 管束 热负荷 面功率','1'],
+  ['calculators#u-bend',t('U-shaped tubular heater length calculator','U 形加热管展开长度计算器'),'custom tubular heating element developed length centerline bend radius U-shaped tube U形管 发热长度 定制 弯曲半径 弧长','1'],
   ['calculators#air-duty',t('Air heater power from SCFM','标准风量与加热功率'),'finned tubular heater heating air duty flow SCFM calculator 翅片 加热器 空气 风量','1'],
   ['calculators#active-area',t('Heated area from watt density','由功率密度反算发热面积'),'heater surface area watt density conversion calculator W/in² W/cm² 低功率密度 换算','1'],
   ['calculators#ntc-beta',t('NTC resistance and temperature','NTC 电阻与温度换算'),'thermistor 10k chart ohm beta calculator resistance 3950 3977 热敏电阻 对照表 温度 计算器','3'],

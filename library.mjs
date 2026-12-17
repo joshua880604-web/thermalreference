@@ -5,7 +5,9 @@ import {thermistorArticles} from './thermistor-guides.mjs'
 import {rtdGuides} from './rtd-guides.mjs'
 import {controlGuides} from './control-guides.mjs'
 import {thermocoupleGuides} from './thermocouple-guides.mjs'
+import {selectionGuides} from './selection-guides.mjs'
 export const sources={
+ IC:['Tempco','Immersion Cartridge Heaters · Fittings, sheath and termination temperature ratings','https://www.tempco.com/Immersion-Cartridge-Heaters.htm'],
  SK:['Skutt','KilnMaster · ConeFire and Ramp/Hold controls','https://skutt.com/ceramic-kilns/features-benefits/the-controller/'],
  SKM:['Skutt','KilnMaster operating manuals by manufacturing date','https://skutt.com/skutt-resources/manuals/kilnmaster-manuals/'],
  REG:['Regloplas','Temperature control units · Circuit design, fluid and process temperature FAQ','https://www.regloplas.com/en/services/know-how/faq'],
@@ -393,12 +395,12 @@ It is a thermal requirement. Account for heat transfer efficiency, available vol
 计算结果表示热功率需求。还要与设备设计人员核对传热效率、供电电压、控制方式和运行余量。[2][3]`]
 },
 {
- slug:'type-k-thermocouple',img:8,subject:0,kind:2,refs:['M','IEC','TI','TESTO'],tool:'reference-tables',tags:'K type temperature thermocouple accuracy tolerance class 1 2 output chart voltage sensor probe nickel K型 热电偶 误差 允差 等级 精度 温度范围 毫伏表',
+ slug:'type-k-thermocouple',modified:'2026-12-17',img:8,subject:0,kind:2,refs:['M','IEC','TI','TESTO'],tool:'reference-tables',tags:'K type temperature thermocouple accuracy tolerance class 1 2 output chart voltage sensor probe nickel K型 热电偶 误差 允差 等级 精度 温度范围 毫伏表',
  alt:['Yellow thermocouple plug and braided lead','黄色热电偶插头与编织护套引线'],
  title:['Type K thermocouple range, accuracy and millivolt chart','K 型热电偶的量程、精度和毫伏分度表'],
  intro:['The NIST Type K reference function covers −270 to 1,372 °C. A finished probe can have a much narrower rating. For example, Testo specifies −60 to 800 °C for its 0602 2693 probe. At 100 °C, an ideal Type K pair produces 4.096 mV with a 0 °C reference.','NIST 的 K 型热电偶参考函数覆盖 −270 至 1,372 °C。成品探头的额定范围可能窄得多，例如德图 0602 2693 的标称量程是 −60 至 800 °C。参考端为 0 °C 时，理想 K 型偶在 100 °C 下输出 4.096 mV。'],
  body:[`# limits|Which temperature range applies?
-A Type K thermocouple pairs a nickel-chromium positive leg with a nickel-aluminum negative leg. The letter selects the voltage curve. It does not specify the insulation, protection tube, transition seal or cable. [1][3]
+A Type K thermocouple pairs a nickel-chromium positive leg with a nickel-aluminum negative leg, traditionally called {chromel-alumel-thermocouple|Chromel and Alumel}. The letter selects the voltage curve. It does not specify the insulation, protection tube, transition seal or cable. [1][3]
 @ range|The Testo example is one assembly. At 900 °C the reference curve is still defined, but this particular probe is outside its specified measuring range. [1][4]
 Before selecting a probe, check the continuous and short-duration ratings for each part in its actual location. A hot junction in a furnace and a cable outside the furnace see very different temperatures. Check the input module's range separately.
 # chart|Type K millivolts at a 0 °C reference
@@ -430,7 +432,7 @@ Only if the whole measurement chain supports the change. At 100 °C and a 0 °C 
 ? Why does my meter show 3.096 mV at 100 °C?
 With the terminals at 25 °C, their Type K equivalent is about 1.000 mV. The raw reading is the difference. Use the {thermocouple-millivolts|voltage examples} to distinguish raw and corrected readings. [1][3]`,
 `# limits|应该看哪一个温度范围？
-K 型热电偶正极为镍铬合金，负极为镍铝系合金。分度号决定电压曲线，绝缘层、保护管、过渡密封和电缆的耐温需要另外确认。[1][3]
+K 型热电偶正极为镍铬合金，负极为镍铝系合金，传统名称分别是{chromel-alumel-thermocouple|Chromel 和 Alumel}。分度号决定电压曲线，绝缘层、保护管、过渡密封和电缆的耐温需要另外确认。[1][3]
 @ range|图中德图探头仅为一个型号示例。900 °C 仍可查到分度数据，却已超出这支探头的额定测量范围。[1][4]
 选型时，按各部件所在位置分别确认长期与短时额定温度。炉内焊点和炉外电缆承受的温度可能相差很大，仪表输入模块的量程也要单独核对。
 # chart|参考端为 0 °C 的 K 型毫伏分度表
@@ -463,7 +465,7 @@ K 型热电偶正极为镍铬合金，负极为镍铝系合金。分度号决定
 若端子处于 25 °C，对应的 K 型热电势约为 1.000 mV，原始读数是两端电势差。可对照{thermocouple-millivolts|毫伏算例}区分补偿前后的读数。[1][3]`]
 },
 {
- slug:'immersion-heater',img:9,subject:1,kind:0,refs:['H','PL','FL','OT','LV','Q'],tool:'calculators#heat-up',tags:'what is an immersion heater how does work electric industrial water oil liquid tank heating flange screw plug over the side 浸入式加热器 浸入式加热管 法兰 螺纹 水箱 加热原理',
+ slug:'immersion-heater',modified:'2026-12-17',img:9,subject:1,kind:0,refs:['H','PL','FL','OT','LV','Q'],tool:'calculators#heat-up',tags:'what is an immersion heater how does work electric industrial water oil liquid tank heating flange screw plug over the side 浸入式加热器 浸入式加热管 法兰 螺纹 水箱 加热原理',
  alt:['Tubular immersion elements mounted on a circular flange','安装在圆形法兰上的管状浸入式元件'],
  title:['What is an immersion heater and how does it work?','什么是浸入式加热器？它如何工作？'],
  intro:['An electric immersion heater transfers heat directly to a fluid through the outside of a heated element. In a common tubular design, an insulated resistance coil heats a metal sheath. The liquid touches the sheath while the coil stays electrically separated from the liquid.','电浸入式加热器通过发热元件的外表面直接向流体传热。常见管状结构中，电阻丝发热并将热量传至金属护套。液体与护套接触，电阻丝与液体之间保持电气绝缘。'],
@@ -473,9 +475,9 @@ Current heats a resistance coil inside a metal tube. Compacted magnesium oxide c
 For a liquid-service element, the lowest level during draining, pumping or agitation matters more than the normal fill line. Exposing an active section to air can overheat it even when the measured bulk liquid is cool. Check the manufacturer's required coverage, low-level protection and independent high-temperature limit. [5]
 # mounting|Three ways to mount an industrial immersion heater
 |Mount|Typical reason to choose it|Check first
-|Screw plug|A threaded tank coupling is available|Thread, sealing and removal space
-|Flange|A mating flange accepts an element bundle|Pressure and temperature ratings, gasket and withdrawal length
-|Over the side|An open tank has top access|Support, clearances and lowest liquid level
+|{screw-plug-immersion-heater|Screw plug}|A threaded tank coupling is available|Thread, sealing and removal space
+|{flanged-immersion-heater|Flange}|A mating flange accepts an element bundle|Pressure and temperature ratings, gasket and withdrawal length
+|{over-the-side-immersion-heater|Over the side}|An open tank has top access|Support, clearances and lowest liquid level
 A flange alone does not establish a pressure rating. Check the complete assembly against the tank design. Top-entry designs may also need extra clearance for a lid or agitator. [2][3][4]
 For {oil-immersion-heater|oil tanks}, check cold-start viscosity before choosing a bundle.
 # sizing|How much power does a water tank need?
@@ -495,9 +497,9 @@ Immersion describes how the heater contacts the fluid. Tubular describes its con
 液用元件选型时，应关注放液、抽送或搅拌过程中的最低液位。即使主体液温仍很低，露出水面的发热段也可能过热。应核对制造商规定的浸没深度、低液位保护和独立超温限制要求。[5]
 # mounting|工业浸入式加热器的三种安装方式
 |安装方式|典型选择理由|首先核对
-|螺纹式|槽壁已有螺纹接头|螺纹、密封及拆卸空间
-|法兰式|设备有匹配的管束安装法兰|温压等级、垫片和抽出长度
-|槽边挂入式|敞口槽顶部可以进入|支撑、间距与最低液位
+|{screw-plug-immersion-heater|螺纹式}|槽壁已有螺纹接头|螺纹、密封及拆卸空间
+|{flanged-immersion-heater|法兰式}|设备有匹配的管束安装法兰|温压等级、垫片和抽出长度
+|{over-the-side-immersion-heater|槽边挂入式}|敞口槽顶部可以进入|支撑、间距与最低液位
 仅凭法兰形式无法确定耐压等级，需按储罐设计核对总成。顶部装入时还应为盖板或搅拌器留出空间。[2][3][4]
 若用于{oil-immersion-heater|油槽}，选管束前应核对冷启动黏度。
 # sizing|一个水箱需要多大功率？
@@ -938,5 +940,6 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...thermistorArticles,
 ...rtdGuides,
 ...controlGuides,
-...thermocoupleGuides
+...thermocoupleGuides,
+...selectionGuides
 ]
