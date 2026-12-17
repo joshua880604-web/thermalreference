@@ -1,0 +1,73 @@
+test,load_W_per_cm2,cycle,sheath_temp_C,estimated_holding_Rp_ohm_cm2,failure_note,evidence,source_url
+SUS304 still air,3.0,,600,,Failure time not reported,Published caption 1,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,3.5,,640,,Failure time not reported,Published caption 2,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,4.0,,670,,Failure time not reported,Published caption 3,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,4.5,,690,,Failure time not reported,Published caption 4,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,5.0,,710,,Failure time not reported,Published caption 5,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,5.5,,730,,Failure time not reported,Published caption 6,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,6.0,,750,,Failure time not reported,Published caption 7,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,6.5,,770,,Failure time not reported,Published caption 8,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,7.0,,790,,Failure time not reported,Published caption 9,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,7.5,,820,,Failure time not reported,Published caption 10,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,8.0,,850,,Failure time not reported,Published caption 11,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+SUS304 still air,8.5,,880,,Open circuit after about 2 min at last step,Published caption 12,https://www.nippon-heater.co.jp/designmaterials/surfacecolor
+310S water holding,5.1,1,,1200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,2,,2150,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,3,,4000,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,4,,3750,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,5,,4550,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,6,,5000,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,7,,5900,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,8,,6600,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,9,,7650,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,10,,7200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,11,,6200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,12,,8600,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,13,,8350,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,14,,9150,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,15,,7900,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,16,,8400,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,17,,8150,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,18,,8800,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,19,,8850,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,5.1,20,,8500,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,1,,1900,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,2,,1600,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,3,,3300,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,4,,3500,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,5,,5300,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,6,,5200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,7,,4800,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,8,,5900,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,9,,6150,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,10,,6400,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,11,,7050,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,12,,6400,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,13,,6800,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,14,,6500,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,15,,7500,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,16,,6950,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,17,,7200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,18,,7250,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,19,,7200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,11,20,,7200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,1,,1100,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,2,,1850,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,3,,2400,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,4,,2750,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,5,,2900,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,6,,3200,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,7,,3150,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,8,,2950,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,9,,3000,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,10,,3550,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,11,,3550,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,12,,3900,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,13,,4050,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,14,,4300,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,15,,4300,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,16,,4400,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,17,,3750,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,18,,3800,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,19,,4700,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012
+310S water holding,20.5,20,,4550,Failure time not reported,Qu et al. 2017 Fig. 1 - digitized to nearest 50 ohm cm2,https://doi.org/10.12677/japc.2017.62012

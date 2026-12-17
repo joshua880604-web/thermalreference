@@ -534,3 +534,54 @@ sup a:target{background:#ffedcc;outline:3px solid #ffedcc}
 .kn table th,.kn table td{padding:7px 3px;font-size:12px}
 }
 @media print{.kn-bottom,.kn-jump,.kn-filter,.kn-tabs{display:none}.kn{break-inside:avoid}}
+
+/* Tubular heater study */
+.story:has(.hl) .crumb{margin-bottom:18px}
+.story:has(.hl) .answer{line-height:1.52}
+.story:has(.hl) .byline{margin:15px 0}
+.hl .kn-tabs{display:flex;gap:0;padding:0 12px}
+.hl .kn-tabs button{padding:13px 19px 10px}
+.hl-main{padding:19px 23px 12px}
+.hl .kn-head{gap:6px}
+.hl button[aria-pressed=true]{color:#a3350b;background:white}
+#hl-heading{font-size:1.24rem}
+#hl-meta,#hl-foot,#hl-air,#hl-water,#hl-length{color:#4e6578;font-size:.82rem}
+#hl-meta{margin:4px 0 10px}
+#hl-air,#hl-water,#hl-air label,#hl-water label{display:flex;align-items:center;gap:10px}
+#hl-air i{font-weight:750;font-style:normal;color:#07658a}
+#hl-air label:last-of-type i{color:#bf420c}
+#hl-unit,#hl-avg{border:1px solid #c9d7df;color:#155d81;border-radius:6px;font-size:.8rem;font-weight:600;padding:6px 10px}
+#hl-avg[aria-pressed=true]{background:#e4f2f7;color:#074462;border-color:#4583a2}
+#hl-water label{flex:1;white-space:nowrap}
+#hl-cycle{flex:1;min-width:20px;width:100%;accent-color:#07658a}
+#hl-stats,#hl-length{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 10px}
+#hl-stats{background:#f2f6f9;border-radius:9px;padding:12px 0;font-variant-numeric:tabular-nums}
+#hl-stats:empty{display:none}
+#hl-stats div{padding:0 16px}
+#hl-stats div+div{border-left:1px solid #cfdce5}
+#hl-stats span{font-size:.8rem;color:#445c72}
+#hl-stats strong{display:block;font-size:1.36rem;line-height:1.35;letter-spacing:-.025em;overflow-wrap:anywhere}
+#hl-length{grid-template-columns:repeat(4,1fr);gap:10px}
+#hl-length input{width:100%;display:block;border:1px solid #c4d4e0;padding:6px;border-radius:5px;margin-top:3px;font-size:16px}
+#hl-plot{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+#hl-plot[tabindex="-1"]{cursor:auto}
+#hl-foot{margin-top:9px}
+.hl-selected td{background:#e9f4fa}
+.hl details{border-top:1px solid #e6ecf0;padding:9px 0 0}
+@media(max-width:650px){
+.hl .kn-tabs{padding:0;flex-wrap:nowrap}
+.hl .kn-tabs button{padding:10px 3px;flex:1;font-size:12px;align-self:stretch}
+.hl-main{padding:14px 11px}
+#hl-heading{font-size:1rem}
+#hl-meta,#hl-foot,#hl-air,#hl-water,#hl-length{font-size:12px}
+#hl-stats div{padding:0 2px;text-align:center}
+#hl-stats span{font-size:clamp(9.5px,2.86vw,12px);display:block}
+#hl-stats strong{font-size:clamp(14px,4.1vw,18px);margin-top:4px}
+#hl-length{grid-template-columns:1fr 1fr}
+#hl-air,#hl-water,#hl-air label,#hl-water label{gap:5px}
+#hl-air select{padding:6px 3px}
+#hl-unit,#hl-avg{padding:5px 7px;font-size:12px}
+#hl-plot{margin-top:4px}
+#hl-water label{min-width:0}
+}
+@media print{#hl-unit,.hl summary{display:none}}

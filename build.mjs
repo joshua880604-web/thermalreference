@@ -1,3 +1,4 @@
+import {lifeBlock,lifeLink} from './life-ui.mjs'
 import {driftBlock,driftButton,offline} from './drift-markup.mjs'
 import {topicsFor} from './topics.mjs'
 import {directories} from './directories.mjs'
@@ -189,7 +190,9 @@ for (const lang of [0,1]) {
    if(tab.length){parts.push(table(tab));tab=[]}
    if(!line) continue
    const text=line.slice(2)
-   if(line==='!drift')parts.push(driftBlock(t))
+   if(line==='!heater-life')parts.push(lifeBlock(t))
+   else if(line.startsWith('!case '))parts.push(lifeLink(line.slice(6),t))
+   else if(line==='!drift')parts.push(driftBlock(t))
    else if(line.startsWith('!view '))parts.push(driftButton(line.slice(6),t))
    else if(line==='!platinum-chart')parts.push(platinumChart())
    else if(line==='!wire-chart')parts.push(`<div class="tableHead"><strong>${t('20 °C · Ω/m','20 °C · Ω/m')}</strong><a class="outline" href="/assets/wire-20c.csv" download>${icon('download',17)}${t('Ω/m & Ω/ft CSV','Ω/m 与 Ω/ft 数据表')}</a></div>`+
@@ -224,9 +227,10 @@ for (const lang of [0,1]) {
   ${crumbs(`<a href="${url('topics')}">${nav.topics}</a><span>/</span><a href="${url(hubPath(a.subject))}">${topics[a.subject]}</a>`)}
   <div class="articleHead">${tag(a)}<h1>${headline}</h1><div class="byline"><div><a href="${url('about')}">ThermalIndex</a> · ${t('Updated ','更新于 ')+day(articleDate(a),lang)}</div>
   <div class="actions">${markBtn(a)}<button id="copy">${icon('copy',17)}${t('Copy citation','复制引文')}</button></div></div></div>
-  <p class="answer">${txt(a.intro)}</p>${a.visual||a.slug==='type-k-vs-type-n-thermocouple-drift'?'':`<img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="${a.alt?esc(txt(a.alt)):''}" width="762" height="506">`}${index}
+  <p class="answer">${txt(a.intro)}</p>${a.visual||a.slug==='tubular-heater-watt-density-vs-service-life'||a.slug==='type-k-vs-type-n-thermocouple-drift'?'':`<img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="${a.alt?esc(txt(a.alt)):''}" width="762" height="506">`}${index}
   ${markup(a)}<a class="resourceLink" href="${url(a.tool.replace('calculators#','calculators/'))}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs,true)}</article>
   <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(relatedTo(a))}</div></aside>`,a)
+  if(a.slug==='tubular-heater-watt-density-vs-service-life')save('assets/heater-life-'+t('en','zh')+'.html',offline(fs.readFileSync('dist'+url('articles/'+a.slug)+'index.html','utf8'),!lang,'heater-life','heater-life'))
   if(a.slug==='type-k-vs-type-n-thermocouple-drift')save('assets/k-n-drift-'+t('en','zh')+'.html',offline(fs.readFileSync('dist'+url('articles/'+a.slug)+'index.html','utf8'),!lang))
  }
  const tableTitle=toolNames['reference-tables'],tableDesc=t('Look up Type K, J, T, E, N, R and S thermoelectric voltages in millivolts, using the ITS-90 reference functions and a 0 °C reference junction.','按 ITS-90 参考函数查询 K、J、T、E、N、R、S 型热电偶的热电势，参考端为 0 °C，单位为毫伏。')

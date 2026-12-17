@@ -1,3 +1,4 @@
+import {lifeGuide} from './life-guide.mjs'
 import {driftGuide} from './drift-guide.mjs'
 import {sensorArticles} from './sensors.mjs'
 import {processArticles} from './process-guides.mjs'
@@ -13,6 +14,12 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ NHL:['Nippon Heater · 日本ヒーター株式会社','ヒーターの寿命と効率 · Sections 1–2, heater life and watt density','https://www.nippon-heater.co.jp/wp-content/themes/JapaneseHeater/designmaterials/pdf/heater_life_expectation.pdf'],
+ NHA:['Nippon Heater · 日本ヒーター株式会社','ヒーターの表面温度とワット密度の関係 · Experimental conditions and captions 1–12','https://www.nippon-heater.co.jp/designmaterials/surfacecolor'],
+ COR17:['S. Qu et al. · 2017','Study on Corrosion of Water Heater Heat Tube under Loading State · pp. 99–100, Figs. 1–2 · DOI 10.12677/japc.2017.62012','https://pdf.hanspub.org/japc20170200000_86255009.pdf'],
+ BAT84:['G. H. Stickford Jr. & O. D. Johnson · 1984','The Effect of Hard-Water Scale Buildup on Water Heater Life-Cycle Efficiency · Water heater selection and conclusion 4','https://www.aceee.org/wp-content/uploads/proceedings-1980-2020/1984/SS84_Panel5_Paper_18.pdf'],
+ HE86:['和再宁 · 1986','电热管寿命的快速测试方法 · pp. 35–36, Fig. 3 · DOI 10.19784/j.cnki.issn1672-0172.1986.04.022','https://doi.org/10.19784/j.cnki.issn1672-0172.1986.04.022'],
+ NB19:['NB/T 10291–2019','加热空气用日用管状电热元件等效加速寿命试验方法 · §§ 1, 3, 4','https://hbba.sacinfo.org.cn/portal/download/e5a69c61ed3ad94f177a7c5371e5cc2b5110bb79c2ac171cfacfc80accb94efa'],
  SC15:['M. Scervini · IMEKO 2015','Drift of nickel based MIMS thermocouples at temperatures above 1000°C · §§3.1–3.4, Figs. 7–9','https://www.imeko.org/publications/wc-2015/IMEKO-WC-2015-TC12-260.pdf'],
  TK22:['D. J. L. Tucker et al. · 2022','Thermoelectric stability of dual-wall and conventional type K and N thermocouples · Table 3 · DOI 10.1088/1361-6501/ac57ee','https://eprintspublications.npl.co.uk/9565/1/eid9565.pdf'],
  F1:['Tempco','Silicone rubber heater catalog · Construction and wattage recommendations','https://www.tempco.com/Tempco/Resources/09-Flexible-Resources/SiliRubberCatalogPages.pdf'],
@@ -1006,5 +1013,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides,driftGuide
+...industrialGuides,driftGuide,lifeGuide
 ]
