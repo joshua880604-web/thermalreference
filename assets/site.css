@@ -585,3 +585,37 @@ sup a:target{background:#ffedcc;outline:3px solid #ffedcc}
 #hl-water label{min-width:0}
 }
 @media print{#hl-unit,.hl summary{display:none}}
+
+.err .kn-tabs{grid-template-columns:1.25fr 1fr 1.1fr}
+#er-tag{font-size:12px;background:#e9f3f5;color:#10566a;border-radius:5px;padding:3px 8px;font-weight:600}
+#er-sub,#er-note{font-size:13px;color:#526579;line-height:1.6;margin-top:6px}
+.er-controls:not([hidden]){display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:15px 0}
+.er-controls button{border:1px solid #cbd8e0;color:#194f71;padding:6px 11px;font-size:13px;border-radius:6px;background:white;font-weight:600}
+.er-controls button:hover{background:#edf5fa}
+.er-controls label{font-size:13px}
+.er-controls b{font-variant-numeric:tabular-nums}
+.er-controls label:has(input){flex:1;min-width:100px}
+.er-controls input{width:100%;display:block;padding:0;height:20px;margin:0}
+#er-c0 label{max-width:390px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#er-c0 input{min-width:40px;flex:1}
+#er-c0 b{min-width:54px}
+#er-c1,#er-c0{justify-content:space-between}
+#er-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+#er-stats>div{background:#f4f7fa;padding:8px 12px;border-radius:6px;font-size:13px;color:#46596d;line-height:1.55}
+#er-stats strong{font-size:20px;display:block;font-weight:630;letter-spacing:-.03em}
+#er-plot{width:100%;display:block;cursor:crosshair;touch-action:pan-y;font-family:inherit;outline-offset:1px}
+#er-note{border-left:3px solid #e9612b;padding:4px 11px;color:#334b60;background:#f7f9fb}
+#er-table tr[aria-current=true]{background:#ffefe4}
+@media(max-width:650px){
+#er-stats{gap:4px}
+#er-stats>div{padding:6px;font-size:11px}
+#er-stats strong{font-size:clamp(13px,3.85vw,18px)}
+#er-sub,#er-note{font-size:12px}
+.er-controls:not([hidden]){gap:6px;margin:10px 0}
+.er-controls button{padding:6px;font-size:12px}
+#er-c2 label{min-width:42%;flex:1}
+#er-c2 button{flex:1;min-width:42%}
+.err .kn-tabs button{font-size:12px;line-height:1.3}
+.err .kn-body{padding:11px}
+.err .kn-bottom{font-size:11px}
+}

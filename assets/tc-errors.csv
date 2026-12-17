@@ -1,0 +1,11 @@
+dataset,immersion_mm,K01_uV,K02_uV,K03_uV,speed_fpm,bare_error_degF,shield_error_degF_exclusive_upper_bound,K_group_mean_span_uV,note,source
+depth,75,154,92,101,,,,,Fig. 11 estimates from plotted E-Eref markers at 420 C. Order shown by depth. Probes withdrawn from bath.,https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf
+depth,100,153,95,99,,,,,Fig. 11 estimates from plotted E-Eref markers at 420 C. Order shown by depth. Probes withdrawn from bath.,https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf
+depth,125,153,96,89,,,,,Fig. 11 estimates from plotted E-Eref markers at 420 C. Order shown by depth. Probes withdrawn from bath.,https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf
+depth,150,154,94,77,,,,,Fig. 11 estimates from plotted E-Eref markers at 420 C. Order shown by depth. Probes withdrawn from bath.,https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf
+depth,175,153,88,70,,,,,Fig. 11 estimates from plotted E-Eref markers at 420 C. Order shown by depth. Probes withdrawn from bath.,https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf
+depth,200,161,80,25,,,,,Fig. 11 estimates from plotted E-Eref markers at 420 C. Order shown by depth. Probes withdrawn from bath.,https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf
+group,,,,,,,,39.7,Table 2 reported mean of spans for K at 420 C. Separate from Fig. 11.,https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf
+duct,,,,,300,3.8,0.2,,BSS 26 section 5. Wall 50 degF hotter. Approximate multi-sensor results. Blank means not tested.,https://www.govinfo.gov/content/pkg/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875/pdf/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875.pdf
+duct,,,,,500,3.0,0.2,,BSS 26 section 5. Wall 50 degF hotter. Approximate multi-sensor results. Blank means not tested.,https://www.govinfo.gov/content/pkg/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875/pdf/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875.pdf
+duct,,,,,1300,1.0,,,BSS 26 section 5. Wall 50 degF hotter. Approximate multi-sensor results. Blank means not tested.,https://www.govinfo.gov/content/pkg/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875/pdf/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875.pdf

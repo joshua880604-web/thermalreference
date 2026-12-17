@@ -1,3 +1,4 @@
+import {errorGuide} from './error-guide.mjs'
 import {lifeGuide} from './life-guide.mjs'
 import {driftGuide} from './drift-guide.mjs'
 import {sensorArticles} from './sensors.mjs'
@@ -14,6 +15,9 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ DEP12:['M. A. P. Castanho & C. R. Baldo · IMEKO 2012','A Study of Inhomogeneities of Thermocouples and Its Contribution to the Calibration Uncertainty Calculus · Fig. 11, Table 2','https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf'],
+ DUCT69:['National Bureau of Standards · 1969','Radiation Errors in Air Ducts Under Nonisothermal Conditions Using Thermocouples, Thermistors, and a Resistance Thermometer · BSS 26, sections 5–7','https://www.govinfo.gov/content/pkg/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875/pdf/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875.pdf'],
+ GUIDE23:['BIPM · CCT 2023','Guide to Secondary Thermometry · Thermocouple Thermometry, Part 2: Calibration','https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part2.pdf/42e4ec36-5602-e696-31df-d1cb10ebf7cc?download=true&t=1700234278871&version=1.1'],
  NHL:['Nippon Heater · 日本ヒーター株式会社','ヒーターの寿命と効率 · Sections 1–2, heater life and watt density','https://www.nippon-heater.co.jp/wp-content/themes/JapaneseHeater/designmaterials/pdf/heater_life_expectation.pdf'],
  NHA:['Nippon Heater · 日本ヒーター株式会社','ヒーターの表面温度とワット密度の関係 · Experimental conditions and captions 1–12','https://www.nippon-heater.co.jp/designmaterials/surfacecolor'],
  COR17:['S. Qu et al. · 2017','Study on Corrosion of Water Heater Heat Tube under Loading State · pp. 99–100, Figs. 1–2 · DOI 10.12677/japc.2017.62012','https://pdf.hanspub.org/japc20170200000_86255009.pdf'],
@@ -1013,5 +1017,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides,driftGuide,lifeGuide
+...industrialGuides,driftGuide,lifeGuide,errorGuide
 ]
