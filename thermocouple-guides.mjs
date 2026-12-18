@@ -118,7 +118,7 @@ Verify N or NX markings on the appropriate cable, matching connector contacts, p
 For a head transmitter, locate where the thermocouple conductors end. Downstream of a 4–20 mA transmitter, verify current scaling at the receiver. The thermocouple setting belongs at the transmitter.
 # faq|Common questions
 ? Is N rated higher than K?
-The NIST curve ends at 1300 °C for N and 1372 °C for K. The assembly rating depends on construction and service. [2]
+The NIST curve ends at 1300 °C for N and 1372 °C for K. The assembly rating depends on construction and service. [2] At 1,200 °C, see {type-k-vs-type-n-thermocouple-drift#diameter|how probe diameter affected drift in a furnace test}.
 ? Can I reuse KX extension wire?
 Specify cable qualified for Type N. An incompatible section across a temperature gradient adds an error. [3]
 ? Does the 108 °C error apply at all temperatures?
@@ -140,7 +140,7 @@ N 型测量端 800 °C、端子 25 °C 时，原始信号约为 27.796 mV。误�
 使用头部变送器时，先找出热电偶导线终止的位置。若变送器输出 4–20 mA，下游接收端需核对电流量程，热电偶分度号应在变送器端设置。
 # faq|常见问题
 ? N 型上限高于 K 型吗？
-NIST 参考曲线上限分别为 N 型 1300 °C、K 型 1372 °C。成品额定温度还取决于结构和工况。[2]
+NIST 参考曲线上限分别为 N 型 1300 °C、K 型 1372 °C。成品额定温度还取决于结构和工况。[2]长期在 1,200 °C 下测温时，可参考{type-k-vs-type-n-thermocouple-drift#diameter|炉内试验中探头外径对漂移的影响}。
 ? 可以沿用 KX 延长线吗？
 应选经确认适合 N 型的线缆。不同材料跨越温度梯度时会引入误差。[3]
 ? 所有温度下都会偏低 108 °C 吗？

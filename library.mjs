@@ -220,7 +220,7 @@ Assume a 600 mm sheath with 50 mm unheated at each end. At 1,000 W and 10 mm dia
 |600 mm overall|188.50 cm²|5.31 W/cm²
 Using the overall length understates the average by about 16.7%. For a bank of elements, pair total power with total heated area, or use the power and area of one element together.
 # Interpreting the result
-The calculation gives a surface average. For a target load, you can also {low-watt-density-heating-element|calculate the required area}. A deposit can trap heat locally, and a drop in airflow can raise sheath temperature at the same power. Ask the supplier for the allowable loading for the medium, flow and sheath alloy before specifying a heater. [1]`,
+The calculation gives a surface average. For a target load, you can also {low-watt-density-heating-element|calculate the required area}. A deposit can trap heat locally, and a drop in airflow can raise sheath temperature at the same power. Ask the supplier for the allowable loading for the medium, flow and sheath alloy before specifying a heater. [1] Compare the {tubular-heater-watt-density-vs-service-life#air|sheath temperatures measured at 8.0 and 8.5 W/cm² in still air}.`,
 `# 测量有效表面积
 D 取护套外径，L 取沿管子中心线量得的发热长度。{tubular-heater|U 形管}要计入两条直段和弯曲部分中实际发热的部分，并按厂家图纸扣除两端不发热的冷段。[1]
 = q = 100 P / (π D L)
@@ -232,7 +232,7 @@ P 的单位为 W，D 和 L 的单位为 mm，计算得到的 q 单位为 W/cm²�
 |护套总长 600 mm|188.50 cm²|5.31 W/cm²
 使用总长会把结果低估约 16.7%。多支管并用时，整组功率要对应整组发热面积，单支功率则要对应单支面积。
 # 如何解释结果
-公式给出表面平均值。若已知目标面负荷，也可{low-watt-density-heating-element|反算发热面积}。结垢会阻碍局部散热，风量下降也会使相同功率下的护套温度升高。选型前应向供应商确认对应介质、流量和护套合金的允许负荷。[1]`]
+公式给出表面平均值。若已知目标面负荷，也可{low-watt-density-heating-element|反算发热面积}。结垢会阻碍局部散热，风量下降也会使相同功率下的护套温度升高。选型前应向供应商确认对应介质、流量和护套合金的允许负荷。[1]可对照{tubular-heater-watt-density-vs-service-life#air|静止空气中 8.0 和 8.5 W/cm² 两个测点的管表实测温度}。`]
 },
 {
  slug:'thermocouple-junction-types',img:2,subject:0,kind:0,refs:['TI'],tool:'reference-tables',tags:'junctions probe installation response time isolation noise grounded or ungrounded thermocouple exposed insulated ground loop 接地 绝缘 露端 地环路',
@@ -256,7 +256,7 @@ Suppose a test bath steps from 20 to 80 °C. A t63 measurement stops at 57.8 °C
 ? Does a thermocouple need to be grounded?
 No. The Seebeck voltage comes from the temperature distribution along two conductors. The instrument may require a bias path for a floating input. Follow its wiring diagram. [1]
 ? Which tip should I use in a moving air stream?
-An exposed weld is a candidate in clean, nonconductive air if it can withstand the flow. In an abrasive or corrosive stream, choose a protected construction compatible with the medium. [1]
+An exposed weld is a candidate in clean, nonconductive air if it can withstand the flow. In an abrasive or corrosive stream, choose a protected construction compatible with the medium. [1] If the duct walls run hotter than the air, compare {thermocouple-measurement-errors#radiation|readings with and without a radiation shield}.
 ? Why would both probes show the same offset?
 A shared reference sensor or input setting can affect both probes. Check the {cold-junction-compensation|cold junction correction} before attributing a common offset to the tip style.`,
 `# construction|测量端与护套在哪里接触？
@@ -276,7 +276,7 @@ A shared reference sensor or input setting can affect both probes. Check the {co
 ? 热电偶一定要接地吗？
 不需要。塞贝克电压来自两根导体上的温度分布。浮地测量时，仪表可能需要偏置电流通路，应按输入模块接线图配置。[1]
 ? 气流测温用哪一种？
-在洁净、不导电的空气中，如果焊点能承受气流冲击，可以考虑露端式。存在磨蚀或腐蚀时，应选与介质相容的保护结构。[1]
+在洁净、不导电的空气中，如果焊点能承受气流冲击，可以考虑露端式。存在磨蚀或腐蚀时，应选与介质相容的保护结构。[1]如果风道壁比空气热，可比较{thermocouple-measurement-errors#radiation|加装辐射屏蔽罩前后的测温误差}。
 ? 两种探头为什么都有相同偏差？
 共用的参考端传感器或输入设置可能同时影响两支探头。可先核对{cold-junction-compensation|冷端补偿}，再判断问题是否来自测量端结构。`]
 },
@@ -326,7 +326,7 @@ K 型在 25 °C 时的参考热电势约为 1.000 mV。若实测差值为 3.096 
 List the fluid composition and concentration range, contaminants, operating temperature and any change in aeration. Include every cleaning and rinse fluid that will contact the heater. Material guides depend on assumptions about these variables. [1]
 # Why two tanks can behave differently
 A recirculating tank and a stagnant tank can have identical bulk temperatures. Different flow past the sheath changes heat transfer. Scale can add thermal resistance and increase the temperature at the heater even while the bulk reading stays stable. [2]
-For a stainless tube, compare {stainless-steel-heating-element|304L and 316L service conditions and the temperature drop through deposits}.
+For a stainless tube, compare {stainless-steel-heating-element|304L and 316L service conditions and the temperature drop through deposits}. A surface stain can hide a hole, as shown in {tubular-heater-sheath-failure#evidence|two views of the same sheath before and after cleaning}.
 # A short specification to send a supplier
 |Field|Information to include
 |Fluid|Composition, concentration, pH and contaminants
@@ -338,7 +338,7 @@ Ask for a written review of each candidate grade against both normal operation a
 列明液体成分和浓度范围、污染物、工作温度以及曝气程度的变化。所有会接触加热管的清洗液与漂洗液都应列入。材料选型表的适用性取决于这些条件。[1]
 # 为什么两个水槽表现不同
 循环水槽与静止水槽的主体温度可能完全相同，但流经护套的速度不同，换热情况也不同。水垢会增加热阻，导致主体温度稳定时，发热体局部温度仍然升高。[2]
-若选用不锈钢管，可进一步核对{stainless-steel-heating-element|304L 与 316L 的使用条件及垢层温差}。
+若选用不锈钢管，可进一步核对{stainless-steel-heating-element|304L 与 316L 的使用条件及垢层温差}。锈斑下还可能藏着穿孔，见{tubular-heater-sheath-failure#evidence|同一处护套清理前后的两张照片}。
 # 发给供应商的工况清单
 |项目|建议提供的信息
 |介质|成分、浓度、pH 与污染物
@@ -490,7 +490,7 @@ A tolerance class limits permissible initial deviation over a stated interval. F
 |100 °C|±1.5 °C|±2.5 °C
 |500 °C|±2.0 °C|±3.75 °C
 |800 °C|±3.2 °C|±6.0 °C
-At 500 °C the Class 1 percentage term gives 2.0 °C, so it governs. A process needing ±2 °C overall would have no worst-case allowance left for the instrument, {cold-junction-compensation|reference sensor}, cable or installation. Check calibration and drift before assigning a system accuracy.
+At 500 °C the Class 1 percentage term gives 2.0 °C, so it governs. A process needing ±2 °C overall would have no worst-case allowance left for the instrument, {cold-junction-compensation|reference sensor}, cable or installation. Check calibration and drift before assigning a system accuracy. For furnace service, compare {type-k-vs-type-n-thermocouple-drift#time|Type K and N drift after 200 and 400 hours} at the same probe diameter.
 # faq|Common questions
 ? Are all Type K probes interchangeable?
 They share a nominal curve. Check junction style, temperature rating, immersion depth, polarity and connector compatibility. A Type K plug alone cannot establish those limits.
@@ -522,7 +522,7 @@ K 型热电偶正极为镍铬合金，负极为镍铝系合金，传统名称分
 |100 °C|±1.5 °C|±2.5 °C
 |500 °C|±2.0 °C|±3.75 °C
 |800 °C|±3.2 °C|±6.0 °C
-在 500 °C 时，1 级的比例项为 2.0 °C，取该值。若工艺要求整套系统控制在 ±2 °C 以内，按最坏情况估算，仪表、{cold-junction-compensation|参考端传感器}、电缆和安装偏差已没有余量。评估系统精度还应考虑校准结果和漂移。
+在 500 °C 时，1 级的比例项为 2.0 °C，取该值。若工艺要求整套系统控制在 ±2 °C 以内，按最坏情况估算，仪表、{cold-junction-compensation|参考端传感器}、电缆和安装偏差已没有余量。评估系统精度还应考虑校准结果和漂移。评估炉温探头时，可对比{type-k-vs-type-n-thermocouple-drift#time|同直径 K 型与 N 型探头在 200 和 400 小时后的漂移}。
 # faq|常见问题
 ? 所有 K 型探头都能互换吗？
 它们共用一条标称分度曲线。替换前还要检查测量端形式、额定温度、浸入深度、极性与连接器匹配性。单看 K 型插头无法确认这些条件。
@@ -557,7 +557,7 @@ A 5 kW heater would leave about 0.36 kW for everything else. If the tank and los
 ? Can a water heater be used for oil?
 Do not assume the same element is suitable. Oil viscosity, flow, permissible film temperature and {heater-sheath-materials|sheath compatibility} affect the choice. Verify the allowable {tubular-heater-watt-density|surface watt density} for the specific fluid. [2][3]
 ? Why can a submerged heater still overheat?
-Scale or sludge can impede heat transfer. A sensor in the tank measures the bulk fluid, which can be much cooler than the covered section of sheath. [2][5]
+Scale or sludge can impede heat transfer. A sensor in the tank measures the bulk fluid, which can be much cooler than the covered section of sheath. [2][5] See {tubular-heater-watt-density-vs-service-life#failure|how much hard water passed through a heater before each of three burnouts}.
 ? Is an immersion heater the same as a tubular heater?
 Immersion describes how the heater contacts the fluid. Tubular describes its construction. Tubular elements also heat air and solid parts. [1]`,
 `# operation|热量怎样从电阻丝传到水里？
@@ -581,7 +581,7 @@ Immersion describes how the heater contacts the fluid. Tubular describes its con
 ? 水用加热管能直接加热油吗？
 要重新核对。油的黏度、流动性、允许油膜温度以及{heater-sheath-materials|护套相容性}都会影响选型，还要核对该介质允许的{tubular-heater-watt-density|表面功率密度}。[2][3]
 ? 加热管浸在水里为什么还会过热？
-水垢和污泥会阻碍传热。槽内传感器测到的是主体液温，可能比被沉积物覆盖部位的护套温度低很多。[2][5]
+水垢和污泥会阻碍传热。槽内传感器测到的是主体液温，可能比被沉积物覆盖部位的护套温度低很多。[2][5]一项硬水试验记录了{tubular-heater-watt-density-vs-service-life#failure|三次烧断前各自的累计过水量}。
 ? 浸入式加热器和管状加热器是一回事吗？
 浸入式描述加热器与流体的接触方式，管状描述元件结构。管状元件也能用于加热空气或固体零件。[1]`]
 },
@@ -712,7 +712,7 @@ These are illustrative paired readings in °C. The reference column already incl
 |25.00|25.20|+0.20|−0.20
 |100.10|100.80|+0.70|−0.70
 |199.90|199.60|−0.30|+0.30
-At the middle point, 100.80 − 0.70 gives 100.10 °C. Applying the same correction at the top point would increase the error. Consider reference uncertainty, repeatability, source uniformity, drift and immersion effects before making a conformity decision. [2][3]
+At the middle point, 100.80 − 0.70 gives 100.10 °C. Applying the same correction at the top point would increase the error. Consider reference uncertainty, repeatability, source uniformity, drift and immersion effects before making a conformity decision. [2][3] If the installed depth differs from the calibration depth, see {thermocouple-measurement-errors#depth|how three used Type K probes responded to a change in immersion}.
 # faq|Common questions
 ? Can a single ice point verify the whole range?
 One point can reveal an offset there. It cannot characterize the change of error across the working span.
@@ -738,7 +738,7 @@ NIST 介绍了比较法与固定点法。工业现场的比较校准可针对不
 |25.00|25.20|+0.20|−0.20
 |100.10|100.80|+0.70|−0.70
 |199.90|199.60|−0.30|+0.30
-中间点把 100.80 减去 0.70，得到 100.10 °C。如果在最高点也套用这个修正值，误差反而会增大。判断是否符合要求时，还需考虑参考温度计的不确定度、重复性、温场均匀性、漂移及浸没效应。[2][3]
+中间点把 100.80 减去 0.70，得到 100.10 °C。如果在最高点也套用这个修正值，误差反而会增大。判断是否符合要求时，还需考虑参考温度计的不确定度、重复性、温场均匀性、漂移及浸没效应。[2][3]若现场安装深度与校准时不同，可对照{thermocouple-measurement-errors#depth|三支旧 K 型探头改变插深后的示值变化}。
 # faq|常见问题
 ? 只测冰点能验证全量程吗？
 一个点只能观察该处的偏差，无法说明整个使用区间内的误差变化。

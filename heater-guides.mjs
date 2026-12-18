@@ -191,7 +191,7 @@ Verify range, probe contact and terminal identity. A persistent open reading acr
 ? Can I use nameplate watts for the acceptance range?
 The {heating-element-resistance|rated resistance calculation} refers to operating conditions. Obtain the specified cold value separately.
 ? Does a normal reading rule out insulation failure?
-No. Keep suspect equipment isolated. Insulation testing requires the manufacturer’s procedure, appropriate equipment and limits for that assembly. [3]`,
+No. Keep suspect equipment isolated. Insulation testing requires the manufacturer’s procedure, appropriate equipment and limits for that assembly. [3] If the sheath shows damage, keep the element out of service and {tubular-heater-sheath-failure#diagnosis|use the damage location to guide the investigation}.`,
 `# isolate|先确认测量的是哪一段
 按现场能源隔离程序执行上锁、储能处置和验电。温控器显示关闭仍不足以确认安全。严禁带电测电阻。等待元件冷却至资料规定温度。[1]
 按厂家图纸将待测元件与并联通路隔离。确认仪表正常，考虑表笔电阻，记录温度、量程和端子对。两支相同的 20 Ω 元件并联时合测只有 10 Ω。[4]
@@ -205,7 +205,7 @@ Tempco 某公制单头加热管系列列出 −5% 和 +10% 的电阻公差。假
 ? 能用铭牌瓦数直接定验收范围吗？
 {heating-element-resistance|额定阻值计算}对应工作状态。冷态标称值需另行索取。
 ? 阻值正常能排除绝缘故障吗？
-不能。有疑问时保持隔离。绝缘检测须使用该组件规定的程序、仪器和判据。[3]`]
+不能。有疑问时保持隔离。绝缘检测须使用该组件规定的程序、仪器和判据。[3]发现护套破损时应继续停用，并{tubular-heater-sheath-failure#diagnosis|根据破损位置排查原因}。`]
 },
 {
  slug:"tubular-heater",modified:"2026-12-17",subject:1,visual:"tubeBend",kind:0,
