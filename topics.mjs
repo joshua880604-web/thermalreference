@@ -23,7 +23,7 @@ export function topicsFor(t){
     [t('Wire and electrical checks','电阻丝与电气核对'),'heating-element nichrome-wire nichrome-wire-resistance heating-element-coil kanthal-wire heating-element-resistance how-to-test-a-heating-element'],
     [t('Element materials and infrared emitters','元件材料与红外辐射器'),'nichrome-heating-element flexible-heating-elements ceramic-heating-element quartz-heating-element infrared-heating-element'],
     [t('Kilns and high temperatures','电窑与高温元件'),'kiln-heating-element high-temperature-heating-element'],
-    [t('Tubes and forced air','管状元件与强制送风'),'tubular-heater custom-heating-elements tubular-heater-cold-ends tubular-heater-watt-density tubular-heater-watt-density-vs-service-life finned-tubular-heater'],
+    [t('Tubes and forced air','管状元件与强制送风'),'tubular-heater custom-heating-elements tubular-heater-cold-ends tubular-heater-watt-density tubular-heater-watt-density-vs-service-life tubular-heater-sheath-failure finned-tubular-heater'],
     [t('Tanks and liquids','液槽与浸入加热'),'immersion-heater immersion-heater-sizing industrial-immersion-heater inline-immersion-heater screw-plug-immersion-heater flanged-immersion-heater over-the-side-immersion-heater ptfe-immersion-heater oil-immersion-heater heater-sheath-materials stainless-steel-heating-element low-watt-density-heating-element'],
     [t('Baths, containers and controls','浴槽、容器与温控'),'immersion-heater-with-temperature-control laboratory-immersion-heater drum-heater ibc-tote-immersion-heater'],
     [t('Cartridge heaters','单头加热管'),'cartridge-heater ceramic-cartridge-heater metric-cartridge-heater miniature-cartridge-heater immersion-cartridge-heater cartridge-heater-mounting cartridge-heater-watt-density dc-cartridge-heater cartridge-heater-with-controller']]

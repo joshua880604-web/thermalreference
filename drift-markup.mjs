@@ -33,6 +33,7 @@ const article=page.slice(page.indexOf('<article class="wrap story'),page.indexOf
 .replace(/<div class="actions">.*?<\/div>/,'')
 .replace(/<a class="kn-off".*?<\/a>/,'')
 .replace('href="/assets/'+dataId+'.csv"','href="data:text/csv;charset=utf-8,'+encodeURIComponent(offlineCsv)+'"')
+.replace(/src="\/(assets\/sheath-fig-\d+\.(jpeg|png))"/g,(_,path,ext)=>'src="data:image/'+ext+';base64,'+fs.readFileSync(path).toString('base64')+'"')
 .replaceAll('href="/','href="https://thermalreference.com/')
 .replace('<script src="/assets/'+scriptId+'.js" defer></script>',()=>'<script>'+fs.readFileSync('dist/assets/'+scriptId+'.js','utf8')+'</script>')
 return `<!doctype html><html lang="${en?'en':'zh-Hans'}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.match(/<title>(.*?)<\/title>/)[1]}</title><style>${css} :root{font-family:system-ui,sans-serif}.kn-jump{display:inline-flex}</style></head><body><main>${article}</main></body></html>`

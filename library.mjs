@@ -1,3 +1,4 @@
+import {sheathGuide} from './sheath-guide.mjs'
 import {errorGuide} from './error-guide.mjs'
 import {lifeGuide} from './life-guide.mjs'
 import {driftGuide} from './drift-guide.mjs'
@@ -15,6 +16,9 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ IM23:['A. Ibrahim & S. MacIntyre · 2023','Failure analysis of Incoloy 800 water immersion heating element · Figs. 2, 8, 11, 20–21 and Tables 2–5 · CC BY 4.0','https://doi.org/10.1007/s44173-023-00014-6'],
+ SONG18:['Song et al. · Engineering Failure Analysis, 2018','Failure analysis of electric-heater tube for heat-storage tank · abstract and visual examination','https://doi.org/10.1016/j.engfailanal.2018.02.002'],
+ GSB:['L. Green, M. Shuttlesworth & E. C. Buc','Loss Investigations Involving Heating Element Failures · laboratory examination, Table 2 and Fig. 6','https://goodsonengineering.com/wp-content/uploads/2017/10/ISFI-Abstract_Heating-Element-Failures.pdf'],
  DEP12:['M. A. P. Castanho & C. R. Baldo · IMEKO 2012','A Study of Inhomogeneities of Thermocouples and Its Contribution to the Calibration Uncertainty Calculus · Fig. 11, Table 2','https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC12-O3.pdf'],
  DUCT69:['National Bureau of Standards · 1969','Radiation Errors in Air Ducts Under Nonisothermal Conditions Using Thermocouples, Thermistors, and a Resistance Thermometer · BSS 26, sections 5–7','https://www.govinfo.gov/content/pkg/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875/pdf/GOVPUB-C13-28e1aeb4cc1e2407c74d276045e4d875.pdf'],
  GUIDE23:['BIPM · CCT 2023','Guide to Secondary Thermometry · Thermocouple Thermometry, Part 2: Calibration','https://www.bipm.org/documents/20126/41773843/Thermocouple_Thermometry_Part2.pdf/42e4ec36-5602-e696-31df-d1cb10ebf7cc?download=true&t=1700234278871&version=1.1'],
@@ -1017,5 +1021,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides,driftGuide,lifeGuide,errorGuide
+...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide
 ]

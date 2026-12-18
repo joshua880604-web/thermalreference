@@ -1,0 +1,19 @@
+metric,location,position,value,unit,source_item,doi_url,license
+Thickness,Cross-section,Reference,824.8,um,Fig. 8,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Thickness,Cross-section,Thinned,189.7,um,Fig. 8,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Hardness,Unaffected,Center,126,HV10,Table 5,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Hardness,Unaffected,Near ID,130,HV10,Table 5,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Hardness,Unaffected,Near OD,128,HV10,Table 5,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Hardness,Near SCC,Center,200,HV10,Table 5,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Hardness,Near SCC,Near ID,192,HV10,Table 5,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Hardness,Near SCC,Near OD,183,HV10,Table 5,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Hardness,Near SCC,Crack vicinity,215,HV10,Table 5,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,A,Spectrum 1,0.85,% as published,Table 4,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,A,Spectrum 2,1.61,% as published,Table 4,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,A,Spectrum 3,2.52,% as published,Table 4,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,A,Spectrum 4,2.67,% as published,Table 4,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,B,Spectrum 1,0.52,% as published,Table 2,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,B,Spectrum 2,2.04,% as published,Table 2,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,B,Spectrum 3,3.02,% as published,Table 2,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,B inside,Spectrum 1,0.46,% as published,Table 3,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
+Cl by EDS,B inside,Spectrum 2,0.60,% as published,Table 3,https://doi.org/10.1007/s44173-023-00014-6,https://creativecommons.org/licenses/by/4.0/
