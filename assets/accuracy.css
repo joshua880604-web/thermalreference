@@ -1,0 +1,31 @@
+.ac,.adata{border:1px solid #d4dfe6;border-radius:15px;margin:20px 0 24px;padding:clamp(14px,3vw,24px);color:#20364b;font-size:15px;font-variant-numeric:tabular-nums;box-shadow:0 6px 20px #1b405009}
+.ac .ahead,.ac .afoot,.abtn,.ares{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ahead{padding-bottom:16px}.ahead b{font-size:18px}.abtn{gap:3px;padding:4px;background:#edf2f6;border-radius:9px}
+.abtn button{font-weight:600;border-radius:6px;font-size:14px;padding:6px 12px}.abtn button[aria-pressed=true]{background:#18374d;color:white}
+.ain,.astats{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;margin-bottom:14px}.ain.pair{grid-template-columns:1fr 1fr}
+.ac label,.asm,.ac small,.afoot{font-size:14px;color:#4c6375}.ain label{min-width:0}
+.ain input,.ain select{width:100%;margin-top:5px;display:block;font-size:16px;border-radius:7px;border:1px solid #b7c8d4;background:white;height:43px;padding:6px 10px}.ac input{accent-color:#00786e}
+.ac [type=checkbox]{width:17px;height:17px;vertical-align:-3px}
+.ares{background:#102f45;color:white;margin:16px 0;padding:16px 20px;border-radius:10px}
+.ares strong,.astats b{display:block;font-size:clamp(21px,3vw,30px);font-weight:620;letter-spacing:-.02em}.ares small{color:#bfe6e3}
+#aCalc{font-size:14px;color:#e4f1fa}.ac svg{width:100%;display:block;overflow:visible}.ac svg circle,#aChart{cursor:crosshair}
+.arange{width:calc(100% - 57px);display:block;margin:4px 20px 18px 37px;cursor:pointer}
+#aLegend{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 14px}
+#aLegend button{text-align:left;padding:9px 10px;border-radius:8px;border:1px solid #d9e2e8;line-height:1.6;font-size:14px}
+#aLegend span,#aLegend b{display:block}#aLegend i{display:inline-block;border-width:2px 0 0;width:18px;vertical-align:middle;margin-right:6px}
+#aLegend button[aria-pressed=true]{background:#f0f7f7;border-color:#3b7c83}#aLegend button:disabled{color:#687785;cursor:default}
+.afoot{border-top:1px solid #dde5ea;margin-top:15px;padding-top:14px}.afoot a,.afoot button,.ahead>button,.adata summary{color:#145e87;font-weight:600;cursor:pointer}
+.astats{margin:17px 0;grid-template-columns:repeat(3,1fr);gap:6px}.astats b{font-size:clamp(17px,3vw,24px)}
+.abar{height:18px;background:#ffe5d5;border-radius:5px;position:relative;margin:24px 0 43px}
+.abar div{position:absolute;inset:0 27.142857%;background:#a6dfd3;border-inline:1px solid #00786e}
+.abar span{position:absolute;top:21px;left:27.142857%;transform:translateX(-50%);font-size:13px;white-space:nowrap}
+.abar span:nth-of-type(2){left:50%}.abar span:nth-of-type(3){left:72.857143%}.abar i{width:3px;height:32px;background:#163245;position:absolute;top:-7px}
+.aout{background:#eaf6f4;color:#085c57;font-weight:600;font-size:15px;text-align:center;border-radius:6px;padding:10px}.aout.over{background:#fff1e6;color:#9d3f13}
+.adata{padding:14px 18px}.story .adata p{font-size:15px;margin:10px 0}
+.atable{overflow-x:auto;margin:12px 0 24px;border:1px solid #d8e1e7;border-radius:10px}
+.story .atable table{font-size:14px;min-width:0;width:100%;border-collapse:collapse}
+.story .atable th,.story .atable td{padding:10px 12px;white-space:normal;text-align:left;vertical-align:top;line-height:1.55;border-bottom:1px solid #dde5eb}
+.atable thead th{background:#19364b;color:white}.atable tbody th{white-space:nowrap!important;background:#f4f7f9}
+.atable b{display:block;color:#006863;font-weight:600}.atable b:not(:first-child){margin-top:8px}
+@media(max-width:600px){.ain{grid-template-columns:1fr 1fr}.ain label:nth-child(3){grid-column:1/-1}#aLegend{grid-template-columns:1fr 1fr}.abtn button{font-size:13px;padding:6px 9px}.ac small,.asm,.ac label,.afoot{font-size:13px}.ares{padding:13px}.astats small{display:block;min-height:2.9em}.astats b{font-size:16px}.story .atable table{font-size:13px}.story .atable th,.story .atable td{padding:8px 7px}.atable thead th:first-child,.atable tbody th{position:sticky;left:0}.atable td{min-width:119px}.story .atable{background:linear-gradient(90deg,#fff,#f3f7fa)}#aLegend button{font-size:13px;padding:8px 6px}.ac .aout{font-size:14px}.story .storyNav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px;font-size:13px}.story .storyNav a{padding-block:4px}}
+@media print{.ac,.atable{break-inside:avoid;box-shadow:none}.ac *{print-color-adjust:exact}.atable{overflow:visible}}

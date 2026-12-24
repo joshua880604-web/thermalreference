@@ -1,3 +1,4 @@
+import {accuracyGuide,accuracySources} from './accuracy-guide.mjs'
 import {noiseGuide,noiseSources} from './noise-guide.mjs'
 import {responseGuide} from './response-guide.mjs'
 import {responseSources} from './response-sources.mjs'
@@ -19,6 +20,7 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ ...accuracySources,
  ...noiseSources,
  ...responseSources,
  IM23:['A. Ibrahim & S. MacIntyre · 2023','Failure analysis of Incoloy 800 water immersion heating element · Figs. 2, 8, 11, 20–21 and Tables 2–5 · CC BY 4.0','https://doi.org/10.1007/s44173-023-00014-6'],
@@ -1026,5 +1028,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide,responseGuide,noiseGuide
+...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide,responseGuide,noiseGuide,accuracyGuide
 ]
