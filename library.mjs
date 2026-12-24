@@ -1,3 +1,4 @@
+import {noiseGuide,noiseSources} from './noise-guide.mjs'
 import {responseGuide} from './response-guide.mjs'
 import {responseSources} from './response-sources.mjs'
 import {sheathGuide} from './sheath-guide.mjs'
@@ -18,6 +19,7 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ ...noiseSources,
  ...responseSources,
  IM23:['A. Ibrahim & S. MacIntyre · 2023','Failure analysis of Incoloy 800 water immersion heating element · Figs. 2, 8, 11, 20–21 and Tables 2–5 · CC BY 4.0','https://doi.org/10.1007/s44173-023-00014-6'],
  SONG18:['Song et al. · Engineering Failure Analysis, 2018','Failure analysis of electric-heater tube for heat-storage tank · abstract and visual examination','https://doi.org/10.1016/j.engfailanal.2018.02.002'],
@@ -252,7 +254,7 @@ The thermocouple letter identifies the alloy pair. The junction style tells you 
 # loop|When can a ground loop affect the reading?
 Imagine a steel platen bonded to the machine frame. A grounded probe connects its measuring circuit to the platen. If the input also provides a path to earth, a potential difference between those points can drive current through the loop. A floating or isolated input can behave differently. Check the input's common-mode range and its channel-to-channel isolation. [1]
 @ loop|Possible loop with a grounded tip and an earth-referenced input. An insulated tip breaks the connection at the sheath. [1]
-An ungrounded tip does not give the instrument a certified isolation rating. Leave protective earth intact. When several probes share a non-isolated module, check the manual for allowable sensor connections before specifying the tips.
+An ungrounded tip does not give the instrument a certified isolation rating. Leave protective earth intact. For spikes during motor starts, see {thermocouple-noise#diagnosis|how to trace a jumping temperature reading}. When several probes share a non-isolated module, check the manual for allowable sensor connections before specifying the tips.
 # response|Compare response times on the same basis
 Suppose a test bath steps from 20 to 80 °C. A t63 measurement stops at 57.8 °C, while t90 stops at 74 °C. The same probe will give two different times. Compare the same percentage, sheath diameter, medium, flow and insertion depth. A water-bath result cannot predict a still-air response. Compare the {thermocouple-response-time#measured|measured response times for seven sheath diameters}.
 # faq|Common questions
@@ -272,7 +274,7 @@ A shared reference sensor or input setting can affect both probes. Check the {co
 # loop|地环路怎样影响读数？
 假设一块钢制热板与机架相连。接地式探头将测量回路连到热板。如果仪表输入也有对地通路，两处的电位差就可能在回路中产生电流。浮地输入或隔离输入的表现可能不同。需核对仪表允许的共模电压范围和通道间隔离情况。[1]
 @ loop|测量端接地且仪表输入对地有通路时，可能形成图示回路。绝缘式测量端可断开焊点与护套之间的连接。[1]
-端部绝缘不能证明仪表达到某个安全隔离等级。保护接地必须保留。多个测点共用非隔离模块时，先查说明书确认允许的连接方式，再选端部结构。
+端部绝缘不能证明仪表达到某个安全隔离等级。保护接地必须保留。电机启动时若出现尖峰，可按{thermocouple-noise#diagnosis|读数跳动排查表}定位问题。多个测点共用非隔离模块时，先查说明书确认允许的连接方式，再选端部结构。
 # response|响应时间要按相同条件比较
 假设试验槽温度从 20 °C 阶跃到 80 °C。测 t63 时，以探头达到 57.8 °C 为终点，测 t90 则要等到 74 °C。同一支探头由此得到两种时间。比较时应统一比例、外径、介质、流速和插入深度。水浴结果不能直接套用到静止空气。可对照{thermocouple-response-time#measured|七种护套外径的响应时间实测数据}。
 # faq|常见问题
@@ -1024,5 +1026,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide,responseGuide
+...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide,responseGuide,noiseGuide
 ]

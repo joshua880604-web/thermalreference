@@ -1,0 +1,3 @@
+circuit,thermocouple,environment,filter,power,output_SPS,shorted_typical_nV_RMS,connected_typical_nV_RMS,source_figure,source_url
+AD7124-4/8,T,ambient,sinc4,full,50,48,70,6,https://www.analog.com/media/en/reference-design-documentation/reference-designs/cn0384.pdf
+AD7124-4/8,T,ambient,post,low,25,170,220,8,https://www.analog.com/media/en/reference-design-documentation/reference-designs/cn0384.pdf
