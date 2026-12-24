@@ -171,7 +171,7 @@ When ordering a replacement, distinguish the precious-metal measuring pair from 
 ? Can the controller determine S or R from one millivolt value?
 The same voltage corresponds to different temperatures on the two curves. Identify the sensor before converting.
 ? Does the table end specify continuous service?
-No. Check insulators, protection tube and chemical compatibility for the exposure. [1]
+No. Check insulators, {thermocouple-protection-tubes#selector|protection tube material} and compatibility with the process atmosphere. [1]
 ? Which part is pure platinum?
 The nominal negative thermoelement is platinum for both. Identify the positive alloy from the probe documentation. [1]`,
 `# table|两条曲线从哪里拉开差距？
@@ -194,7 +194,7 @@ S 型测量端 1200 °C、端子 25 °C 时，原始信号约为 11.808 mV。在
 ? 仪表能凭一个毫伏值判断 S 型或 R 型吗？
 同一电压在两条曲线上对应不同温度，换算前应先识别探头。
 ? 表格上限就是连续工作温度吗？
-还应核对绝缘件、保护管以及现场介质的化学相容性。[1]
+分度表上限不能用作连续工作温度。还应核对绝缘件、{thermocouple-protection-tubes#selector|保护管材质}与现场介质的相容性。[1]
 ? 哪一极是纯铂？
 两者负极标称材料均为铂。正极合金成分以探头文件为准。[1]`]
 },

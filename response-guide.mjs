@@ -36,7 +36,7 @@ TC Direct reports typical times to 63.2% for probes moved from air at 20 °C int
 For an installed probe, log the medium temperature alongside the probe reading, keep flow and immersion fixed, and repeat the same step. Report the sheath, junction, thermowell, sampling interval and filter settings. If the reference sensor is slow, its reading will also lag the actual step.
 # faq|Common questions
 ? Does Type K specify response speed?
-Type K specifies a thermoelectric relationship. Request a response test for the actual diameter, junction, medium and flow. A thermowell can add a separate thermal delay.
+Type K specifies a thermoelectric relationship. Request a response test for the actual diameter, junction, medium and flow. Check the {thermocouple-protection-tubes#response|effect of a protection tube and end plug} on the complete assembly.
 ? Is an 80-second t90 the same as an 80-second time constant?
 No. A first-order estimate from that t90 gives τ ≈ 34.74 s. The measured t90 stays 80 s. [1][2]
 ? Can I use a water rating for an air duct?
@@ -73,7 +73,7 @@ Use a test at a representative air speed. Also check for {thermocouple-measureme
 复测现场探头时，同时记录介质温度和探头示值，固定流速与插深，重复同样的温度阶跃。记录护套尺寸、测量端结构、保护套管、采样间隔和滤波设置。参考传感器如果响应太慢，也会推迟记录中的阶跃起点。
 # faq|常见问题
 ? 知道是 K 型，能确定响应速度吗？
-K 型规定了热电势与温度的关系。要判断快慢，还需要查对应外径、测量端、介质和流速下的试验数据。加装保护套管后，整套组件还会引入额外热滞后。
+K 型规定了热电势与温度的关系。要判断快慢，还需要查对应外径、测量端、介质和流速下的试验数据。加装套管后，可以参考{thermocouple-protection-tubes#response|保护管端部结构对响应时间的实测影响}，再复测整套组件。
 ? t90 为 80 秒，时间常数也是 80 秒吗？
 按一阶模型反推，τ 约为 34.74 秒。80 秒仍是达到温差 90% 的实测时间。[1][2]
 ? 水浴里测得的响应时间能直接用于风道吗？

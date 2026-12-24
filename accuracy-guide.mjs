@@ -61,7 +61,7 @@ For a 100 °C water bath with a ±1 °C total requirement, IEC Class 1 Type T al
 |Calibration|Request 400, 600 and 800 °C points with errors, expanded uncertainty U and coverage factor k
 |Acceptance|Agree on a decision rule and identify whether it applies to the probe or the complete loop
 |Installation|Record insertion depth, sheath, extension wire, reference junction and instrument channel
-These are example purchasing details. Check the temperature rating of the actual assembly and plan {thermocouple-calibration|recalibration} according to exposure and historical drift.
+These are example purchasing details. Check the {thermocouple-protection-tubes#limits|protection tube ratings} and the limits of the complete assembly and plan {thermocouple-calibration|recalibration} according to exposure and historical drift.
 # faq|Frequently asked questions
 ? Is ASTM Special interchangeable with IEC Class 1?
 For Type K at 300 °C the limits are ±1.2 °C and ±1.5 °C respectively. Even where the numbers coincide, the applicable ranges and purchasing requirements can differ. Use the designation on the contract.
@@ -126,7 +126,7 @@ R、S 型 IEC 1 级在 0 至 1100 °C 保持 ±1 °C，到了 1400 °C 为 ±1.9
 |校准要求|指定 400、600、800 °C 三点，报告示值误差、扩展不确定度 U 和包含因子 k
 |验收范围|确认验收对象是探头还是整条回路，并书面约定判定规则
 |安装记录|记录插入深度、护套、补偿导线、冷端位置和仪表通道
-上述温度点仅供示范。实际订货还要核对组件耐温、介质和保护管条件，结合高温暴露时间及历史漂移安排{thermocouple-calibration|复校}。
+上述温度点仅供示范。实际订货还要核对组件耐温、介质和{thermocouple-protection-tubes#limits|保护管常用温度及最高温度}，结合高温暴露时间及历史漂移安排{thermocouple-calibration|复校}。
 # faq|常见问题
 ? IEC 1 级和 ASTM 特殊允差可以互换吗？
 以 300 °C 的 K 型为例，前者为 ±1.5 °C，后者为 ±1.2 °C。即使某个温度点数值相同，适用温区和订货条件也可能不同。按合同指定的标准和等级验收。
