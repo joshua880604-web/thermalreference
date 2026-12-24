@@ -1,3 +1,5 @@
+import {responseGuide} from './response-guide.mjs'
+import {responseSources} from './response-sources.mjs'
 import {sheathGuide} from './sheath-guide.mjs'
 import {errorGuide} from './error-guide.mjs'
 import {lifeGuide} from './life-guide.mjs'
@@ -16,6 +18,7 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ ...responseSources,
  IM23:['A. Ibrahim & S. MacIntyre · 2023','Failure analysis of Incoloy 800 water immersion heating element · Figs. 2, 8, 11, 20–21 and Tables 2–5 · CC BY 4.0','https://doi.org/10.1007/s44173-023-00014-6'],
  SONG18:['Song et al. · Engineering Failure Analysis, 2018','Failure analysis of electric-heater tube for heat-storage tank · abstract and visual examination','https://doi.org/10.1016/j.engfailanal.2018.02.002'],
  GSB:['L. Green, M. Shuttlesworth & E. C. Buc','Loss Investigations Involving Heating Element Failures · laboratory examination, Table 2 and Fig. 6','https://goodsonengineering.com/wp-content/uploads/2017/10/ISFI-Abstract_Heating-Element-Failures.pdf'],
@@ -251,7 +254,7 @@ Imagine a steel platen bonded to the machine frame. A grounded probe connects it
 @ loop|Possible loop with a grounded tip and an earth-referenced input. An insulated tip breaks the connection at the sheath. [1]
 An ungrounded tip does not give the instrument a certified isolation rating. Leave protective earth intact. When several probes share a non-isolated module, check the manual for allowable sensor connections before specifying the tips.
 # response|Compare response times on the same basis
-Suppose a test bath steps from 20 to 80 °C. A t63 measurement stops at 57.8 °C, while t90 stops at 74 °C. The same probe will give two different times. Compare the same percentage, sheath diameter, medium, flow and insertion depth. A water-bath result cannot predict a still-air response.
+Suppose a test bath steps from 20 to 80 °C. A t63 measurement stops at 57.8 °C, while t90 stops at 74 °C. The same probe will give two different times. Compare the same percentage, sheath diameter, medium, flow and insertion depth. A water-bath result cannot predict a still-air response. Compare the {thermocouple-response-time#measured|measured response times for seven sheath diameters}.
 # faq|Common questions
 ? Does a thermocouple need to be grounded?
 No. The Seebeck voltage comes from the temperature distribution along two conductors. The instrument may require a bias path for a floating input. Follow its wiring diagram. [1]
@@ -271,7 +274,7 @@ A shared reference sensor or input setting can affect both probes. Check the {co
 @ loop|测量端接地且仪表输入对地有通路时，可能形成图示回路。绝缘式测量端可断开焊点与护套之间的连接。[1]
 端部绝缘不能证明仪表达到某个安全隔离等级。保护接地必须保留。多个测点共用非隔离模块时，先查说明书确认允许的连接方式，再选端部结构。
 # response|响应时间要按相同条件比较
-假设试验槽温度从 20 °C 阶跃到 80 °C。测 t63 时，以探头达到 57.8 °C 为终点，测 t90 则要等到 74 °C。同一支探头由此得到两种时间。比较时应统一比例、外径、介质、流速和插入深度。水浴结果不能直接套用到静止空气。
+假设试验槽温度从 20 °C 阶跃到 80 °C。测 t63 时，以探头达到 57.8 °C 为终点，测 t90 则要等到 74 °C。同一支探头由此得到两种时间。比较时应统一比例、外径、介质、流速和插入深度。水浴结果不能直接套用到静止空气。可对照{thermocouple-response-time#measured|七种护套外径的响应时间实测数据}。
 # faq|常见问题
 ? 热电偶一定要接地吗？
 不需要。塞贝克电压来自两根导体上的温度分布。浮地测量时，仪表可能需要偏置电流通路，应按输入模块接线图配置。[1]
@@ -1021,5 +1024,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide
+...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide,responseGuide
 ]

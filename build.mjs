@@ -1,3 +1,4 @@
+import {measured,model,logger} from './response-ui.mjs'
 import {sheathBlock,sheathLink,sheathPair} from './sheath-ui.mjs'
 import {errorBlock,errorLink} from './error-ui.mjs'
 import {lifeBlock,lifeLink} from './life-ui.mjs'
@@ -21,8 +22,8 @@ fs.writeFileSync('dist/assets/tc-errors.js','(()=>{\n'+fs.readFileSync('assets/m
 const initialDate='2026-12-16'
 const modifiedPages=new Map()
 const revisions={
- '':'2026-12-18',topics:'2026-12-18',calculators:'2026-12-17',
- 'topics/electric-heaters':'2026-12-18','topics/thermocouples':'2026-12-17',
+ '':'2026-12-24',topics:'2026-12-24',calculators:'2026-12-17',
+ 'topics/electric-heaters':'2026-12-18','topics/thermocouples':'2026-12-24',
  'calculators/heater-stages':'2026-12-17',
  'calculators/coil-length':'2026-12-17',
  'calculators/scale-drop':'2026-12-17',
@@ -193,7 +194,10 @@ for (const lang of [0,1]) {
    if(tab.length){parts.push(table(tab));tab=[]}
    if(!line) continue
    const text=line.slice(2)
-   if(line==='!sheath')parts.push(sheathBlock(t))
+   if(line==='!response')parts.push(measured(t))
+   else if(line==='!readlog')parts.push(logger(t))
+   else if(line==='!tau')parts.push(model(t))
+   else if(line==='!sheath')parts.push(sheathBlock(t))
    else if(line==='!pitphotos')parts.push(sheathPair(t))
    else if(line.startsWith('!shell '))parts.push(sheathLink(line.slice(7),t))
    else if(line==='!errors')parts.push(errorBlock(t))
@@ -235,11 +239,12 @@ for (const lang of [0,1]) {
   ${crumbs(`<a href="${url('topics')}">${nav.topics}</a><span>/</span><a href="${url(hubPath(a.subject))}">${topics[a.subject]}</a>`)}
   <div class="articleHead">${tag(a)}<h1>${headline}</h1><div class="byline"><div><a href="${url('about')}">ThermalIndex</a> · ${t('Updated ','更新于 ')+day(articleDate(a),lang)}</div>
   <div class="actions">${markBtn(a)}<button id="copy">${icon('copy',17)}${t('Copy citation','复制引文')}</button></div></div></div>
-  <p class="answer">${txt(a.intro)}</p>${a.visual||a.slug==='tubular-heater-sheath-failure'||a.slug==='thermocouple-measurement-errors'||a.slug==='tubular-heater-watt-density-vs-service-life'||a.slug==='type-k-vs-type-n-thermocouple-drift'?'':a.slug==='type-k-j-t-thermocouples'?`<figure id="plug-colors" class="plugKey"><img class="leadPhoto" src="/assets/guide-0.webp" alt="${t('Miniature plugs, black at the back, blue in the middle and yellow at the front','从左后到右前依次为黑色、蓝色和黄色微型插头')}" width="762" height="506"><figcaption><div><strong>${t('ANSI plug colors','ANSI 插头色标')}</strong><span>${t('From left to right','从左到右')}</span></div><div class="plugTypes">${[['#18222e','J','Black','黑色'],['#0063b7','T','Blue','蓝色'],['#ffce19','K','Yellow','黄色']].map(([color,k,en,zh])=>`<b><i style="background:${color}"></i>${t('Type '+k,k+' 型')} <span>${t(en,zh)}</span></b>`).join('')}</div>${t('IEC uses green for K and brown for T. Confirm the type and polarity from the markings on the plug and the probe documentation.','IEC 色标中，K 型为绿色，T 型为棕色。接线前请对照探头资料，核实分度号和极性。')} <a class="storyLink" href="${esc(sources.CC[2])}">${t('OMEGA color chart','色标来源')}</a></figcaption></figure>`:`<img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="${a.alt?esc(txt(a.alt)):''}" width="762" height="506">`}${index}
+  <p class="answer">${txt(a.intro)}</p>${a.visual||a.slug==='thermocouple-response-time'||a.slug==='tubular-heater-sheath-failure'||a.slug==='thermocouple-measurement-errors'||a.slug==='tubular-heater-watt-density-vs-service-life'||a.slug==='type-k-vs-type-n-thermocouple-drift'?'':a.slug==='type-k-j-t-thermocouples'?`<figure id="plug-colors" class="plugKey"><img class="leadPhoto" src="/assets/guide-0.webp" alt="${t('Miniature plugs, black at the back, blue in the middle and yellow at the front','从左后到右前依次为黑色、蓝色和黄色微型插头')}" width="762" height="506"><figcaption><div><strong>${t('ANSI plug colors','ANSI 插头色标')}</strong><span>${t('From left to right','从左到右')}</span></div><div class="plugTypes">${[['#18222e','J','Black','黑色'],['#0063b7','T','Blue','蓝色'],['#ffce19','K','Yellow','黄色']].map(([color,k,en,zh])=>`<b><i style="background:${color}"></i>${t('Type '+k,k+' 型')} <span>${t(en,zh)}</span></b>`).join('')}</div>${t('IEC uses green for K and brown for T. Confirm the type and polarity from the markings on the plug and the probe documentation.','IEC 色标中，K 型为绿色，T 型为棕色。接线前请对照探头资料，核实分度号和极性。')} <a class="storyLink" href="${esc(sources.CC[2])}">${t('OMEGA color chart','色标来源')}</a></figcaption></figure>`:`<img class="leadPhoto" src="/assets/guide-${a.img}.webp" alt="${a.alt?esc(txt(a.alt)):''}" width="762" height="506">`}${index}
   ${markup(a)}<a class="resourceLink" href="${url(a.tool.replace('calculators#','calculators/'))}">${icon(a.tool.includes('calc')?'calc':'table',23)}${toolNames[a.tool]}</a><h2>${refHeader}</h2>${bib(a.refs,true)}</article>
   <aside class="wrap related"><h2>${t('Related articles','相关文章')}</h2><div class="cards">${cards(relatedTo(a))}</div></aside>`,a)
   if(a.slug==='tubular-heater-watt-density-vs-service-life')save('assets/heater-life-'+t('en','zh')+'.html',offline(fs.readFileSync('dist'+url('articles/'+a.slug)+'index.html','utf8'),!lang,'heater-life','heater-life'))
   if(a.slug==='thermocouple-measurement-errors')save('assets/tc-errors-'+t('en','zh')+'.html',offline(fs.readFileSync('dist'+url('articles/'+a.slug)+'index.html','utf8'),!lang,'tc-errors','tc-errors'))
+  if(a.slug==='thermocouple-response-time')save('assets/tc-response-'+t('en','zh')+'.html',offline(fs.readFileSync('dist'+url('articles/'+a.slug)+'index.html','utf8'),!lang,'tc-response','tc-response'))
   if(a.slug==='tubular-heater-sheath-failure')save('assets/sheath-failure-'+t('en','zh')+'.html',offline(fs.readFileSync('dist'+url('articles/'+a.slug)+'index.html','utf8'),!lang,'sheath-failure','sheath-failure'))
   if(a.slug==='type-k-vs-type-n-thermocouple-drift')save('assets/k-n-drift-'+t('en','zh')+'.html',offline(fs.readFileSync('dist'+url('articles/'+a.slug)+'index.html','utf8'),!lang))
  }
