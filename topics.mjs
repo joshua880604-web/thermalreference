@@ -10,7 +10,7 @@ export function topicsFor(t){
    source:'cold-junction-compensation',tools:['thermocouple-output','cold-junction','tc-mismatch','tc-sensitivity','temperature-error'],
    groups:[
     [t('Choose the sensor','选择传感器'),'type-k-j-t-thermocouples type-k-thermocouple type-j-thermocouple type-t-thermocouple type-e-thermocouple type-n-thermocouple type-k-vs-type-n-thermocouple-drift type-r-vs-type-s-thermocouple thermocouple-vs-rtd thermocouple-junction-types thermocouple-protection-tubes thermocouple-response-time'],
-    [t('Follow the signal path','核对信号通路'),'chromel-alumel-thermocouple type-k-thermocouple-wiring thermocouple-wire-color-code type-k-thermocouple-wire thermocouple-extension-wire thermocouple-connectors'],
+    [t('Follow the signal path','核对信号通路'),'chromel-alumel-thermocouple type-k-thermocouple-wiring thermocouple-wire-color-code type-k-thermocouple-wire thermocouple-extension-wire thermocouple-connectors thermocouple-transmitter'],
     [t('Interpret a measurement','读数与校准'),'thermocouple-millivolts cold-junction-compensation how-to-test-a-thermocouple thermocouple-failure-symptoms thermocouple-noise thermocouple-accuracy thermocouple-measurement-errors thermocouple-calibration']]
   },{
    slug:'electric-heaters',name:t('Electric Heaters','电加热器'),cover:'immersion-heater-sizing',
