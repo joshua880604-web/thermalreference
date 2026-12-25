@@ -1,3 +1,4 @@
+import {mxGuide,mxSources} from "./mx-guide.mjs"
 import {txGuide,txSources} from './tx-guide.mjs'
 import {tubeGuide,tubeSources} from './tube-guide.mjs'
 import {accuracyGuide,accuracySources} from './accuracy-guide.mjs'
@@ -22,6 +23,7 @@ import {elementGuides} from './element-guides.mjs'
 import {furnaceGuides} from './furnace-guides.mjs'
 import {industrialGuides} from './industrial-guides.mjs'
 export const sources={
+ ...mxSources,
  ...txSources,
  ...tubeSources,
  ...accuracySources,
@@ -1032,5 +1034,5 @@ The constant-resistance prediction is unsuitable when resistance changes substan
 ...applications,
 ...elementGuides,
 ...furnaceGuides,
-...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide,responseGuide,noiseGuide,accuracyGuide,tubeGuide,txGuide
+...industrialGuides,driftGuide,lifeGuide,errorGuide,sheathGuide,responseGuide,noiseGuide,accuracyGuide,tubeGuide,txGuide,mxGuide
 ]
